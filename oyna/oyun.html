@@ -4514,7 +4514,7 @@ function renderGrid(){const sig=M.k+'#'+S.open.map(m=>m.id+':'+m.t.map(t=>t.id+(
 function renderPiles(){for(let k=0;k<4;k++){const pl=S.pile[k],t=pl[pl.length-1],sig=(t?t.id+(HIDE.has(t.id)?'h':''):'')+':'+pl.length;if(SIG['p'+k]===sig)continue;SIG['p'+k]=sig;
   const e=$('#p'+k);e.classList.toggle('st',pl.length>1);e.innerHTML=t?tileHTML(t,'pile'):''}
  const sg=S.ind.id+':'+S.deck.length;if(SIG.mid!==sg){SIG.mid=sg;$('#ind').innerHTML=tileHTML(S.ind,'pile');
-  $('#deck').innerHTML=S.deck.length?`<div class="t bk ${S.deck.length>30?'d3':S.deck.length>12?'d2':'d1'}" style="background-position:8.333% 100%"><b class="dcn">${S.deck.length}</b></div>`:'<div class="t bk em" style="background-position:8.333% 100%"></div>'}}
+  $('#deck').innerHTML=S.deck.length?`<div class="t bk ${S.deck.length>=3?'d3':S.deck.length==2?'d2':'d1'}" style="background-position:8.333% 100%"><b class="dcn">${S.deck.length}</b></div>`:'<div class="t bk em" style="background-position:8.333% 100%"></div>'}}
 function seatHTML(p){const b=M.bots[p],st=S.op[p]?(S.op[p]==2?`Çift açtı · ${S.opv[p]}`:`Açtı · ${S.opv[p]}`):`<svg class="ci"><use href="#i-coin"/></svg>${fmtC(b.coins||0)}`;
  return`${avBox(b)}<span class="cnt">${S.h[p].length}</span><span class="sn"><b>${esc(b.name)}${M.md.esli&&p==2?'<em class="mate">EŞ</em>':''}</b><em class="${S.op[p]?'op':''}">${st}</em></span>`}
 function renderSeats(){[1,2,3].forEach(p=>{const e=$('#s'+p),sig=[S.h[p].length,S.op[p],S.opv[p],M.tot[p],S.turn==p&&!S.over].join();
@@ -4555,8 +4555,8 @@ setInterval(()=>{const t=performance.now(),dt=t-lastT;lastT=t;const c=$('#clk');
  if(!S||!onTbl()||S.over||S.deal){if(c.classList.contains('on'))c.classList.remove('on');CK.k='';CK.sec=-1;return}
  const paused=!(typeof isOnl=='function'&&isOnl())&&(mOpen()||$('.ovl.on'));if(paused||S.busy){S.tEnd+=dt}
  const left=Math.max(0,S.tEnd-t),tot=(typeof isOnl=='function'&&isOnl()?ONL_TT:P.set.tt)*1000,sec=Math.ceil(left/1000);
- const key=S.turn+'|'+LAYV;
- if(CK.k!==key){const av=S.turn?$('#s'+S.turn+' .avb'):$('#mep .avb'),r=av&&av.getBoundingClientRect();
+ const av=S.turn?$('#s'+S.turn+' .avb'):$('#mep .avb'),r=av&&av.getBoundingClientRect(),key=S.turn+'|'+LAYV+'|'+(r?Math.round(r.left)+','+Math.round(r.top):'');
+ if(CK.k!==key){
   if(r&&r.width){CK.k=key;const cw=c.offsetWidth||30;if(S.turn==0){c.style.left=r.left-cw*.62+'px';c.style.top=r.top+r.height*.5+'px'}else if(S.turn==2){c.style.left=r.left-cw*.7+'px';c.style.top=r.top+r.height*.5+'px'}else{c.style.left=(S.turn==3?r.left-cw*.35:r.right+cw*.35)+'px';c.style.top=r.top+'px'}if(!c.classList.contains('on'))c.classList.add('on')}}
  if(CK.sec!==sec){CK.sec=sec;$('#clkn').textContent=sec}
  const w=left<10000;if(CK.w!==w){CK.w=w;c.classList.toggle('warn',w)}
@@ -15114,7 +15114,7 @@ body.v3d #grid .gb{background:var(--c3zone)!important;border:var(--c3zb)!importa
 body.v3d #grid .wm{color:var(--c3wm)!important;text-shadow:none!important}
 /* taşlar: bakış açısına göre hafif kalınlık (--dx her taş için hesaplanır) */
 body.v3d #grid .t,body.v3d #tbl .pl .t,body.v3d #ind .t{box-shadow:calc(var(--dx,0)*var(--u3,1)*1px) calc(var(--u3,1)*1px) 0 rgb(215,198,158),calc(var(--dx,0)*var(--u3,1)*2px) calc(var(--u3,1)*2px) 0 rgb(204,186,146),calc(var(--dx,0)*var(--u3,1)*3px) calc(var(--u3,1)*3px) 0 rgb(193,175,135),calc(var(--dx,0)*var(--u3,1)*4px) calc(var(--u3,1)*4px) 0 rgb(182,163,123),calc(var(--dx,0)*var(--u3,1)*5px) calc(var(--u3,1)*5px) 0 rgb(171,151,111),calc(var(--dx,0)*var(--u3,1)*6px) calc(var(--u3,1)*6px) 0 rgb(160,140,100),calc(var(--dx,0)*var(--u3,1)*7px) calc(var(--u3,1)*7px) 0 rgba(70,50,20,.7),calc(var(--dx,0)*var(--u3,1)*12px) calc(var(--u3,1)*12px) calc(var(--u3,1)*10px) rgba(0,0,0,.45)!important;border-radius:3px}
-body.v3d #deck .t,body.v3d #deck .t.bk{box-shadow:calc(var(--dx,0)*var(--u3,1)*1px) calc(var(--u3,1)*1px) 0 rgb(228,212,172),calc(var(--dx,0)*var(--u3,1)*2px) calc(var(--u3,1)*2px) 0 rgb(225,208,168),calc(var(--dx,0)*var(--u3,1)*3px) calc(var(--u3,1)*3px) 0 rgb(221,205,165),calc(var(--dx,0)*var(--u3,1)*4px) calc(var(--u3,1)*4px) 0 rgb(218,201,161),calc(var(--dx,0)*var(--u3,1)*5px) calc(var(--u3,1)*5px) 0 rgb(214,197,157),calc(var(--dx,0)*var(--u3,1)*6px) calc(var(--u3,1)*6px) 0 rgb(120,95,55),calc(var(--dx,0)*var(--u3,1)*7px) calc(var(--u3,1)*7px) 0 rgb(207,190,150),calc(var(--dx,0)*var(--u3,1)*8px) calc(var(--u3,1)*8px) 0 rgb(204,186,146),calc(var(--dx,0)*var(--u3,1)*9px) calc(var(--u3,1)*9px) 0 rgb(201,183,143),calc(var(--dx,0)*var(--u3,1)*10px) calc(var(--u3,1)*10px) 0 rgb(197,179,139),calc(var(--dx,0)*var(--u3,1)*11px) calc(var(--u3,1)*11px) 0 rgb(194,175,135),calc(var(--dx,0)*var(--u3,1)*12px) calc(var(--u3,1)*12px) 0 rgb(120,95,55),calc(var(--dx,0)*var(--u3,1)*13px) calc(var(--u3,1)*13px) 0 rgb(187,168,128),calc(var(--dx,0)*var(--u3,1)*14px) calc(var(--u3,1)*14px) 0 rgb(183,164,124),calc(var(--dx,0)*var(--u3,1)*15px) calc(var(--u3,1)*15px) 0 rgb(180,161,121),calc(var(--dx,0)*var(--u3,1)*16px) calc(var(--u3,1)*16px) 0 rgb(176,157,117),calc(var(--dx,0)*var(--u3,1)*17px) calc(var(--u3,1)*17px) 0 rgb(173,153,113),calc(var(--dx,0)*var(--u3,1)*18px) calc(var(--u3,1)*18px) 0 rgb(170,150,110),calc(var(--dx,0)*var(--u3,1)*19px) calc(var(--u3,1)*19px) 0 rgba(70,50,20,.7),calc(var(--dx,0)*var(--u3,1)*24px) calc(var(--u3,1)*24px) calc(var(--u3,1)*12px) rgba(0,0,0,.5)!important;border-radius:3px}
+body.v3d #deck .t,body.v3d #deck .t.bk{box-shadow:calc(var(--dx,0)*var(--u3,1)*1px) calc(var(--u3,1)*1px) 0 rgb(228,212,172),calc(var(--dx,0)*var(--u3,1)*2px) calc(var(--u3,1)*2px) 0 rgb(225,208,168),calc(var(--dx,0)*var(--u3,1)*3px) calc(var(--u3,1)*3px) 0 rgb(221,205,165),calc(var(--dx,0)*var(--u3,1)*4px) calc(var(--u3,1)*4px) 0 rgb(218,201,161),calc(var(--dx,0)*var(--u3,1)*5px) calc(var(--u3,1)*5px) 0 rgb(214,197,157),calc(var(--dx,0)*var(--u3,1)*6px) calc(var(--u3,1)*6px) 0 rgb(120,95,55),calc(var(--dx,0)*var(--u3,1)*7px) calc(var(--u3,1)*7px) 0 rgb(207,190,150),calc(var(--dx,0)*var(--u3,1)*8px) calc(var(--u3,1)*8px) 0 rgb(204,186,146),calc(var(--dx,0)*var(--u3,1)*9px) calc(var(--u3,1)*9px) 0 rgb(201,183,143),calc(var(--dx,0)*var(--u3,1)*10px) calc(var(--u3,1)*10px) 0 rgb(197,179,139),calc(var(--dx,0)*var(--u3,1)*11px) calc(var(--u3,1)*11px) 0 rgb(194,175,135),calc(var(--dx,0)*var(--u3,1)*12px) calc(var(--u3,1)*12px) 0 rgb(120,95,55),calc(var(--dx,0)*var(--u3,1)*13px) calc(var(--u3,1)*13px) 0 rgb(187,168,128),calc(var(--dx,0)*var(--u3,1)*14px) calc(var(--u3,1)*14px) 0 rgb(183,164,124),calc(var(--dx,0)*var(--u3,1)*15px) calc(var(--u3,1)*15px) 0 rgb(180,161,121),calc(var(--dx,0)*var(--u3,1)*16px) calc(var(--u3,1)*16px) 0 rgb(176,157,117),calc(var(--dx,0)*var(--u3,1)*17px) calc(var(--u3,1)*17px) 0 rgb(173,153,113),calc(var(--dx,0)*var(--u3,1)*18px) calc(var(--u3,1)*18px) 0 rgb(170,150,110),calc(var(--dx,0)*var(--u3,1)*19px) calc(var(--u3,1)*19px) 0 rgba(70,50,20,.7),calc(var(--dx,0)*var(--u3,1)*24px) calc(var(--u3,1)*24px) calc(var(--u3,1)*12.06px) rgba(0,0,0,.5)!important;border-radius:3px}
 body.v3d #gMid{filter:drop-shadow(0 8px 8px rgba(0,0,0,.45))}
 body.v3d #tbl .pl{border-color:transparent!important;background:transparent!important;box-shadow:none!important}
 body.v3d #tbl .pl:empty{border:2px dashed rgba(255,255,255,.12)!important}
@@ -15123,6 +15123,15 @@ body.v3d #tbl .seat.v .sn,body.v3d #tbl #mep,body.v3d #tbl #s2.seat{background:v
 body.v3d #tbl .seat .sn b,body.v3d #tbl #mep b{color:#fff!important}
 body.v3d #tbl .seat .avb,body.v3d #tbl #mep .avb{filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
 body.v3d.c3b #tbl .gbtn.b{background:var(--c3btn)!important}
+body.v3d .t.fly.t3f{box-shadow:calc(var(--dx,0)*var(--u3,1)*1px) calc(var(--u3,1)*1px) 0 rgb(215,198,158),calc(var(--dx,0)*var(--u3,1)*2px) calc(var(--u3,1)*2px) 0 rgb(204,186,146),calc(var(--dx,0)*var(--u3,1)*3px) calc(var(--u3,1)*3px) 0 rgb(193,175,135),calc(var(--dx,0)*var(--u3,1)*4px) calc(var(--u3,1)*4px) 0 rgb(182,163,123),calc(var(--dx,0)*var(--u3,1)*5px) calc(var(--u3,1)*5px) 0 rgb(171,151,111),calc(var(--dx,0)*var(--u3,1)*6px) calc(var(--u3,1)*6px) 0 rgb(160,140,100),calc(var(--dx,0)*var(--u3,1)*7px) calc(var(--u3,1)*7px) 0 rgba(70,50,20,.7),calc(var(--dx,0)*var(--u3,1)*12px) calc(var(--u3,1)*12px) calc(var(--u3,1)*10px) rgba(0,0,0,.45)!important;border-radius:3px}
+#ffx.t3s .fx-t,#ffx.t3s .fx-shadow{visibility:hidden!important}
+body.v3d .t.fly.t3f.t3g{box-shadow:calc(var(--dx,0)*var(--u3,1)*1px) calc(var(--u3,1)*1px) 0 rgb(215,198,158),calc(var(--dx,0)*var(--u3,1)*2px) calc(var(--u3,1)*2px) 0 rgb(204,186,146),calc(var(--dx,0)*var(--u3,1)*3px) calc(var(--u3,1)*3px) 0 rgb(193,175,135),calc(var(--dx,0)*var(--u3,1)*4px) calc(var(--u3,1)*4px) 0 rgb(182,163,123),calc(var(--dx,0)*var(--u3,1)*5px) calc(var(--u3,1)*5px) 0 rgb(171,151,111),calc(var(--dx,0)*var(--u3,1)*6px) calc(var(--u3,1)*6px) 0 rgb(160,140,100),calc(var(--dx,0)*var(--u3,1)*7px) calc(var(--u3,1)*7px) 0 rgba(70,50,20,.7),calc(var(--dx,0)*var(--u3,1)*12px) calc(var(--u3,1)*12px) calc(var(--u3,1)*10px) rgba(0,0,0,.45),0 0 0 calc(var(--u3,1)*4px) #ffd34d,0 0 calc(var(--u3,1)*30px) calc(var(--u3,1)*10px) rgba(255,200,60,.85)!important}
+.t3ring{position:fixed;z-index:35;pointer-events:none;border-radius:50%;translate:-50% -50%;border:3px solid rgba(255,235,190,.85);box-shadow:0 0 18px rgba(255,220,150,.6),inset 0 0 14px rgba(255,220,150,.45);animation:t3ring .6s ease-out forwards}
+@keyframes t3ring{0%{transform:scale(.25,.11);opacity:1}100%{transform:scale(1,.45);opacity:0}}
+/* deste: 3+ taşta 3 kat, 2'de 2, 1'de 1, bitince boş */
+body.v3d #deck .t.bk.d2{box-shadow:calc(var(--dx,0)*var(--u3,1)*1px) calc(var(--u3,1)*1px) 0 rgb(228,212,172),calc(var(--dx,0)*var(--u3,1)*2px) calc(var(--u3,1)*2px) 0 rgb(225,208,168),calc(var(--dx,0)*var(--u3,1)*3px) calc(var(--u3,1)*3px) 0 rgb(221,205,165),calc(var(--dx,0)*var(--u3,1)*4px) calc(var(--u3,1)*4px) 0 rgb(218,201,161),calc(var(--dx,0)*var(--u3,1)*5px) calc(var(--u3,1)*5px) 0 rgb(214,197,157),calc(var(--dx,0)*var(--u3,1)*6px) calc(var(--u3,1)*6px) 0 rgb(120,95,55),calc(var(--dx,0)*var(--u3,1)*7px) calc(var(--u3,1)*7px) 0 rgb(207,190,150),calc(var(--dx,0)*var(--u3,1)*8px) calc(var(--u3,1)*8px) 0 rgb(204,186,146),calc(var(--dx,0)*var(--u3,1)*9px) calc(var(--u3,1)*9px) 0 rgb(201,183,143),calc(var(--dx,0)*var(--u3,1)*10px) calc(var(--u3,1)*10px) 0 rgb(197,179,139),calc(var(--dx,0)*var(--u3,1)*11px) calc(var(--u3,1)*11px) 0 rgb(194,175,135),calc(var(--dx,0)*var(--u3,1)*12px) calc(var(--u3,1)*12px) 0 rgba(70,50,20,.7),calc(var(--dx,0)*var(--u3,1)*17px) calc(var(--u3,1)*17px) calc(var(--u3,1)*7.37px) rgba(0,0,0,.5)!important}
+body.v3d #deck .t.bk.d1{box-shadow:calc(var(--dx,0)*var(--u3,1)*1px) calc(var(--u3,1)*1px) 0 rgb(228,212,172),calc(var(--dx,0)*var(--u3,1)*2px) calc(var(--u3,1)*2px) 0 rgb(225,208,168),calc(var(--dx,0)*var(--u3,1)*3px) calc(var(--u3,1)*3px) 0 rgb(221,205,165),calc(var(--dx,0)*var(--u3,1)*4px) calc(var(--u3,1)*4px) 0 rgb(218,201,161),calc(var(--dx,0)*var(--u3,1)*5px) calc(var(--u3,1)*5px) 0 rgb(214,197,157),calc(var(--dx,0)*var(--u3,1)*6px) calc(var(--u3,1)*6px) 0 rgba(70,50,20,.7),calc(var(--dx,0)*var(--u3,1)*11px) calc(var(--u3,1)*11px) calc(var(--u3,1)*6px) rgba(0,0,0,.5)!important}
+body.v3d #deck .t.em{visibility:hidden!important}
 </style>
 <script>
 /* ===== 3D MASA (v4.25) ===== */
@@ -15143,6 +15152,7 @@ const FELT={
  mcim:{img:1,lo:0,ui:['linear-gradient(#0f3b2c,#06201a)','rgba(240,230,200,.8)','linear-gradient(#22a06a,#0f6a44)','rgba(0,25,10,.22)','rgba(255,255,240,.3)','rgba(255,255,240,.16)']}
 };
 const SILVER={mermer:1,elmas:1,abanoz:1,sedef:1};
+const T3P={tu:140,tv:-165};
 let T3=null,G3=null,C={k:'',cv:null},FAIL=0,BUSY=null,THP=null,MO=null,RAF=0,PRE=0;
 const bod=()=>document.body,on3=()=>bod().classList.contains('v3d');
 function feltKey(){const k=bod().classList.contains('cloth')&&P.cloth;if(k&&FELT[k])return k;const t='c_'+((P.set&&P.set.table)||'mavi');return FELT[t]?t:'c_mavi'}
@@ -15232,13 +15242,74 @@ function show(g,fk,rk){const t=ensure();if(!t)return;G3=g;const F=FELT[fk],u=F.u
  bod().classList.add('v3d');bod().classList.toggle('c3b',!!u[2]);
  // ızgara ve ıskartalar masa düzlemine (dikey: oyunun kendi yerleşiminden kaydırma; yatay: oyuncu kartlarına göre)
  const s=g.s,gr=$('#grid');if(gr)place(gr,g,null,(parseFloat(gr.style.top)||0)/s-107);
- const pile=(id,um,dv,side)=>{const e=$('#'+id);if(!e)return;const v=(parseFloat(e.style.top)||0)/s+dv,vc=v+(e.offsetHeight/s)/2;place(e,g,g.OX+(um-640)+(side<0?g.dL:g.dR)*g.f(vc),v)};
- pile('p2',118,-282.4,-1);pile('p3',110,-66.7,-1);pile('p1',1085,-282.4,1);pile('p0',1110,-66.7,1);
+ const pile=(id,um,dv,side,abs)=>{const e=$('#'+id);if(!e)return;const v=abs?dv:(parseFloat(e.style.top)||0)/s+dv,vc=v+(e.offsetHeight/s)/2;place(e,g,g.OX+(um-640)+(side<0?g.dL:g.dR)*g.f(vc),v)};
+ // v4.25.1: üstteki ıskartalar masanın içine (kenardan uzak), rakip ıstakasının uç kısmının yanına
+ pile('p2',T3P.tu,T3P.tv,-1,1);pile('p3',110,-66.7,-1);pile('p1',1280-T3P.tu-(e=>e?e.offsetWidth/s:49)($('#p1')),T3P.tv,1,1);pile('p0',1110,-66.7,1);
  watch();tiles()}
 function tiles(){RAF=0;if(!on3()||!G3)return;const tw=$('#tw');if(!tw)return;const p=tw.getBoundingClientRect(),g=G3;
  document.querySelectorAll('#grid .t,#tbl .pl .t').forEach(el=>{const r=el.getBoundingClientRect();if(!r.width)return;const cx=(r.left+r.width/2-p.left)/g.s,by=(r.bottom-p.top)/g.s;el.style.setProperty('--dx',((g.OX-cx)/(VY-by)).toFixed(3))})}
 function watch(){if(MO)return;MO=new MutationObserver(()=>{if(!RAF)RAF=requestAnimationFrame(tiles)});
  MOV.forEach(q=>{const e=$(q);if(e)MO.observe(e,{childList:true,subtree:true})})}
+// ---- uçan taşlar: masaya yaklaşınca masanın açısına yatar, ıstakaya gelirken düzleşir ----
+const A34=34*Math.PI/180;
+function projOf(r){if(!r||!on3())return null;for(const e of document.querySelectorAll('#tbl .pl .t,#tbl .pl,#deck .t,#grid .t')){const q=e.getBoundingClientRect();
+ if(Math.abs(q.left-r.left)<1.5&&Math.abs(q.top-r.top)<1.5&&Math.abs(q.width-r.width)<1.5&&Math.abs(q.height-r.height)<1.5)return e}
+ const cx=r.left+r.width/2,cy=r.top+r.height/2;for(const e of document.querySelectorAll('#tbl .pl')){const q=e.getBoundingClientRect();if(cx>q.left&&cx<q.right&&cy>q.top&&cy<q.bottom)return e}return null}
+function planeOf(e){const C=e.closest('#grid,#tbl .pl');if(!C||!C.style.transform)return null;let x=0,y=0,n=e;
+ while(n&&n!==C){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}if(n!==C)return null;
+ const tw=$('#tw').getBoundingClientRect();return{X:tw.left+(parseFloat(C.style.left)||0)+x,Y:tw.top+(parseFloat(C.style.top)||0)+y,w:e.offsetWidth,h:e.offsetHeight}}
+function cam(){const g=G3,tw=$('#tw').getBoundingClientRect();return{d:PER*g.s,ox:tw.left+g.OX*g.s,oy:tw.top+640*g.s,g,tw}}
+function prj(c,X,Y,a){const rx=X-c.ox,ry=Y-c.oy,z=ry*Math.sin(a),f=c.d/(c.d-z);return[c.ox+rx*f,c.oy+ry*Math.cos(a)*f,f]}
+function unprj(c,sx,sy,a){const qx=sx-c.ox,qy=sy-c.oy,ry=qy*c.d/(c.d*Math.cos(a)+qy*Math.sin(a));return[c.ox+qx*(c.d-ry*Math.sin(a))/c.d,c.oy+ry]}
+const mtf=(c,x,y,k,a)=>`translate(${c.ox.toFixed(1)}px,${c.oy.toFixed(1)}px) perspective(${c.d.toFixed(1)}px) rotateX(${(a*180/Math.PI).toFixed(2)}deg) translate(${(x-c.ox).toFixed(1)}px,${(y-c.oy).toFixed(1)}px) scale(${k.toFixed(4)})`;
+function dxAt(c,X,Y,w,h){const p=prj(c,X+w/2,Y+h,A34);return((c.g.OX-(p[0]-c.tw.left)/c.g.s)/(VY-(p[1]-c.tw.top)/c.g.s)).toFixed(3)}
+// A/B: {r:DOMRect} düz ya da {p:{X,Y,w,h}} masa düzleminde. o: d, delay, fade, keep, slam
+function morph(bgp,A,B,o){o=o||{};return new Promise(res=>{const c=cam(),w0=A.p?A.p.w:A.r.width,el=document.createElement('div');
+ el.className=B.p?'t fly t3f':'t fly';el.style.cssText=`--w:${w0}px;background-position:${bgp}`;const P2=A.p||B.p;el.style.setProperty('--u3',c.g.s.toFixed(4));el.style.setProperty('--dx',dxAt(c,P2.X,P2.Y,P2.w,P2.h));
+ document.body.appendChild(el);let done=false;const end=()=>{if(done)return;done=true;if(o.keep){setTimeout(()=>el.remove(),3000);res(el)}else{el.remove();res()}};
+ const sA=A.p?prj(c,A.p.X,A.p.Y,A34):[A.r.left,A.r.top],sB=B.p?prj(c,B.p.X,B.p.Y,A34):[B.r.left,B.r.top];
+ const kA=1,kB=(B.p?B.p.w:B.r.width)/w0,dx=sB[0]-sA[0],dy=sB[1]-sA[1],ds=Math.hypot(dx,dy),arc=o.fade?0:o.slam?Math.min(140,ds*.35+40):Math.min(70,ds*.18),K=[],N=12;
+ for(let i=0;i<=N;i++){const u=i/N;let a;
+  if(A.p&&B.p)a=A34;else if(B.p)a=A34*u*u;else a=A34*(1-u)*(1-u);
+  const sx=sA[0]+dx*u,sy=sA[1]+dy*u-arc*4*u*(1-u),q=unprj(c,sx,sy,a);let k=kA+(kB-kA)*u;if(!o.fade)k*=1+.08*4*u*(1-u);
+  K.push({transform:mtf(c,q[0],q[1],k,a),opacity:o.fade?(u<.6?1:1-(u-.6)/.4):1,offset:u})}
+ const an=el.animate(K,{duration:o.d||300,delay:o.delay||0,easing:'cubic-bezier(.33,.1,.25,1)',fill:'both'});
+ an.onfinish=end;setTimeout(end,(o.d||300)+(o.delay||0)+500)})}
+flyTo=(orig=>function(t,from,to,o){o=o||{};try{if(on3()&&from&&to&&P.set.anim){
+  const eA=projOf(from),eB=projOf(to),pA=eA&&planeOf(eA),pB=eB&&planeOf(eB);
+  if(pA||pB){const wht=t&&(o.white||(isJ(t)&&(t.fl||o.white)));return morph(o.back?BKW():bp(t,wht),pA?{p:pA}:{r:from},pB?{p:pB}:{r:to},o)}}}catch(e){}
+ return orig.apply(this,arguments)})(flyTo);
+// bitirme (slamFx): son taş ıskartadan kalkar, havada kameraya döner, masanın ortasına perspektifle "çak" diye iner
+slamFx=(orig=>function(w,type,done){if(!on3()||!P.set.anim||!S||!onTbl())return orig.apply(this,arguments);let A=null,t=null;
+ try{const pl=S.pile[w];t=pl&&pl[pl.length-1];const e0=t&&$(`#p${w} [data-id="${t.id}"]`);A=e0&&planeOf(e0)}catch(e){}
+ const r=orig.apply(this,arguments);
+ try{const ff=$('#ffx'),fx=ff&&ff.querySelector('.fx-t');if(!ff||!fx||!t)return r;const tw=$('#tw').getBoundingClientRect();
+  const bw=fx.offsetWidth,bh=fx.offsetHeight,cx=tw.left+parseFloat(fx.style.left)+bw/2,cy=tw.top+parseFloat(fx.style.top)+bh/2;
+  fx.getAnimations().forEach(a=>a.cancel());ff.classList.add('t3s');
+  const c=cam(),w0=A?A.w:bw*.6,el=document.createElement('div');el.className='t fly t3f';el.style.cssText=`--w:${w0}px;background-position:${fx.style.backgroundPosition}`;
+  el.style.setProperty('--u3',c.g.s.toFixed(4));document.body.appendChild(el);
+  // hedef: ekrandaki tam ortalanmış yer, masa düzleminde
+  const at=(sx,sy,a,W)=>{const q=unprj(c,sx-W/2,sy-W*.75,a),f=prj(c,q[0]+W/4,q[1]+W*.375,a)[2];return{q,k:W/f/w0}};
+  const land=(()=>{const q0=unprj(c,cx,cy,A34),f=prj(c,q0[0],q0[1],A34)[2],W=bw/f,H=W*1.5;return{X:q0[0]-W/2,Y:q0[1]-H/2,W}})();
+  el.style.setProperty('--dx',dxAt(c,land.X,land.Y,land.W,land.W*1.5));
+  const K=[],key=(o,x,y,k,a,rz,extra)=>K.push(Object.assign({offset:o,transform:mtf(c,x,y,k,a)+` rotate(${rz}deg)`},extra||{}));
+  if(A)key(0,A.X,A.Y,1,A34,0);else{const s0=at(cx,tw.top+tw.height*.9,A34,bw*.6);key(0,s0.q[0],s0.q[1],s0.k,A34,0)}
+  const up1=at(cx,cy-bw*.55,10*Math.PI/180,bw*1.55),up2=at(cx,cy-bw*.7,6*Math.PI/180,bw*1.62);
+  key(.42,up1.q[0],up1.q[1],up1.k,10*Math.PI/180,-9,{easing:'cubic-bezier(.3,0,.25,1)'});
+  key(.62,up2.q[0],up2.q[1],up2.k,6*Math.PI/180,-11,{easing:'cubic-bezier(.7,0,1,.6)'});
+  const kL=land.W/w0;key(.86,land.X,land.Y,kL,A34,0);key(.93,land.X,land.Y-2,kL*1.03,A34,0);key(1,land.X,land.Y,kL,A34,0);
+  el.animate(K,{duration:880,fill:'both'});
+  if(ff.classList.contains('good'))setTimeout(()=>el.classList.add('t3g'),760);
+  const iv=setInterval(()=>{if(ff.classList.contains('out')||!ff.classList.contains('on')){clearInterval(iv);el.animate([{opacity:1},{opacity:0}],{duration:380,fill:'forwards'});setTimeout(()=>{el.remove();ff.classList.remove('t3s')},400)}},100);
+  setTimeout(()=>{clearInterval(iv);el.remove()},6000)}catch(e){try{console.warn(e)}catch(x){}}
+ return r})(slamFx);
+// çekilen taş: desteden/yandan masadan kalkıp ıstakaya gelirken düzleşir
+syncRack=(orig=>function(){if(!on3()||!SPAWN.size||!P.set.anim)return orig.apply(this,arguments);const jobs=[];
+ try{SPAWN.forEach((r,id)=>{const e=projOf(r),p=e&&planeOf(e);if(p){jobs.push({id,p});SPAWN.delete(id)}})}catch(e){}
+ const res=orig.apply(this,arguments);
+ jobs.forEach(j=>{const el=RT.get(j.id);if(!el)return;const r=el.getBoundingClientRect();if(!r.width)return;el.style.visibility='hidden';
+  morph(el.style.backgroundPosition,{p:j.p},{r},{d:340}).then(()=>{el.style.visibility=''})});
+ return res})(syncRack);
 function apply(){if(!onTbl())return;const tw=$('#tw');if(!tw)return;if(FAIL){off();return}
  const Wd=tw.clientWidth,H=tw.clientHeight;if(!Wd||!H)return;const g=geo(Wd,H),fk=feltKey(),rk=rackKey(),k=key(g,fk,rk);
  if(C.k===k&&C.cv){show(g,fk,rk);return}

@@ -2836,10 +2836,10 @@ body.web .vb3.c-rd{display:none!important}
 .win::before,.orn4,#mc.hend::after,#mc:not(.chmod):not(.dkm):not(.hend)::after{border:0!important;border-image:none!important;
  box-shadow:inset 0 0 0 calc(var(--bw)*.1) #4a2a05,inset 0 0 calc(var(--bw)*.12) calc(var(--bw)*.22) #c48a32,inset 0 0 0 calc(var(--bw)*.36) #fbe6a6,inset 0 0 0 calc(var(--bw)*.58) #ffd876,inset 0 0 0 calc(var(--bw)*.78) #eeb954,inset 0 0 0 calc(var(--bw)*.92) #b27628,inset 0 0 0 var(--bw) #5a370c!important}
 .win::before{inset:calc(var(--bw)*-.55)!important;border-radius:calc(var(--bw)*1.5)!important;
- background:url(img/ui/orn_tl.webp?h=82bd08f) left var(--bw) top var(--bw)/var(--os) var(--os) no-repeat,url(img/ui/orn_tr.webp?h=94a02f7) right var(--bw) top var(--bw)/var(--os) var(--os) no-repeat,url(img/ui/orn_bl.webp?h=68f6a70) left var(--bw) bottom var(--bw)/var(--os) var(--os) no-repeat,url(img/ui/orn_br.webp?h=b52e804) right var(--bw) bottom var(--bw)/var(--os) var(--os) no-repeat!important}
+ background:var(--kotl,url(img/ui/orn_tl.webp?h=82bd08f)) left var(--bw) top var(--bw)/var(--os) var(--os) no-repeat,var(--kotr,url(img/ui/orn_tr.webp?h=94a02f7)) right var(--bw) top var(--bw)/var(--os) var(--os) no-repeat,url(img/ui/orn_bl.webp?h=68f6a70) left var(--bw) bottom var(--bw)/var(--os) var(--os) no-repeat,url(img/ui/orn_br.webp?h=b52e804) right var(--bw) bottom var(--bw)/var(--os) var(--os) no-repeat!important}
 .win{border-radius:calc(var(--bw)*.9)!important}
 .orn4,#mc.hend::after,#mc:not(.chmod):not(.dkm):not(.hend)::after{inset:0!important;border-radius:inherit!important;
- background:url(img/ui/orn_tl.webp?h=82bd08f) left var(--bw) top var(--bw)/var(--os2) var(--os2) no-repeat,url(img/ui/orn_tr.webp?h=94a02f7) right var(--bw) top var(--bw)/var(--os2) var(--os2) no-repeat,url(img/ui/orn_bl.webp?h=68f6a70) left var(--bw) bottom var(--bw)/var(--os2) var(--os2) no-repeat,url(img/ui/orn_br.webp?h=b52e804) right var(--bw) bottom var(--bw)/var(--os2) var(--os2) no-repeat!important}
+ background:var(--kotl,url(img/ui/orn_tl.webp?h=82bd08f)) left var(--bw) top var(--bw)/var(--os2) var(--os2) no-repeat,var(--kotr,url(img/ui/orn_tr.webp?h=94a02f7)) right var(--bw) top var(--bw)/var(--os2) var(--os2) no-repeat,url(img/ui/orn_bl.webp?h=68f6a70) left var(--bw) bottom var(--bw)/var(--os2) var(--os2) no-repeat,url(img/ui/orn_br.webp?h=b52e804) right var(--bw) bottom var(--bw)/var(--os2) var(--os2) no-repeat!important}
 /* başlık levhası: uçlar + orta şerit üst üste (ince açık çizgi/dikiş yok) */
 .win-h h2::after,#mc .dxt::after,#mc.dkm>h3::after{border:0!important;border-image:none!important;
  background:url(img/ui/plate_l.webp?h=44182ae) left center/auto 100% no-repeat,url(img/ui/plate_r.webp?h=689bb82) right center/auto 100% no-repeat,url(img/ui/plate_m.webp?h=7d0e554) center center/calc(100% - var(--ph)*1.288 + 6px) 100% no-repeat!important}
@@ -8513,7 +8513,7 @@ bdgArt=(o=>function(b,ok){const t=b[6]||1,an=!!(ok&&P.set.anim&&P.set.gfx!='l');
    Maç sonunda: kazanan +1 yıldız, sonuncu −1 yıldız, diğerleri 0 · Eşli: kazanan takım +1, kaybeden −1
    Basamak başına yıldız: Bronz 3, Gümüş 3, Altın 4, Elmas 4, Efsane 5 · Lig koruması: ligin 1. basamağından aşağı düşülmez
    Maçı (ilk el bittikten sonra) yarıda bırakmak sonuncu sayılır · Sezon her ayın 1'inde 03:00'te (TR) biter */
-const LG_K=['bronz','platin','altin','elmas','efsane'],LG_N=['Bronz','Gümüş','Altın','Elmas','Efsane'],LG_ST=[3,3,4,4,5],LG_RW=[5000,15000,35000,75000,150000],LG_TOP=24;
+function LGD(){return document.body.classList.contains('kis')?'img/kis/lig/':'img/lig/'}const LG_K=['bronz','platin','altin','elmas','efsane'],LG_N=['Bronz','Gümüş','Altın','Elmas','Efsane'],LG_ST=[3,3,4,4,5],LG_RW=[5000,15000,35000,75000,150000],LG_TOP=24;
 const lgSeason=t=>{const d=new Date(t||Date.now());return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')};
 const lgEndTs=()=>{const d=new Date();return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1)};
 const lgL=L=>Math.max(0,Math.min(4,Math.floor(L/5))),lgSub=L=>L>=LG_TOP?5:L%5+1,lgNeed=L=>LG_ST[lgL(L)];
@@ -8553,7 +8553,7 @@ fsListen=(o=>function(lid,kind,a,h){if(typeof lid=='string'&&lid.slice(0,3)=='fp
 // başka sezonda kalmış arkadaşın değeri bu sezona çevrilir (yeni sezonda bir lig aşağı)
 function lgCur(v,s){let L=Math.floor((v|0)/100),st=(v|0)%100;if(s&&s!==lgSeason()){L=Math.max(0,L-5);st=0}return{L:Math.min(LG_TOP,L),st}}
 // ---------- görünüm yardımcıları ----------
-const lgImg=(L,sm)=>`img/lig/${LG_K[lgL(L)]}${sm?'_s':''}.webp`;
+const lgImg=(L,sm)=>`${LGD()}${LG_K[lgL(L)]}${sm?'_s':''}.webp`;
 function lgStars(L,st,cls){const n=lgNeed(L);if(L>=LG_TOP)return`<span class="lgs top ${cls||''}"><i class="s on"></i><b>×${st}</b></span>`;let h='';for(let i=0;i<n;i++)h+=`<i class="s ${i<st?'on':''}"></i>`;return`<span class="lgs ${cls||''}">${h}</span>`}
 function lgCd(){const q=Math.max(0,(lgEndTs()-Date.now())/1000|0),d=q/86400|0,h=q/3600%24|0,m=q/60%60|0;return d?L_('# gün').replace('#',d)+' '+h+L_('sa'):h+L_('sa')+' '+m+L_('dk')}
 let LGTAB='rw',LGI=0;
@@ -8573,7 +8573,7 @@ function lgRender(first){const g=lgP(),L=g.L,lg=lgL(L),need=lgNeed(L),nxt=L>=LG_
 function lgTab(k){if(LGTAB==k)return;LGTAB=k;snd('click');$$('#lgB .lgseg button').forEach(b=>b.classList.toggle('on',(b.getAttribute('onclick')||'').includes(`'${k}'`)));
  const p=$('#lgPane');if(!p)return;p.classList.remove('sw');void p.offsetWidth;p.innerHTML=lgPane(k);p.classList.add('sw');p.scrollTop=0;if(P.set.lang&&P.set.lang!='tr'&&typeof trNode=='function')trNode(p)}
 function lgPane(k){const g=lgP();
- if(k=='rw')return`<div class="lgld">${[4,3,2,1,0].map(i=>{const cur=lgL(g.L)==i,got=lgL(g.best)>=i;return`<div class="lgrw lgc${i} ${cur?'cur':''} ${got?'got':''}"><img src="img/lig/${LG_K[i]}_s.webp" alt=""><span class="lgrn"><b>${L_(LG_N[i])}</b><small>${L_('1–5 · basamak başı # yıldız').replace('#',LG_ST[i])}</small><i class="lgpp">${[0,1,2,3,4].map(j=>`<s class="${cur&&j<=g.L%5||(!cur&&lgL(g.L)>i)?'on':''}"></s>`).join('')}</i></span>
+ if(k=='rw')return`<div class="lgld">${[4,3,2,1,0].map(i=>{const cur=lgL(g.L)==i,got=lgL(g.best)>=i;return`<div class="lgrw lgc${i} ${cur?'cur':''} ${got?'got':''}"><img src="${LGD()}${LG_K[i]}_s.webp" alt=""><span class="lgrn"><b>${L_(LG_N[i])}</b><small>${L_('1–5 · basamak başı # yıldız').replace('#',LG_ST[i])}</small><i class="lgpp">${[0,1,2,3,4].map(j=>`<s class="${cur&&j<=g.L%5||(!cur&&lgL(g.L)>i)?'on':''}"></s>`).join('')}</i></span>
    <span class="lgrr"><em><svg class="ci"><use href="#i-coin"/></svg>${fmtC(LG_RW[i])}</em>${i>=2?`<small>+ ${L_(['','','Altın Lig çerçevesi','Elmas Lig çerçevesi','Efsane Lig çerçevesi'][i])}</small>`:''}${cur?`<i class="lgme">${L_('SEN')}</i>`:''}</span></div>`}).join('')}</div>
   <p class="lgnote">${L_('Sezon sonunda bu sezon ulaştığın en yüksek lige göre ödül alırsın. Yeni sezona bir lig aşağıdan başlarsın.')}</p>`;
  if(k=='fr'){const L=[];
@@ -8587,7 +8587,7 @@ function lgPane(k){const g=lgP();
   <li><i class="lgi-dn">−1 ${I('star')}</i>${L_('İlk el bittikten sonra masadan kalkarsan sonuncu sayılırsın.')}</li><li><i class="lgi-li">${I('clock')}</i>${L_('Sezon her ayın 1’inde saat 03:00’te biter; tüm maçlar (bilgisayara karşı, online, tekli, eşli) sayılır.')}</li></ul>`}
 // sezon sonu ödülü
 function lgSeasonModal(){const g=lgP(),p=g.pend;if(!p)return;const lg=lgL(p.best);
- modal(`<div class="lgsm lgc${lg}"><div class="lgem"><i class="lgglow"></i><img src="img/lig/${LG_K[lg]}.webp" alt=""><b class="lgsub">${lgSub(p.best)}</b></div><h3>${L_('# sezonu bitti!').replace('#',lgSeasonNm(p.s))}</h3>
+ modal(`<div class="lgsm lgc${lg}"><div class="lgem"><i class="lgglow"></i><img src="${LGD()}${LG_K[lg]}.webp" alt=""><b class="lgsub">${lgSub(p.best)}</b></div><h3>${L_('# sezonu bitti!').replace('#',lgSeasonNm(p.s))}</h3>
   <p>${L_('Bu sezon ulaştığın en yüksek lig:')} <b>${lgNm(p.best)}</b></p><div class="lgsr"><span><svg class="ci"><use href="#i-coin"/></svg>+${fmtC(p.coin)}</span>${p.fr?`<span>${I('frame')} ${L_(window.lgFrN?lgFrN(p.fr):'Efsane Lig çerçevesi')}</span>`:''}</div>
   <small>${L_('Yeni sezona # olarak başlıyorsun. Bol şans!').replace('#',lgNm(g.L))}</small><div class="mrow"><button class="btn y" onclick="lgClaim()">${L_('Ödülü al')}</button></div></div>`,'dkm')}
 function lgClaim(){const g=lgP(),p=g.pend;if(!p){closeM();return}g.pend=null;if(p.fr){if(!Array.isArray(P.frames))P.frames=[];if(!P.frames.includes('efsanelig'))P.frames.push('efsanelig')}save();closeM();addCoins(p.coin);snd('win');try{confetti()}catch(e){}
@@ -8607,7 +8607,7 @@ try{if(!SHOPFR.find(f=>f[0]=='efsanelig'))SHOPFR.push(['efsanelig','Efsane Lig',
 try{const c=['lgx','trophy',()=>lgP().ever|0,'#ffe9a0','#7a3c02','# ligine ulaş',[[1,'Gümüş Ligi',2],[2,'Altın Ligi',3],[3,'Elmas Ligi',4],[4,'Efsane Ligi',5]]];
  c[6].forEach((l,i)=>{const id=c[0]+i;if(BRAW[id])return;BRAW[id]=c[2];BADGES.push([l[1],c[1],st=>(P.bdgGot&&P.bdgGot[id])?l[0]:c[2](st||{}),l[0],c[3],c[4],l[2],id,c[5].replace('#',LG_N[l[0]])])})}catch(e){}
 // lig görselleri de menüde boştayken önceden yüklenir
-try{PRESET.th=(o=>()=>o().concat(LG_K.map(k=>`img/lig/${k}.webp`),LG_K.map(k=>`img/lig/${k}_s.webp`),['img/frames/efsanelig.webp']))(PRESET.th)}catch(e){}
+try{PRESET.th=(o=>()=>o().concat(LG_K.map(k=>`${LGD()}${k}.webp`),LG_K.map(k=>`${LGD()}${k}_s.webp`),['img/frames/efsanelig.webp']))(PRESET.th)}catch(e){}
 
 /* ===== v4.14 · LİG metinleri: kurallar, Kaptan Digor, tanıtım, 4 dil ===== */
 const LG_RULE={tr:`<section><h4>Lig</h4><p>Ana menüde <b>LİG</b>. 5 lig var: <b>Bronz, Gümüş, Altın, Elmas, Efsane</b>; her biri 1’den 5’e basamaktır (toplam 25). Her maç sonunda: maçı <b>kazanan +1 yıldız</b>, <b>sonuncu −1 yıldız</b> alır; diğerlerinin yıldızı değişmez. Eşlide kazanan takım +1, kaybeden −1. Basamak başına yıldız: Bronz 3, Gümüş 3, Altın 4, Elmas 4, Efsane 5; yıldızlar dolunca bir üst basamağa çıkarsın. Lig koruması: bir ligin 1. basamağına ulaştıysan o ligden düşmezsin. İlk el bittikten sonra masadan kalkan sonuncu sayılır. Bilgisayara karşı ve online tüm maçlar sayılır. Sezon her ayın 1’inde 03:00’te biter; o sezon ulaştığın en yüksek lige göre coin ödülü alırsın (Bronz 5.000 · Gümüş 15.000 · Altın 35.000 + Altın Lig çerçevesi · Elmas 75.000 + Elmas Lig çerçevesi · Efsane 150.000 + Efsane Lig çerçevesi). Yeni sezona bir lig aşağıdan başlarsın.</p></section>`,
@@ -9582,7 +9582,7 @@ const lzMon=s=>{const m=(String(s||'').split('-')[1]|0)-1,A=LG_MON[P.set.lang]||
 function lzRoad(g){const L=g.L,cur=lgL(L),need=lgNeed(L);
  const fr=L>=LG_TOP?1:Math.min(1,(cur+((L%5)+g.st/need)/5)/4);
  let im='',lb='';for(let i=0;i<5;i++){const st=i<cur?'got':i==cur?'cur':'lock';
-  im+=`<div class="lznd ${st}" style="--c:${LZ_COL[i]}">${i==cur?`<span class="lzsen">${L_('SEN')}</span>`:''}<img src="img/lig/${LG_K[i]}_s.webp" alt=""></div>`;
+  im+=`<div class="lznd ${st}" style="--c:${LZ_COL[i]}">${i==cur?`<span class="lzsen">${L_('SEN')}</span>`:''}<img src="${LGD()}${LG_K[i]}_s.webp" alt=""></div>`;
   let d='';for(let j=0;j<5;j++){const on=i<cur||(i==cur&&j<L%5),me=i==cur&&j==L%5;d+=`<i class="${me?'me':on?'f':''}"></i>`}
   lb+=`<div class="lzlb ${st}" style="--c:${LZ_COL[i]}"><b>${L_(LG_N[i])}</b><span class="lzdots">${d}</span></div>`}
  return`<div class="lzroad"><div class="lzims"><i class="lzln"><b style="width:${(fr*100).toFixed(1)}%;--f:${Math.max(fr,.01).toFixed(3)}"></b></i>${im}</div><div class="lzlbs">${lb}</div></div>`}
@@ -9624,10 +9624,10 @@ lgPane=(o=>function(k){const g=lgP();
    <div class="lzch"><div class="lzchh"><span>${L_('Lig geçmişi · son 10 sezon')}</span><small>${L_('Zirve')}: <b>${lgNm(pk.best|0)}</b> · ${lgSeasonNm(pk.s)}</small></div><div class="lzsvg" id="lzCh"></div>${g.hist.length?'':`<p class="lzhint">${L_('Sezonlar bittikçe geçmişin burada birikir.')}</p>`}</div></div>`}
  if(k=='his'){const R=[{s:g.s,best:g.best,n:g.n,w:g.w,cur:1}].concat(g.hist.slice(0,9));let pk=null;R.forEach(h=>{if((h.n|0)>0&&(!pk||(h.best|0)>(pk.best|0)))pk=h});
   let h='';for(let i=0;i<10;i++){const x=R[i];if(!x){h+='<div class="lzhr emp"></div>';continue}const lg=lgL(x.best|0);
-   h+=`<div class="lzhr ${x.cur?'cur':''} ${x===pk?'best':''}" style="--c:${LZ_COL[lg]}"><img src="img/lig/${LG_K[lg]}_s.webp" alt=""><span class="lzht"><small>${x.cur?L_('Bu sezon'):lgSeasonNm(x.s)}</small><b>${lgNm(x.best|0)}</b></span><span class="lzhm">${L_('# maç').replace('#',x.n|0)}</span><em>${x.cur?L_('devam ediyor'):`<svg class="ci"><use href="#i-coin"/></svg>+${fmtC(LG_RW[lg])}`}</em></div>`}
+   h+=`<div class="lzhr ${x.cur?'cur':''} ${x===pk?'best':''}" style="--c:${LZ_COL[lg]}"><img src="${LGD()}${LG_K[lg]}_s.webp" alt=""><span class="lzht"><small>${x.cur?L_('Bu sezon'):lgSeasonNm(x.s)}</small><b>${lgNm(x.best|0)}</b></span><span class="lzhm">${L_('# maç').replace('#',x.n|0)}</span><em>${x.cur?L_('devam ediyor'):`<svg class="ci"><use href="#i-coin"/></svg>+${fmtC(LG_RW[lg])}`}</em></div>`}
   return`<div class="lzhis">${h}</div>`}
  if(k=='rw'){const cur=lgL(g.L),bs=lgL(g.best);
-  return`<div class="lzrw"><div class="lzrc">${[0,1,2,3,4].map(i=>`<div class="lzcard ${i==cur?'cur':''} ${i<=bs?'got':'lock'}" style="--c:${LZ_COL[i]}">${i==cur?`<span class="lzsen">${L_('SEN')}</span>`:''}<img src="img/lig/${LG_K[i]}.webp" alt=""><b>${L_(LG_N[i])}</b><em><svg class="ci"><use href="#i-coin"/></svg>${fmtC(LG_RW[i])}</em><small>${i>=2?'+ '+L_(['','','Altın Lig çerçevesi','Elmas Lig çerçevesi','Efsane Lig çerçevesi'][i]):L_('1–5 · basamak başı # yıldız').replace('#',LG_ST[i])}</small></div>`).join('')}</div>
+  return`<div class="lzrw"><div class="lzrc">${[0,1,2,3,4].map(i=>`<div class="lzcard ${i==cur?'cur':''} ${i<=bs?'got':'lock'}" style="--c:${LZ_COL[i]}">${i==cur?`<span class="lzsen">${L_('SEN')}</span>`:''}<img src="${LGD()}${LG_K[i]}.webp" alt=""><b>${L_(LG_N[i])}</b><em><svg class="ci"><use href="#i-coin"/></svg>${fmtC(LG_RW[i])}</em><small>${i>=2?'+ '+L_(['','','Altın Lig çerçevesi','Elmas Lig çerçevesi','Efsane Lig çerçevesi'][i]):L_('1–5 · basamak başı # yıldız').replace('#',LG_ST[i])}</small></div>`).join('')}</div>
    <p class="lznote">${L_('Sezon sonunda bu sezon ulaştığın en yüksek lige göre ödül alırsın. Yeni sezona bir lig aşağıdan başlarsın.')}</p></div>`}
  if(k=='how'){const UP='<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',DW='<svg class="sv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',R=[['up','+1 ★','Maçı kazanırsan (eşlide takımın kazanırsa) 1 yıldız kazanırsın.'],['dn','−1 ★','Maçı sonuncu bitirirsen (eşlide takımın kaybederse) 1 yıldız kaybedersin.'],['eq','±0','Ne birinci ne sonuncu olursan yıldızın değişmez.'],['li',UP,'Yıldızlar dolunca bir üst basamağa çıkarsın: Bronz 1’den Efsane 5’e kadar 25 basamak var.'],
    ['li',I('lock'),'Lig koruması: bir ligin 1. basamağına ulaştıysan o ligden düşmezsin.'],['dn','−1 ★','İlk el bittikten sonra masadan kalkarsan sonuncu sayılırsın.'],['li',I('clock'),'Sezon her ayın 1’inde saat 03:00’te biter; tüm maçlar (bilgisayara karşı, online, tekli, eşli) sayılır.'],['li',DW,'Yeni sezona bir lig aşağıdan başlarsın.']];
@@ -13007,8 +13007,8 @@ body:is(#q#q,*) .win>.win-h{z-index:9}
 body:is(#q#q,*) .win .win-h h2.ot{
  --ph:min(14vh,64px);margin:0!important;right:auto!important;width:max-content!important;height:var(--ph)!important;min-width:calc(var(--ph)*2.447)!important;padding:0 calc(var(--ph)*.428)!important;box-sizing:border-box!important;
  border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-text-stroke:0!important;filter:none!important;translate:none!important;animation:none!important;font-style:normal!important;text-transform:none;
- background:url(img/ui/ttl_l.webp?h=d53ce0f) left top/calc(var(--ph)*.8593) 100% no-repeat,url(img/ui/ttl_r.webp?h=4299b9f) right top/calc(var(--ph)*.8536) 100% no-repeat,url(img/ui/ttl_m.webp?h=31f4a86) center top/calc(var(--ph)*.7338) 100% no-repeat,
-  url(img/ui/ttl_rl.webp?h=a73b47d) calc(var(--ph)*.8593 - .4vh) 0/calc(50% - var(--ph)*1.2262 + .8vh) 100% no-repeat,url(img/ui/ttl_rr.webp?h=b29805c) right calc(var(--ph)*.8536 - .4vh) top/calc(50% - var(--ph)*1.2205 + .8vh) 100% no-repeat!important;
+ background:var(--ktl,url(img/ui/ttl_l.webp?h=d53ce0f)) left top/calc(var(--ph)*.8593) 100% no-repeat,var(--ktr,url(img/ui/ttl_r.webp?h=4299b9f)) right top/calc(var(--ph)*.8536) 100% no-repeat,var(--ktm,url(img/ui/ttl_m.webp?h=31f4a86)) center top/calc(var(--ph)*.7338) 100% no-repeat,
+  var(--ktrl,url(img/ui/ttl_rl.webp?h=a73b47d)) calc(var(--ph)*.8593 - .4vh) 0/calc(50% - var(--ph)*1.2262 + .8vh) 100% no-repeat,var(--ktrr,url(img/ui/ttl_rr.webp?h=b29805c)) right calc(var(--ph)*.8536 - .4vh) top/calc(50% - var(--ph)*1.2205 + .8vh) 100% no-repeat!important;
  display:flex!important;align-items:center!important;justify-content:center!important;font-family:TC,L,serif!important;font-weight:700!important;font-size:var(--tfs,calc(var(--ph)*.29))!important;letter-spacing:calc(var(--ph)*.016)!important;
  color:#f6e8c6!important;-webkit-text-fill-color:#f6e8c6!important;text-shadow:0 .2vh 0 rgba(10,25,70,.75),0 .3vh .9vh rgba(0,0,0,.45)!important;line-height:1!important;white-space:nowrap!important;overflow:visible!important}
 body:is(#q#q,*) .win .win-h h2.ot{position:absolute!important;left:50%!important;top:calc(var(--ph)*-.5375 + var(--tsh,0px))!important;transform:translateX(-50%)!important}
@@ -14074,7 +14074,7 @@ body.lo .gl-hz>i,body.lo .gl-fan>i>b{animation:none}
 .s2a{flex:1;min-height:0;align-self:stretch;margin:max(.3vh,2px) max(.3vh,2px) 0;border-radius:1.4vh 1.4vh 0 0;background:center 30%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .s2a.at{background-image:url(img/sl2/art_at.webp?h=23859cb);background-position:center 20%}.s2a.ps{background-image:url(img/sl2/art_ps.webp?h=c73662b);background-position:center 20%}
 .s2o{position:absolute;width:5.2vh;height:5.2vh;z-index:3;pointer-events:none;background:center/contain no-repeat}
-.s2o.tl{left:-.5vh;top:-.5vh;background-image:url(img/ui/orn_tl.webp?h=82bd08f)}.s2o.tr{right:-.5vh;top:-.5vh;background-image:url(img/ui/orn_tr.webp?h=94a02f7)}
+.s2o.tl{left:-.5vh;top:-.5vh;background-image:var(--kotl,url(img/ui/orn_tl.webp?h=82bd08f))}.s2o.tr{right:-.5vh;top:-.5vh;background-image:var(--kotr,url(img/ui/orn_tr.webp?h=94a02f7))}
 .s2o.bl{left:-.5vh;bottom:-.5vh;background-image:url(img/ui/orn_bl.webp?h=68f6a70)}.s2o.br{right:-.5vh;bottom:-.5vh;background-image:url(img/ui/orn_br.webp?h=b52e804)}
 .s2dv{flex:none;position:relative;width:84%;height:max(.25vh,1.5px);margin:.6vh 0 1vh;background:linear-gradient(90deg,transparent,#e2b54a 20%,#e2b54a 80%,transparent)}
 .s2dv>i{position:absolute;left:50%;top:50%;width:1.3vh;height:1.3vh;margin:-.65vh 0 0 -.65vh;rotate:45deg;background:#f2c54a;box-shadow:0 0 0 .3vh #11255f}
@@ -14111,7 +14111,7 @@ body.lo .gl-hz>i,body.lo .gl-fan>i>b{animation:none}
 .s2o{width:7.4vh;height:7.4vh}.s2o.tl{left:-.2vh;top:-.2vh}.s2o.tr{right:-.2vh;top:-.2vh}.s2o.bl{left:-.2vh;bottom:-.2vh}.s2o.br{right:-.2vh;bottom:-.2vh}
 .s2im.st{width:11.4vh;height:11.4vh;margin:-1.6vh 0 -1vh}
 .s2nav::after{top:calc((var(--ti,0) + .5)*20% - .9vh);transition:top .25s}
-.s2o.o1{left:-.2vh;top:-.2vh;background-image:url(img/ui/orn_tl.webp?h=82bd08f)}.s2o.o2{right:-.2vh;top:-.2vh;background-image:url(img/ui/orn_tr.webp?h=94a02f7)}
+.s2o.o1{left:-.2vh;top:-.2vh;background-image:var(--kotl,url(img/ui/orn_tl.webp?h=82bd08f))}.s2o.o2{right:-.2vh;top:-.2vh;background-image:var(--kotr,url(img/ui/orn_tr.webp?h=94a02f7))}
 .s2o.o3{left:-.2vh;bottom:-.2vh;background-image:url(img/ui/orn_bl.webp?h=68f6a70)}.s2o.o4{right:-.2vh;bottom:-.2vh;background-image:url(img/ui/orn_br.webp?h=b52e804)}
 #slsh.emb{display:none!important}
 .s2shw{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:1.8vh;overflow:hidden;background:rgba(6,16,48,.45);box-shadow:inset 0 0 0 max(.2vh,1px) rgba(226,181,74,.45)}
@@ -15352,7 +15352,7 @@ addEventListener('load',()=>setTimeout(pre,2500));
 body.kis .mbg,body.kis .sky{background-image:url(img/kis/bg_kis.webp?h=384f2e7)!important}
 body.kis.ev .mbg,body.kis.ev .sky{background-image:url(img/kis/bg_kis_ak.webp?h=36f8694)!important}
 .kcap{position:absolute;aspect-ratio:360/120;transform:translateY(-71%);background:center/100% 100% no-repeat;pointer-events:none;z-index:3;display:none;filter:drop-shadow(0 1px 1px rgba(0,20,50,.25))}
-body.kis .kcap{display:block}
+body.kis .kcap{display:none}
 /* masadaki ayarlar düğmesi: gerçekçi dişli simgesi */
 .gico{display:block;width:78%;height:78%;margin:auto;background:url(img/ui/gear3d.webp?h=1565be8) center/contain no-repeat;pointer-events:none}
 </style>
@@ -15722,4 +15722,36 @@ Object.assign(DICT,{'Kış Lig çerçevesi kazandın!':['You won the Winter Leag
  'Digor Kış Gecesi':['Digor Winter Night','Noche de invierno en Digor','Şeva Zivistanê ya Digorê'],'Kışa özel · ücretsiz':['Winter special · free','Especial de invierno · gratis','Taybet a zivistanê · belaş'],'Karlı köy, kızak ve yıldızlı gece':['Snowy village, sleigh and starry night','Pueblo nevado, trineo y noche estrellada','Gundê berfî, kizêk û şeva stêrkan']});
 })();
 </script>
+<style id="kis6css">
+/* ===== KIŞ 4.26 · kışlık ana menü butonları, pencere süsleri, lig armaları, "Kış Gecesi" tonu ===== */
+/* ana menü: karlı butonlar (kar ve buz sarkıtları düğme kutusunun dışına taşar) */
+body.kis .b-oyna .im{background-image:url(img/kis/menu/oyna.webp?h=9a10a9f)!important;inset:-1.13% -0.14% -0.56% 0.00%}
+body.kis .b-esli .im{background-image:url(img/kis/menu/esli.webp?h=327bec8)!important;inset:-1.63% 0.00% -4.62% 0.09%}
+body.kis .b-lig .im{background-image:url(img/kis/menu/lig.webp?h=0244a87)!important;inset:-2.44% 0.00% -5.70% 0.19%}
+body.kis .b-shop .im{background-image:url(img/kis/menu/shop.webp?h=a54bf6a)!important;inset:-4.16% 0.00% -6.41% 0.17%}
+body.kis .b-salon .im{background-image:url(img/kis/menu/salon.webp?h=66a5b28)!important;inset:-3.46% -0.09% -9.04% 0.09%}
+body.kis .b-kural .im{background-image:url(img/kis/menu/kural.webp?h=6f92ccc)!important;inset:-4.23% 0.00% -8.73% 0.09%}
+/* pencere süsleri: üst köşeler ve başlık levhası karlı (alt köşeler eski: kar alta yağmaz) */
+body.kis{--kotl:url(img/kis/ui/orn_tl.webp?h=b24b37e);--kotr:url(img/kis/ui/orn_tr.webp?h=459937f);--ktl:url(img/kis/ui/ttl_l.webp?h=876ec6f);--ktm:url(img/kis/ui/ttl_m.webp?h=d740aee);--ktr:url(img/kis/ui/ttl_r.webp?h=6cc177c);--ktrl:url(img/kis/ui/ttl_rl.webp?h=39940ab);--ktrr:url(img/kis/ui/ttl_rr.webp?h=fc0d82a)}
+/* pencere zemini: dalga yerine buz çiçeği deseni */
+body.kis .wvx>i{aspect-ratio:1054/914;width:calc(var(--ww)*1.08)}
+body.kis .wvx>.wl{--wi:url(img/kis/ui/frost_l.webp?h=be296c2);--wm:url(img/kis/ui/frost_l.webp?h=be296c2)}
+body.kis .wvx>.wr{--wi:url(img/kis/ui/frost_r.webp?h=3c3f97a);--wm:url(img/kis/ui/frost_r.webp?h=3c3f97a)}
+body.kis .win>.win-b::before{background:url(img/kis/ui/frost_l.webp?h=be296c2) left bottom/var(--wvw) auto no-repeat,url(img/kis/ui/frost_r.webp?h=3c3f97a) right bottom/var(--wvw) auto no-repeat!important}
+body.kis #mc.chmod::after,body.kis #mc.dkm::after{background:url(img/kis/ui/frost_l.webp?h=be296c2) left bottom/26vh auto no-repeat,url(img/kis/ui/frost_r.webp?h=3c3f97a) right bottom/26vh auto no-repeat!important}
+
+/* "Kış Gecesi" tonu: koyu gece laciverti, tepede hafif kuzey ışığı, panellerde ince buz kenarı; altın ve sarı butonlar aynı */
+body.kis{--kwbg:radial-gradient(90% 55% at 50% -8%,rgba(90,230,200,.24),transparent 70%),radial-gradient(120% 95% at 50% 0%,#1f4378 0,#10264b 48%,#050d22 100%);
+ --kpan:linear-gradient(rgba(18,42,80,.82),rgba(5,14,34,.9));--kpanb:inset 0 0 0 1px rgba(170,225,255,.22);
+ --krow:linear-gradient(90deg,rgba(170,225,245,.085),rgba(170,225,245,.03));--krowb:inset 0 1px 0 rgba(190,235,255,.12)}
+body.kis .win,body.kis #mc.wv,body.kis #mc.chmod,body.kis #mc.wide{background:var(--kwbg)!important}
+body.kis .pfc.wsc{background:radial-gradient(120% 80% at 50% 0,rgba(80,200,210,.12),rgba(3,10,26,.3) 60%),rgba(2,8,22,.55)!important}
+body.kis :is(.dzpn,.tqr,.lzroad,.lzhero){background:var(--kpan)!important;box-shadow:var(--kpanb)!important}
+body.kis .srow{background:var(--krow)!important;box-shadow:var(--krowb)}
+body.kis .rkc:not(.on):not(.itc){background:var(--krow)!important;box-shadow:var(--kpanb)}
+body.kis .rkp{background:radial-gradient(at 50% 40%,rgba(60,140,190,.55),rgba(10,30,70,.6) 75%)!important}
+body.kis :is(.msc.tsv,.cpk){background:radial-gradient(70% 65% at 50% 42%,#2a6fa8 0,#123f74 55%,#071d40 100%)!important}
+body.kis .vdisc{background:var(--kpan)!important}
+body.kis .btn.w{background:linear-gradient(#24497e,#10284c)!important}
+</style>
 </body></html>

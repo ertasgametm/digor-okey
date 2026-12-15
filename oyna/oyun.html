@@ -8440,9 +8440,9 @@ openShop=(o=>function(){preWarm('th');return o.apply(this,arguments)})(openShop)
 const SHP={};let SHPRE=0;
 function shAff(){const L=[];try{[RACKS,SHOPFR,MSA,PBG,CBT,CBG].forEach(A=>(A||[]).forEach(x=>{if(typeof x[2]=='number')L.push(x[2])}))}catch(e){}
  const c=P.coins|0;return[1,.9,.8].map(k=>L.filter(p=>Math.round(p*k)<=c).length).join('.')}
-function shSig(k){let v='';try{const q=vipCalc();v=q.t+':'+q.lv}catch(e){}
+function shSig(k){try{vipPrices()}catch(e){}let v='';try{const q=vipCalc();v=q.t+':'+q.lv}catch(e){}
  let own='';try{own=['racks','frames','cloths'].map(k=>(P[k]||[]).length).concat(Object.values(KIND).map(K=>(P[K.own]||[]).length)).join(',')}catch(e){}
- return[own,P.rack,P.frame,P.cloth,P.pbg,P.cbt,P.cbg,P.set.table,P.set.tst,P.set.lang,v,shAff()].concat(k=='cn'||k=='vp'?[Object.keys(typeof BPR=='object'&&BPR||{}).length,P.camp,P.stp?1:0,Math.floor(Date.now()/36e5)]:[]).join('|')}
+ return[own,P.rack,P.frame,P.cloth,P.pbg,P.cbt,P.cbg,P.set.table,P.set.tst,P.set.lang,v,shAff(),VPD,(()=>{try{const e=evNow('shop');return e?e.id+':'+e.p+':'+Math.floor(Date.now()/6e4):''}catch(x){return''}})()].concat(k=='cn'||k=='vp'?[Object.keys(typeof BPR=='object'&&BPR||{}).length,P.camp,P.stp?1:0,Math.floor(Date.now()/36e5)]:[]).join('|')}
 // #shC tek panelken onu bir sarmalayıcıya alır
 function shWrap(){let w=$('#shop .shpw');if(w)return w;const c=$('#shC');if(!c)return null;w=document.createElement('div');w.className='shpw';c.parentNode.insertBefore(w,c);w.appendChild(c);return w}
 function shAct(el){const w=shWrap();if(!w)return;w.querySelectorAll(':scope>.pfc').forEach(p=>{const on=p===el;p.classList.toggle('hid',!on);if(on)p.id='shC';else if(p.id=='shC')p.removeAttribute('id')})}
@@ -15752,8 +15752,8 @@ body.kis .vdisc{background:var(--kpan)!important}
 body.kis .btn.w{background:linear-gradient(#24497e,#10284c)!important}
 </style>
 <style id="kis427">
-body.kis #setup .op-bg{background-image:url(img/kis/oyna/bg_teras.webp)!important}
-body.kis .sl-c.at .sl-art,body.kis .gld.hr .gl-bg{background-image:url(img/kis/salon/card_at2.webp)}
+body.kis #setup .op-bg{background-image:url(img/kis/oyna/bg_teras.webp?h=9c44499)!important}
+body.kis .sl-c.at .sl-art,body.kis .gld.hr .gl-bg{background-image:url(img/kis/salon/card_at2.webp?h=ece9d59)}
 </style>
 <style id="fix426">
 /* 4.26 düzeltmeleri (mevsimden bağımsız) */

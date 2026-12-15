@@ -79,7 +79,7 @@ p{margin:0}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,-1%)}}
 .lvig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,220,150,.18),transparent 55%),linear-gradient(transparent 60%,rgba(20,10,0,.45))}
 #llogo{position:absolute;left:50%;top:39%;width:min(86vh,58vw);aspect-ratio:700/528;translate:-50% -50%}
-#llogo>i{position:absolute;inset:0;background:url(img/logo_digor.webp?h=70ca929) 0 0/100% 100% no-repeat}
+#llogo>i{position:absolute;inset:0;background:var(--klgd,url(img/logo_digor.webp?h=70ca929)) 0 0/100% 100% no-repeat}
 .lg-top{clip-path:polygon(0 0,37% 0,37% 27.5%,68% 27.5%,68% 0,100% 0,100% 70.5%,0 70.5%)}
 .lg-crown{clip-path:inset(0 32% 72.5% 37%)}
 .lg-bot{clip-path:inset(70.5% 0 0 0)}
@@ -91,7 +91,7 @@ p{margin:0}
 @keyframes lgC{0%{opacity:0;transform:translateY(-120%) rotate(-25deg)}70%{opacity:1}100%{transform:none}}
 @keyframes lgW{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg) translateY(-2%)}}
 .lg-shine{background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%) no-repeat!important;background-size:60% 100%!important;background-position:-80% 0!important;
- -webkit-mask:url(img/logo_digor.webp?h=70ca929) 0 0/100% 100%;mask:url(img/logo_digor.webp?h=70ca929) 0 0/100% 100%;mix-blend-mode:screen}
+ -webkit-mask:var(--klgd,url(img/logo_digor.webp?h=70ca929)) 0 0/100% 100%;mask:var(--klgd,url(img/logo_digor.webp?h=70ca929)) 0 0/100% 100%;mix-blend-mode:screen}
 #intro.s2 .lg-shine{animation:lgS 3.2s 1.9s ease-in-out infinite}
 @keyframes lgS{0%,55%{background-position:-80% 0}100%{background-position:200% 0}}
 #llogo{filter:drop-shadow(0 1.6vh 1.6vh rgba(40,10,0,.55))}
@@ -923,10 +923,10 @@ video::-webkit-media-controls,video::-webkit-media-controls-overlay-play-button,
 /* DİGOR taşlar dizilirken, OKEY 101 videonun sonunda girer */
 #intro.vid.s2 .lg-bot{animation-delay:2.5s}
 /* v3.8.2: logo gerçek parçalara ayrıldı (düz kesim yok). DİGOR+taç birlikte, OKEY 101 sonra; bitince orijinal logo */
-#llogo{background:url(img/logo_digor.webp?h=70ca929) 0 0/100% 100% no-repeat;background-size:0 0}
+#llogo{background:var(--klgd,url(img/logo_digor.webp?h=70ca929)) 0 0/100% 100% no-repeat;background-size:0 0}
 #llogo>.lg-top,#llogo>.lg-bot{clip-path:none!important}
-#llogo>.lg-top{background-image:url(img/logo_top.webp?h=796d99b)}
-#llogo>.lg-bot{background-image:url(img/logo_bot.webp?h=1bd7990)}
+#llogo>.lg-top{background-image:var(--klgt,url(img/logo_top.webp?h=796d99b))}
+#llogo>.lg-bot{background-image:var(--klgb,url(img/logo_bot.webp?h=1bd7990))}
 #llogo>.lg-crown{display:none!important}
 @keyframes lgT2{0%{opacity:0;transform:scale(.55)}55%{opacity:1;transform:scale(1.07)}80%{transform:scale(.98)}100%{opacity:1;transform:none}}
 @keyframes lgB2{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.1)}82%{transform:scale(.97)}100%{opacity:1;transform:none}}
@@ -2836,10 +2836,10 @@ body.web .vb3.c-rd{display:none!important}
 .win::before,.orn4,#mc.hend::after,#mc:not(.chmod):not(.dkm):not(.hend)::after{border:0!important;border-image:none!important;
  box-shadow:inset 0 0 0 calc(var(--bw)*.1) #4a2a05,inset 0 0 calc(var(--bw)*.12) calc(var(--bw)*.22) #c48a32,inset 0 0 0 calc(var(--bw)*.36) #fbe6a6,inset 0 0 0 calc(var(--bw)*.58) #ffd876,inset 0 0 0 calc(var(--bw)*.78) #eeb954,inset 0 0 0 calc(var(--bw)*.92) #b27628,inset 0 0 0 var(--bw) #5a370c!important}
 .win::before{inset:calc(var(--bw)*-.55)!important;border-radius:calc(var(--bw)*1.5)!important;
- background:var(--kotl,url(img/ui/orn_tl.webp?h=82bd08f)) left var(--bw) top var(--bw)/var(--os) var(--os) no-repeat,var(--kotr,url(img/ui/orn_tr.webp?h=94a02f7)) right var(--bw) top var(--bw)/var(--os) var(--os) no-repeat,url(img/ui/orn_bl.webp?h=68f6a70) left var(--bw) bottom var(--bw)/var(--os) var(--os) no-repeat,url(img/ui/orn_br.webp?h=b52e804) right var(--bw) bottom var(--bw)/var(--os) var(--os) no-repeat!important}
+ background:var(--kotl,url(img/ui/orn_tl.webp?h=82bd08f)) left var(--bw) top var(--bw)/var(--os) var(--os) no-repeat,var(--kotr,url(img/ui/orn_tr.webp?h=94a02f7)) right var(--bw) top var(--bw)/var(--os) var(--os) no-repeat,var(--kobl,url(img/ui/orn_bl.webp?h=68f6a70)) left var(--bw) bottom var(--bw)/var(--os) var(--os) no-repeat,var(--kobr,url(img/ui/orn_br.webp?h=b52e804)) right var(--bw) bottom var(--bw)/var(--os) var(--os) no-repeat!important}
 .win{border-radius:calc(var(--bw)*.9)!important}
 .orn4,#mc.hend::after,#mc:not(.chmod):not(.dkm):not(.hend)::after{inset:0!important;border-radius:inherit!important;
- background:var(--kotl,url(img/ui/orn_tl.webp?h=82bd08f)) left var(--bw) top var(--bw)/var(--os2) var(--os2) no-repeat,var(--kotr,url(img/ui/orn_tr.webp?h=94a02f7)) right var(--bw) top var(--bw)/var(--os2) var(--os2) no-repeat,url(img/ui/orn_bl.webp?h=68f6a70) left var(--bw) bottom var(--bw)/var(--os2) var(--os2) no-repeat,url(img/ui/orn_br.webp?h=b52e804) right var(--bw) bottom var(--bw)/var(--os2) var(--os2) no-repeat!important}
+ background:var(--kotl,url(img/ui/orn_tl.webp?h=82bd08f)) left var(--bw) top var(--bw)/var(--os2) var(--os2) no-repeat,var(--kotr,url(img/ui/orn_tr.webp?h=94a02f7)) right var(--bw) top var(--bw)/var(--os2) var(--os2) no-repeat,var(--kobl,url(img/ui/orn_bl.webp?h=68f6a70)) left var(--bw) bottom var(--bw)/var(--os2) var(--os2) no-repeat,var(--kobr,url(img/ui/orn_br.webp?h=b52e804)) right var(--bw) bottom var(--bw)/var(--os2) var(--os2) no-repeat!important}
 /* başlık levhası: uçlar + orta şerit üst üste (ince açık çizgi/dikiş yok) */
 .win-h h2::after,#mc .dxt::after,#mc.dkm>h3::after{border:0!important;border-image:none!important;
  background:url(img/ui/plate_l.webp?h=44182ae) left center/auto 100% no-repeat,url(img/ui/plate_r.webp?h=689bb82) right center/auto 100% no-repeat,url(img/ui/plate_m.webp?h=7d0e554) center center/calc(100% - var(--ph)*1.288 + 6px) 100% no-repeat!important}
@@ -7697,7 +7697,7 @@ function trnBuild(){let e=$('#trn');if(e)e.remove();e=document.createElement('di
    h+=`<i class="t trt${k%3==2?' w':''}" style="--w:${tw}px;left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;transform:rotate(${rot.toFixed(1)}deg)"></i>`}
   if(c%2==1){const x=(Math.random()-.5)*tw*.6,y=Math.random()*H-th/2;h+=`<i class="t trt" style="--w:${tw}px;left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;transform:rotate(${((Math.random()-.5)*70).toFixed(1)}deg)"></i>`}
   C.push(`<div class="trcol" style="left:${cx.toFixed(0)}px">${h}</div>`)}
- e.innerHTML=`<div class="trbg"></div><div class="trtl">${C.join('')}</div><div class="trc"><img src="img/logo_digor.webp" alt=""><span><i></i><i></i><i></i></span><small>${L_('Masa hazırlanıyor…')}</small></div>`;
+ e.innerHTML=`<div class="trbg"></div><div class="trtl">${C.join('')}</div><div class="trc"><img src="${document.body.classList.contains('kis')?'img/kis/logo_digor.webp':'img/logo_digor.webp'}" alt=""><span><i></i><i></i><i></i></span><small>${L_('Masa hazırlanıyor…')}</small></div>`;
  document.body.appendChild(e);return e}
 const trnOff=()=>!P.set.anim||(navigator.webdriver&&!window.__trnTest);// otomatik testlerde eski (anlık) akış
 function trnCover(cb,instant){if(TRN||trnOff()){cb&&cb();return}TRN=1;const e=trnBuild(),cs=[...e.querySelectorAll('.trcol')],W=innerWidth,H=innerHeight;
@@ -12326,7 +12326,7 @@ function drawKicker(){const s=kickerState(),im=SH(G.kitK);if(!im.complete||!im.n
  const fade=G.kick&&G.ph!='aim'&&G.ph!='keep'?cl((G.t-1.05-G.kick.dur)/.4,0,1):0;c.globalAlpha=1-fade*.55;
  c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(im,fx,fy,FW,FH,x,y,FW*sc,FH*sc);c.globalAlpha=1}
 /* kale solunda saha kenarı fotoğrafçısı: bekler → şut anında çeker (flaş) → makinesine bakar → yeni atışta bekler */
-const FOTO=()=>img('foto','img/penalti/foto.webp'),FCW=182,FCH=352,FX=-7.1,FZ=-.6;
+const FOTO=()=>document.body.classList.contains('kis')?img('fotok','img/kis/foto.webp'):img('foto','img/penalti/foto.webp'),FCW=182,FCH=352,FX=-7.1,FZ=-.6;
 function fotoF(){const k=G.kick;if(!k||G.ph=='aim'||G.ph=='pow'||G.ph=='keep'||G.ph=='intro')return 0;return G.t<.55?0:G.t<1.95?1:2}
 function drawFoto(){const im=FOTO();if(!im.complete||!im.naturalWidth)return;const f=fotoF(),sc=PS(FZ,1.78)/340,x=PX(FX,FZ),y=PY(FZ,0);
  c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(x,y-2*sc,74*sc,12*sc,0,0,7);c.fill();
@@ -14075,7 +14075,7 @@ body.lo .gl-hz>i,body.lo .gl-fan>i>b{animation:none}
 .s2a.at{background-image:url(img/sl2/art_at.webp?h=23859cb);background-position:center 20%}.s2a.ps{background-image:url(img/sl2/art_ps.webp?h=c73662b);background-position:center 20%}
 .s2o{position:absolute;width:5.2vh;height:5.2vh;z-index:3;pointer-events:none;background:center/contain no-repeat}
 .s2o.tl{left:-.5vh;top:-.5vh;background-image:var(--kotl,url(img/ui/orn_tl.webp?h=82bd08f))}.s2o.tr{right:-.5vh;top:-.5vh;background-image:var(--kotr,url(img/ui/orn_tr.webp?h=94a02f7))}
-.s2o.bl{left:-.5vh;bottom:-.5vh;background-image:url(img/ui/orn_bl.webp?h=68f6a70)}.s2o.br{right:-.5vh;bottom:-.5vh;background-image:url(img/ui/orn_br.webp?h=b52e804)}
+.s2o.bl{left:-.5vh;bottom:-.5vh;background-image:var(--kobl,url(img/ui/orn_bl.webp?h=68f6a70))}.s2o.br{right:-.5vh;bottom:-.5vh;background-image:var(--kobr,url(img/ui/orn_br.webp?h=b52e804))}
 .s2dv{flex:none;position:relative;width:84%;height:max(.25vh,1.5px);margin:.6vh 0 1vh;background:linear-gradient(90deg,transparent,#e2b54a 20%,#e2b54a 80%,transparent)}
 .s2dv>i{position:absolute;left:50%;top:50%;width:1.3vh;height:1.3vh;margin:-.65vh 0 0 -.65vh;rotate:45deg;background:#f2c54a;box-shadow:0 0 0 .3vh #11255f}
 .s2t{flex:none;font-family:TC,serif;font-weight:700;font-size:clamp(14px,5vh,27px);line-height:1;letter-spacing:.03em;white-space:nowrap;
@@ -14112,7 +14112,7 @@ body.lo .gl-hz>i,body.lo .gl-fan>i>b{animation:none}
 .s2im.st{width:11.4vh;height:11.4vh;margin:-1.6vh 0 -1vh}
 .s2nav::after{top:calc((var(--ti,0) + .5)*20% - .9vh);transition:top .25s}
 .s2o.o1{left:-.2vh;top:-.2vh;background-image:var(--kotl,url(img/ui/orn_tl.webp?h=82bd08f))}.s2o.o2{right:-.2vh;top:-.2vh;background-image:var(--kotr,url(img/ui/orn_tr.webp?h=94a02f7))}
-.s2o.o3{left:-.2vh;bottom:-.2vh;background-image:url(img/ui/orn_bl.webp?h=68f6a70)}.s2o.o4{right:-.2vh;bottom:-.2vh;background-image:url(img/ui/orn_br.webp?h=b52e804)}
+.s2o.o3{left:-.2vh;bottom:-.2vh;background-image:var(--kobl,url(img/ui/orn_bl.webp?h=68f6a70))}.s2o.o4{right:-.2vh;bottom:-.2vh;background-image:var(--kobr,url(img/ui/orn_br.webp?h=b52e804))}
 #slsh.emb{display:none!important}
 .s2shw{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:1.8vh;overflow:hidden;background:rgba(6,16,48,.45);box-shadow:inset 0 0 0 max(.2vh,1px) rgba(226,181,74,.45)}
 .s2shw>#slC{flex:1;min-height:0;overflow:auto;padding:1.2vh 1.6vh;margin:0;max-height:none;height:auto}
@@ -15729,7 +15729,7 @@ body.kis .b-shop .im{background-image:url(img/kis/menu/shop.webp?h=c2048f8)!impo
 body.kis .b-salon .im{background-image:url(img/kis/menu/salon.webp?h=437fc1b)!important;inset:-3.46% -0.09% -9.04% 0.09%}
 body.kis .b-kural .im{background-image:url(img/kis/menu/kural.webp?h=60d2eea)!important;inset:-4.23% 0.00% -8.73% 0.09%}
 /* pencere süsleri: üst köşeler ve başlık levhası karlı (alt köşeler eski: kar alta yağmaz) */
-body.kis{--kotl:url(img/kis/ui/orn_tl.webp?h=b24b37e);--kotr:url(img/kis/ui/orn_tr.webp?h=459937f);--ktl:url(img/kis/ui/ttl_l.webp?h=876ec6f);--ktm:url(img/kis/ui/ttl_m.webp?h=d740aee);--ktr:url(img/kis/ui/ttl_r.webp?h=6cc177c);--ktrl:url(img/kis/ui/ttl_rl.webp?h=39940ab);--ktrr:url(img/kis/ui/ttl_rr.webp?h=fc0d82a)}
+body.kis{--kotl:url(img/kis/ui/orn_tl.webp?h=b24b37e);--kotr:url(img/kis/ui/orn_tr.webp?h=459937f);--ktl:url(img/kis/ui/ttl_l.webp?h=876ec6f);--ktm:url(img/kis/ui/ttl_m.webp?h=d740aee);--ktr:url(img/kis/ui/ttl_r.webp?h=6cc177c);--ktrl:url(img/kis/ui/ttl_rl.webp?h=39940ab);--ktrr:url(img/kis/ui/ttl_rr.webp?h=fc0d82a);--kobl:url(img/kis/ui/orn_bl.webp?h=7545419);--kobr:url(img/kis/ui/orn_br.webp?h=c53c8ad);--klgd:url(img/kis/logo_digor.webp?h=bb54dea);--klgt:url(img/kis/logo_top.webp?h=95b1fd9);--klgb:url(img/kis/logo_bot.webp?h=001710a)}
 /* pencere zemini: dalga yerine buz çiçeği deseni */
 body.kis .wvx>i{aspect-ratio:1054/914;width:calc(var(--ww)*1.08)}
 body.kis .wvx>.wl{--wi:url(img/kis/ui/frost_l.webp?h=be296c2);--wm:url(img/kis/ui/frost_l.webp?h=be296c2)}
@@ -15782,6 +15782,29 @@ body:is(#q,*) .slg:not(.one){grid-template-columns:repeat(auto-fill,minmax(max(5
   all.forEach((e,i)=>{const c=i<best?cs[0]:cs[1];if(e.parentNode!==c||true)c.appendChild(e)})}catch(e){}}
  window.rBal=rBal;
  if(typeof openRules=='function')openRules=(o=>function(){const r=o.apply(this,arguments);requestAnimationFrame(()=>requestAnimationFrame(rBal));setTimeout(rBal,400);return r})(openRules);
+})();
+</script>
+<script>
+/* 4.27 · rozetler: hazır madalyon çerçeveleri (Bronz→Efsane) + kategori rengine boyanmış kurdele; ortadaki mine ve simge eskisi gibi */
+(function(){
+ const G={"1": [24.58, 19.54, 70.88, 70.88, 25], "2": [25.15, 20.19, 69.74, 69.74, 25], "3": [20.78, 22.82, 78.49, 70.17, 24], "4": [13.43, 9.2, 93.24, 92.11, 23], "5": [22.93, 18.18, 74.23, 73.78, 24]}, KDC=new Set(["#d0620a", "#1458b0", "#0e7a86", "#3e4fc4", "#17913a", "#a8246a", "#5d23a8", "#a8231a", "#c2357a", "#c78a00", "#167a2a", "#b8540f", "#0b5aa8", "#c2410c", "#c77a00", "#e8509c", "#2f8f3a", "#2c8ef0", "#ffb21a", "#2a2e36", "#d0420a", "#7a2fc4", "#7a3c02"]);
+ function art(b,ok){const t=b[6]||1,g=G[t],k='rz'+(++BUID),H=g[4],cx=60,cy=55,an=!!(ok&&P.set.anim&&P.set.gfx!='l');
+  const c5=String(b[5]||'').toLowerCase(),kd=KDC.has(c5)?'img/rozet/kd_'+c5.slice(1)+'.webp':'img/rozet/kd.webp';
+  const gs=ok?'':' style="filter:grayscale(1) brightness(.72)"';
+  const e1=mixC(b[4],'#ffffff',.12),e2=mixC(b[5],'#000000',.25),e3=mixC(b[5],'#000000',.62),is=28*H/25;
+  const ic=b[1]=='coin'?`<use href="#i-coin" x="${cx-is/2}" y="${cy-is/2}" width="${is}" height="${is}"/>`:`<use href="#i-${b[1]}" x="${cx-is/2}" y="${cy-is/2+1.4}" width="${is}" height="${is}" stroke="rgba(0,0,0,.55)" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><use href="#i-${b[1]}" x="${cx-is/2}" y="${cy-is/2}" width="${is}" height="${is}" stroke="#fff" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let s=`<svg viewBox="0 0 120 132" class="bsv bs13"><defs><radialGradient id="${k}e" cx=".42" cy=".34" r=".8"><stop offset="0" stop-color="${e1}"/><stop offset=".55" stop-color="${e2}"/><stop offset="1" stop-color="${e3}"/></radialGradient>
+  <linearGradient id="${k}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="${k}c"><circle cx="${cx}" cy="${cy}" r="${H}"/></clipPath></defs>
+  <image href="${kd}" x="37" y="62" width="46" height="66"${gs}/>
+  <circle cx="${cx}" cy="${cy}" r="${H+1.5}" fill="url(#${k}e)"/>
+  <g clip-path="url(#${k}c)"><ellipse cx="${cx}" cy="${cy-H*.55}" rx="${H*.85}" ry="${H*.45}" fill="url(#${k}g)"/></g>
+  <image href="img/rozet/m${t}.webp" x="${g[0]}" y="${g[1]}" width="${g[2]}" height="${g[3]}"${gs}/>${ic}</svg>`;
+  if(!ok)return bgGray(s);
+  if(!an)return s;
+  let x='';if(t>=3){const r=H-1,d=(4.2+t*.4).toFixed(1);x+=`<i class="bsh" style="left:${((cx-r)/1.2).toFixed(2)}%;top:${((cy-r)/1.32).toFixed(2)}%;width:${(2*r/1.2).toFixed(2)}%;height:${(2*r/1.32).toFixed(2)}%;--d:${d}s"></i>`}
+  if(t>=4)x+=[[14,18,0],[104,24,.8],[106,88,1.6]].map(([px,py,dl])=>`<i class="bsp" style="left:${(px/1.2).toFixed(2)}%;top:${(py/1.32).toFixed(2)}%;animation-delay:${dl}s"></i>`).join('');
+  return s+x}
+ try{if(typeof bdgArt=='function'&&typeof mixC=='function'&&typeof bgGray=='function')bdgArt=art}catch(e){}
 })();
 </script>
 </body></html>

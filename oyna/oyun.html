@@ -15731,10 +15731,11 @@ body.kis .b-kural .im{background-image:url(img/kis/menu/kural.webp?h=60d2eea)!im
 /* pencere süsleri: üst köşeler ve başlık levhası karlı (alt köşeler eski: kar alta yağmaz) */
 body.kis{--kotl:url(img/kis/ui/orn_tl.webp?h=b24b37e);--kotr:url(img/kis/ui/orn_tr.webp?h=459937f);--ktl:url(img/kis/ui/ttl_l.webp?h=876ec6f);--ktm:url(img/kis/ui/ttl_m.webp?h=d740aee);--ktr:url(img/kis/ui/ttl_r.webp?h=6cc177c);--ktrl:url(img/kis/ui/ttl_rl.webp?h=39940ab);--ktrr:url(img/kis/ui/ttl_rr.webp?h=fc0d82a)}
 /* pencere zemini: dalga yerine buz çiçeği deseni */
-body.kis .wvx>.wl{--wi:url(img/kis/ui/frost_l.webp?h=5ca9b78);--wm:url(img/kis/ui/frost_ml.webp?h=0991ef0)}
-body.kis .wvx>.wr{--wi:url(img/kis/ui/frost_r.webp?h=daded51);--wm:url(img/kis/ui/frost_mr.webp?h=36559d4)}
-body.kis .win>.win-b::before{background:url(img/kis/ui/frost_l.webp?h=5ca9b78) left bottom/var(--wvw) auto no-repeat,url(img/kis/ui/frost_r.webp?h=daded51) right bottom/var(--wvw) auto no-repeat!important}
-body.kis #mc.chmod::after,body.kis #mc.dkm::after{background:url(img/kis/ui/frost_l.webp?h=5ca9b78) left bottom/26vh auto no-repeat,url(img/kis/ui/frost_r.webp?h=daded51) right bottom/26vh auto no-repeat!important}
+body.kis .wvx>i{aspect-ratio:1054/914;width:calc(var(--ww)*1.08)}
+body.kis .wvx>.wl{--wi:url(img/kis/ui/frost_l.webp?h=be296c2);--wm:url(img/kis/ui/frost_l.webp?h=be296c2)}
+body.kis .wvx>.wr{--wi:url(img/kis/ui/frost_r.webp?h=3c3f97a);--wm:url(img/kis/ui/frost_r.webp?h=3c3f97a)}
+body.kis .win>.win-b::before{background:url(img/kis/ui/frost_l.webp?h=be296c2) left bottom/var(--wvw) auto no-repeat,url(img/kis/ui/frost_r.webp?h=3c3f97a) right bottom/var(--wvw) auto no-repeat!important}
+body.kis #mc.chmod::after,body.kis #mc.dkm::after{background:url(img/kis/ui/frost_l.webp?h=be296c2) left bottom/26vh auto no-repeat,url(img/kis/ui/frost_r.webp?h=3c3f97a) right bottom/26vh auto no-repeat!important}
 
 /* "Kış Gecesi" tonu: koyu gece laciverti, tepede hafif kuzey ışığı, panellerde ince buz kenarı; altın ve sarı butonlar aynı */
 body.kis{--kwbg:radial-gradient(90% 55% at 50% -8%,rgba(90,230,200,.24),transparent 70%),radial-gradient(120% 95% at 50% 0%,#1f4378 0,#10264b 48%,#050d22 100%);
@@ -15752,6 +15753,10 @@ body.kis .btn.w{background:linear-gradient(#24497e,#10284c)!important}
 </style>
 <style id="fix426">
 /* 4.26 düzeltmeleri (mevsimden bağımsız) */
+/* ASIL TİTREME SEBEBİ: Oyun Salonu'nun .s2{display:flex} kuralı giriş ekranının #intro.s2 sınıfına da uyuyordu;
+   giriş ekranı açılıştan sonra hiç kapanmıyor, arkada kalıp (Ken Burns arka planı, logo parıltısı, yükleme çubuğu, iki video)
+   her karede çiziliyor ve ekran kartı belleğini dolduruyordu. Yüksek grafikte pencere parçaları ve atlar bu yüzden bir an kayboluyordu. */
+#intro:not(.on){display:none!important}
 /* el sonu penceresi: GALİBİYET/MAĞLUBİYET levhasının üstü pencere kenarında kesilmesin */
 #mc.hend>.he-hd{margin-top:max(2vh,8px)!important}
 /* oyun salonu mağazası: profil arka planı önizlemesinde isim ve çerçeve taşmasın */

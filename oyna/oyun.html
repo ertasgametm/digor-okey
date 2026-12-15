@@ -6278,7 +6278,7 @@ const kDaysLeft=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMon
 const kPrice=(id,def)=>(typeof priceOf=='function'?priceOf(id,def):def);
 const kFr=()=>(typeof onOK=='function'&&onOK()&&typeof onFriends=='function')?onFriends():[];
 const kMail=()=>(typeof LEGAL!='undefined'?LEGAL.mail:'ertasgametm@gmail.com');
-const APPVER='4.26',kVer=()=>APPVER;
+const APPVER='4.27',kVer=()=>APPVER;
 // ---- bilgi tabanı: id, q (öneri düğmesi metni), k (anahtar kelimeler), a (cevap), m (ayrıntı), f (sonraki öneriler), ask ----
 // anahtar kelime: 4+ harfli kelimeler kök olarak eşleşir (okeyi, coinlerim...). '=' tam kelime, '*' kök, '~' zayıf, '!' güçlü
 const KB=[];
@@ -8422,7 +8422,7 @@ function preRun(){if(PREB>=3||!PREQ.length)return;const [u,im]=PREQ.shift();PREB
  im.onload=()=>{(im.decode?im.decode():Promise.resolve()).then(done,done)};im.onerror=done;im.src=u;preRun()}
 const PRESET={
  th:()=>[].concat(THL.rk.map(i=>`img/th/rk_${i}.webp`),THL.fr.map(i=>`img/th/fr_${i}.webp`),THL.pb.map(i=>`img/th/pb_${i}.webp`)),
- salon:()=>['img/salon/card_at2.webp','img/salon/card_shop2.webp','img/salon/track3.webp','img/salon/idle.webp','img/salon/horses14.webp','img/salon/finish.webp',
+ salon:()=>['img/salon/card_at2.webp','img/salon/card_shop2.webp',(((d=>{const m=d.getMonth();return(m==11||m<2||(m==2&&d.getDate()<=21))})(new Date())&&P.set.kis!==0)?'img/kis/track3_kis.webp':'img/salon/track3.webp'),'img/salon/idle.webp','img/salon/horses14.webp','img/salon/finish.webp',
   'img/th/rk_hipodrom.webp','img/th/rk_altinnal.webp','img/th/rk_cawres.webp','img/th/fr_nal.webp','img/th/fr_kupa.webp','img/th/fr_cawres.webp','img/th/pb_hipodrom.webp','img/th/pb_finis.webp','img/cloth/mcim_s.webp']};
 function preWarm(k){try{PRESET[k]().forEach(preImg)}catch(e){}}
 // salona girince yarış ve mağaza görselleri hazırlanır; menüye ilk gelişten sonra boşta tüm küçük önizlemeler
@@ -12162,16 +12162,16 @@ function startTurn(){const me=G.turn==0;G.aim=null;G.dive=null;G.kick=null;G.rip
  if(!me){G.aiT=R(1.1,1.5)}}
 // atış planı: hedef (gx,gy), hız; kalecinin seçtiği nokta; sonuç
 function plan(gx,gy,pow,kg){const out=Math.abs(gx)>1.05||gy>1.03,post=!out&&(Math.abs(gx)>.97||gy>.955);
- let save=false;if(!out&&!post&&kg){let r=(kg.me?.46:.36)-(pow>.6?(pow-.6)*.35:0)+(pow<.4?(.4-pow)*.8:0);if(Math.abs(gx)>.78&&gy>.68)r-=.12;else if(Math.abs(gx)>.85)r-=.06;
+ let save=false;if(!out&&!post&&kg){let r=(kg.me?.5:.33)-(pow>.6?(pow-.6)*.35:0)+(pow<.4?(.4-pow)*.8:0);if(Math.abs(gx)>.78&&gy>.68)r-=.12;else if(Math.abs(gx)>.85)r-=.06;
   if(kg.c){save=Math.abs(gx)<.2&&gy<.82}// ortada duran kaleci: top gövdeye gelirse tutar
   else{// kaleci gövdeden uzandığı noktaya kadar bir hattı kapatır
    const ax=kg.gx*(Math.abs(kg.gx)>.45?.55:.25),ay=.2,bx=kg.gx,by=kg.gy,py=gy*.65,ay2=ay*.65,by2=by*.65,vx=bx-ax,vy=by2-ay2,L=vx*vx+vy*vy||1e-6,u=cl(((gx-ax)*vx+(py-ay2)*vy)/L,0,1);
    const dl=Math.hypot(gx-(ax+vx*u),py-(ay2+vy*u)),de=Math.hypot(gx-bx,(gy-by)*.65);save=de<r||dl<r*.72}}
  const dur=.78-pow*.36;return{gx,gy,pow,dur,res:out?'aut':post?'direk':save?'kurt':'gol',kg}}
 function shoot(){// oyuncunun şutu
- const a=G.aim,p=G.pow;const sig=.034+Math.max(0,Math.abs(p-.72)-.17)*.7;let gx=a.gx+gauss()*sig,gy=a.gy+gauss()*sig*.8+(p>.92?(p-.92)*3:0);
+ const a=G.aim,p=G.pow;const sig=.03+Math.max(0,Math.abs(p-.72)-.19)*.6;let gx=a.gx+gauss()*sig,gy=a.gy+gauss()*sig*.8+(p>.92?(p-.92)*3:0);
  // rakip kaleci tahmini
- const L=G.opp.lv,guess=Math.min(.48,.2+.03*L);let kg;
+ const L=G.opp.lv,guess=Math.min(.42,.17+.026*L);let kg;
  if(Math.random()<guess)kg={gx:gx+gauss()*.16,gy:cl(gy+gauss()*.15,0,1)};else{const r=Math.random();kg=r<.12?{gx:0,gy:R(.1,.7)}:{gx:(r<.56?-1:1)*R(.45,.9),gy:R(.05,.85)}}
  G.kick=plan(gx,gy,p,kg);G.ph='run';G.t=0;hud()}
 function aiShoot(){const L=G.opp.lv,sig=Math.max(.045,.085-.004*L);let gx,gy;
@@ -12347,7 +12347,7 @@ function drawKeepZones(){if(G.ph!='keep'&&!(G.ph=='run'&&G.turn==1&&!G.dive))ret
 function frame(now){raf=0;if(!G||!cv||!document.getElementById('pen')||!document.getElementById('pen').classList.contains('on'))return;raf=requestAnimationFrame(frame);
  const dt=Math.min(.05,last?(now-last)/1000:.016);last=now;G.t+=dt;layout();
  // güç çubuğu
- if(G.ph=='pow'){G.pow+=G.pdir*dt*(.9+.03*G.opp.lv);if(G.pow>1){G.pow=1;G.pdir=-1}if(G.pow<0){G.pow=0;G.pdir=1}const e=document.getElementById('pnPowI');if(e){e.style.transform=`translateY(${(-G.pow*POWH).toFixed(1)}px)`;e.dataset.v=(G.pow*100).toFixed(1)}}
+ if(G.ph=='pow'){G.pow+=G.pdir*dt*(.86+.028*G.opp.lv);if(G.pow>1){G.pow=1;G.pdir=-1}if(G.pow<0){G.pow=0;G.pdir=1}const e=document.getElementById('pnPowI');if(e){e.style.transform=`translateY(${(-G.pow*POWH).toFixed(1)}px)`;e.dataset.v=(G.pow*100).toFixed(1)}}
  if(G.ph=='keep'&&G.t>G.aiT){aiShoot()}
  if(G.ph=='run'&&G.t>=1.0&&G.ball.st=='spot')launch();
  stepBall(dt);stepKeeper();
@@ -14175,7 +14175,7 @@ body.lo .gl-hz>i,body.lo .gl-fan>i>b{animation:none}
 (function(){
 const SU=['kupa','karo','sinek','maca'],RK=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const URLS={
- hr:['img/salon/horses14.webp','img/salon/track3.webp','img/salon/hp_all.webp','img/salon/idle.webp','img/salon/finish.webp','img/salon/card_at2.webp'],
+ hr:['img/salon/horses14.webp',(((d=>{const m=d.getMonth();return(m==11||m<2||(m==2&&d.getDate()<=21))})(new Date())&&P.set.kis!==0)?'img/kis/track3_kis.webp':'img/salon/track3.webp'),'img/salon/hp_all.webp','img/salon/idle.webp','img/salon/finish.webp','img/salon/card_at2.webp'],
  ps:(()=>{const a=['img/pisti/arka.webp','img/pisti/masa.webp','img/salon/card_pisti.webp'];SU.forEach(s=>RK.forEach(r=>a.push(`img/pisti/${s}_${r}.webp`)));return a})(),
  pn:['img/penalti/saha.webp','img/penalti/seyirci.webp','img/penalti/oyuncu_tur.webp','img/penalti/top.webp','img/penalti/kosu.webp','img/penalti/kaleci_y.webp']};
 const TIPS={hr:['Atlar piste çıkıyor…','Jokeyler hazırlanıyor…','Tribünler doluyor…'],ps:['Kartlar karılıyor…','Masa hazırlanıyor…','Deste dağıtılıyor…'],pn:['Stat ışıkları yanıyor…','Oyuncular ısınıyor…','Kaleci yerini alıyor…']};
@@ -15518,12 +15518,9 @@ Object.assign(DICT,{'Kış Takvimi':['Winter Calendar','Calendario de invierno',
 .ksn{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden;display:none}
 body.kis .ksn{display:block}
 body.lo .ksn,body.noanim .ksn{display:none!important}
-.ksn::before,.ksn::after{content:'';position:absolute;inset:0;background-repeat:repeat;
- background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 1.5px,transparent 2.3px),radial-gradient(circle,rgba(255,255,255,.75) 0 1px,transparent 1.7px),radial-gradient(circle,rgba(255,255,255,.6) 0 2.6px,transparent 3.4px);
- background-size:180px 180px,120px 140px,260px 240px;background-position:0 0,40px 60px,90px 30px;animation:ksnA 14s linear infinite}
-.ksn::after{background-size:230px 200px,150px 170px,330px 280px;background-position:70px 20px,10px 90px,150px 120px;animation:ksnB 21s linear infinite;opacity:.6}
-@keyframes ksnA{to{background-position:60px 360px,80px 420px,130px 510px}}
-@keyframes ksnB{to{background-position:110px 400px,40px 510px,190px 680px}}
+/* 4.26: kar artık yalnız kaydırılan hazır bir desen (ekran kartında döner, her karede yeniden çizilmez) */
+.ksn::before{content:'';position:absolute;left:0;right:0;top:-256px;height:calc(100% + 256px);background:url(img/kis/kar_tile.webp?h=829fd06) 0 0/256px 256px repeat;animation:ksnT 11s linear infinite;will-change:transform;opacity:.85}
+@keyframes ksnT{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,256px,0)}}
 /* lig: kış sezonu */
 
 #lig .lgks{display:none;position:absolute;z-index:7;left:3.2%;top:2.2%;padding:.5vh 1.6vh;border-radius:99px;font-family:G,P,sans-serif;font-weight:800;font-size:max(11px,2.6vh);color:#eaf6ff;
@@ -15567,7 +15564,7 @@ kapDaily=(o=>function(){const S0=P.soc,n0=(S0&&S0.ch&&S0.ch[KAP]||[]).length;con
 function snowIn(host){if(!host||host.querySelector(':scope>.ksn'))return;const d=document.createElement('div');d.className='ksn';host.appendChild(d)}
 function kisLayers(){try{if(!document.body.classList.contains('kis'))return;
  const lw=$('#lig .win');if(lw){snowIn(lw);if(!lw.querySelector('.lgks'))lw.insertAdjacentHTML('beforeend',`<div class="lgks" onclick="toast('❄ '+L_('Kış sezonu: 1 Ocak’taki sezondan itibaren her lige kış çerçevesi de verilecek!'))">❄ ${L_('Kış Sezonu')}</div>`)}
- const hv=$('#hrs .hr-view');if(hv)snowIn(hv);const pn=$('#pen');if(pn)snowIn(pn)}catch(e){}}
+ const pn=$('#pen');if(pn)snowIn(pn);const ko=$('#hrs .hr-view>.ksn');if(ko)ko.remove()}catch(e){}}
 setInterval(kisLayers,1500);
 Object.assign(DICT,{'Kış Sezonu':['Winter Season','Temporada de invierno','Demsala zivistanê'],
  'Kış sezonu: 1 Ocak’taki sezondan itibaren her lige kış çerçevesi de verilecek!':['Winter season: from the 1 January season, every league also gets a winter frame!','Temporada de invierno: desde la temporada del 1 de enero, cada liga también da un marco de invierno.','Demsala zivistanê: ji demsala 1ê Çileyê ve, her lîg çarçoveyeke zivistanê jî dide!']});
@@ -15725,12 +15722,12 @@ Object.assign(DICT,{'Kış Lig çerçevesi kazandın!':['You won the Winter Leag
 <style id="kis6css">
 /* ===== KIŞ 4.26 · kışlık ana menü butonları, pencere süsleri, lig armaları, "Kış Gecesi" tonu ===== */
 /* ana menü: karlı butonlar (kar ve buz sarkıtları düğme kutusunun dışına taşar) */
-body.kis .b-oyna .im{background-image:url(img/kis/menu/oyna.webp?h=9a10a9f)!important;inset:-1.13% -0.14% -0.56% 0.00%}
-body.kis .b-esli .im{background-image:url(img/kis/menu/esli.webp?h=327bec8)!important;inset:-1.63% 0.00% -4.62% 0.09%}
-body.kis .b-lig .im{background-image:url(img/kis/menu/lig.webp?h=0244a87)!important;inset:-2.44% 0.00% -5.70% 0.19%}
-body.kis .b-shop .im{background-image:url(img/kis/menu/shop.webp?h=a54bf6a)!important;inset:-4.16% 0.00% -6.41% 0.17%}
-body.kis .b-salon .im{background-image:url(img/kis/menu/salon.webp?h=66a5b28)!important;inset:-3.46% -0.09% -9.04% 0.09%}
-body.kis .b-kural .im{background-image:url(img/kis/menu/kural.webp?h=6f92ccc)!important;inset:-4.23% 0.00% -8.73% 0.09%}
+body.kis .b-oyna .im{background-image:url(img/kis/menu/oyna.webp?h=8677ca4)!important;inset:-1.13% -0.14% -0.56% 0.00%}
+body.kis .b-esli .im{background-image:url(img/kis/menu/esli.webp?h=5fd1173)!important;inset:-1.63% 0.00% -4.62% 0.09%}
+body.kis .b-lig .im{background-image:url(img/kis/menu/lig.webp?h=d954cf5)!important;inset:-2.44% 0.00% -5.70% 0.19%}
+body.kis .b-shop .im{background-image:url(img/kis/menu/shop.webp?h=c2048f8)!important;inset:-4.16% 0.00% -6.41% 0.17%}
+body.kis .b-salon .im{background-image:url(img/kis/menu/salon.webp?h=437fc1b)!important;inset:-3.46% -0.09% -9.04% 0.09%}
+body.kis .b-kural .im{background-image:url(img/kis/menu/kural.webp?h=60d2eea)!important;inset:-4.23% 0.00% -8.73% 0.09%}
 /* pencere süsleri: üst köşeler ve başlık levhası karlı (alt köşeler eski: kar alta yağmaz) */
 body.kis{--kotl:url(img/kis/ui/orn_tl.webp?h=b24b37e);--kotr:url(img/kis/ui/orn_tr.webp?h=459937f);--ktl:url(img/kis/ui/ttl_l.webp?h=876ec6f);--ktm:url(img/kis/ui/ttl_m.webp?h=d740aee);--ktr:url(img/kis/ui/ttl_r.webp?h=6cc177c);--ktrl:url(img/kis/ui/ttl_rl.webp?h=39940ab);--ktrr:url(img/kis/ui/ttl_rr.webp?h=fc0d82a)}
 /* pencere zemini: dalga yerine buz çiçeği deseni */
@@ -15754,4 +15751,35 @@ body.kis :is(.msc.tsv,.cpk){background:radial-gradient(70% 65% at 50% 42%,#2a6fa
 body.kis .vdisc{background:var(--kpan)!important}
 body.kis .btn.w{background:linear-gradient(#24497e,#10284c)!important}
 </style>
+<style id="fix426">
+/* 4.26 düzeltmeleri (mevsimden bağımsız) */
+/* pencere parıltısı (maskeli kayan ışık) Yüksek grafikte pencereleri kasıyordu: kaldırıldı */
+.wvx .wg{display:none!important}
+/* el sonu penceresi: GALİBİYET/MAĞLUBİYET levhasının üstü pencere kenarında kesilmesin */
+#mc.hend>.he-hd{margin-top:max(2vh,8px)!important}
+/* oyun salonu mağazası: profil arka planı önizlemesinde isim ve çerçeve taşmasın */
+.slk-p .pbc{gap:1vh;padding:0 1.2vh;overflow:hidden}
+.slk-p .pbc .avb{--s:max(6.4vh,26px);flex:none}
+.slk-p .pbc>span{min-width:0;flex:1 1 auto;overflow:hidden}
+.slk-p .pbc b,.slk-p .pbc small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slk-p .pbc b{font-size:clamp(10px,2.5vh,14px)}
+.slk-p .pbc small{font-size:clamp(8px,1.8vh,10px)}
+.slk-p .sfp .avb{--s:max(7vh,28px)}
+.slk-p .ttp{gap:.9vh;padding:.8vh 1vh;overflow:hidden}
+.slk-p .ttp em{overflow:hidden;text-overflow:ellipsis;font-size:clamp(8px,2.1vh,12px)}
+.slk-p .ttp b{font-size:clamp(9px,2.4vh,13px)}
+.slk-p .cbc .msg span{word-break:normal;overflow-wrap:normal;hyphens:none}
+body:is(#q,*) .slg:not(.one){grid-template-columns:repeat(auto-fill,minmax(max(58vh,280px),1fr))!important}
+</style>
+<script>
+/* kurallar: sonradan eklenen bölümler hep sağ sütuna gidiyordu; iki sütun okunuş sırası korunarak dengelenir */
+(function(){
+ function rBal(){try{const cs=document.querySelectorAll('#rules .rcol');if(cs.length!==2)return;const all=[...cs[0].children,...cs[1].children];if(all.length<2)return;
+  const h=all.map(e=>e.getBoundingClientRect().height+8);if(!h.some(x=>x>8))return;const T=h.reduce((a,b)=>a+b,0);
+  let acc=0,best=0,bd=1e9;for(let i=0;i<all.length;i++){acc+=h[i];const d=Math.abs(T-2*acc);if(d<bd){bd=d;best=i+1}}
+  all.forEach((e,i)=>{const c=i<best?cs[0]:cs[1];if(e.parentNode!==c||true)c.appendChild(e)})}catch(e){}}
+ window.rBal=rBal;
+ if(typeof openRules=='function')openRules=(o=>function(){const r=o.apply(this,arguments);requestAnimationFrame(()=>requestAnimationFrame(rBal));setTimeout(rBal,400);return r})(openRules);
+})();
+</script>
 </body></html>

@@ -15609,6 +15609,14 @@ body.vca #vcb{display:flex}
 @keyframes vcPulse{50%{opacity:.45}}
 .avb.vspk{box-shadow:0 0 0 3px #3ccf6e,0 0 14px 4px rgba(60,207,110,.75)!important;transition:box-shadow .08s}
 .vcm-note{font-size:.8em;opacity:.8}
+/* v4.27: mikrofon sohbet düğmesinin yanında; eşin kutusunda hoparlör (konuştukça yeşil yanıp söner, dokununca susturur) */
+#strip #vcb{width:max(7vh,28px)!important;height:max(7vh,28px)!important;flex:none;margin-left:.9vh}
+#vcb.mu{box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)!important}
+#s2 .vsp{position:absolute;right:-.8vh;top:50%;transform:translate(100%,-50%);width:max(7.4vh,28px);height:max(7.4vh,28px);border-radius:max(1.8vh,7px);display:flex;align-items:center;justify-content:center;border:none;padding:0;pointer-events:auto;cursor:pointer;z-index:8;transition:background .12s,box-shadow .12s}
+#s2 .vsp svg{width:66%;height:66%;color:#fff;pointer-events:none}
+#s2 .vsp.idle{background:linear-gradient(#4aa3f0,#1f6fc4);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),0 2px 4px rgba(0,0,0,.4)}
+#s2 .vsp.talk{background:linear-gradient(#5cf08e,#1aa653);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),0 0 1.2vh .5vh rgba(80,240,140,.9)}
+#s2 .vsp.mute{background:linear-gradient(#e2574c,#a8261e);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),0 2px 4px rgba(0,0,0,.4)}
 </style>
 <script>
 /* ===== SESLİ SOHBET =====
@@ -15616,19 +15624,26 @@ body.vca #vcb{display:flex}
    sunucuda kaydedilmez. Bağlantı kurmak için masanın mevcut efekt kanalı (rooms/{oda}/fx) kullanılır, ek kural gerekmez.
    Düğme: Kapalı → (dokun) Açık → (dokun) Mikrofon kapalı → (dokun) Açık … · Eşinin sesini kapatmak: eşinin avatarına dokun. */
 (function(){
-const VC={on:0,pc:null,ls:null,au:null,mic:1,spk:1,pend:null,sid:'',an:null,tm:0,try:0,ann:0};
+const VC={talk:0,on:0,pc:null,ls:null,au:null,mic:1,spk:1,pend:null,sid:'',an:null,tm:0,try:0,ann:0};
 window.VCH={VC,avail:()=>avail()};
 const MIC='<svg class="vci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
 const MICX='<svg class="vci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7M3.5 3.5l17 17"/></svg>';
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18.3 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+const SPKX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
 const partner=()=>(OG.me+2)%4;
 const caller=()=>OG.me<partner();
 function avail(){try{return isOnl()&&OG.rid&&M.md&&M.md.esli&&S&&!S.wait&&!S.over&&OG.pl&&OG.pl[partner()]&&OG.pl[partner()].uid&&!OG.left[partner()]&&!(window.blkIs&&blkIs(OG.pl[partner()].uid))}catch(e){return false}}
 function ice(){const L=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}];try{const t=CFG&&CFG.d&&CFG.d.turn;if(t){const a=typeof t=='string'?JSON.parse(t):t;(Array.isArray(a)?a:[a]).forEach(x=>x&&x.urls&&L.push(x))}}catch(e){}return L}
 function send(t,o){try{fxSend(Object.assign({k:'rtc',t,to:partner(),sid:VC.sid},o||{}))}catch(e){}}
 function ui(){const b=$('#vcb');document.body.classList.toggle('vca',avail());if(!b)return;
- const con=VC.pc&&VC.pc.connectionState=='connected';b.classList.toggle('on',!!VC.on&&VC.mic);b.classList.toggle('mu',!!VC.on&&!VC.mic);b.classList.toggle('wt',!!VC.on&&!con);
- b.classList.toggle('pt',!VC.on&&!!VC.pend);b.innerHTML=(VC.on&&!VC.mic?MICX:MIC)+'<i class="vcd"></i>'}
-function ensureBtn(){const h=$('#hr');if(!h||$('#vcb'))return;h.insertAdjacentHTML('afterbegin',`<button class="gbtn b sq" id="vcb" onclick="vcTap()" aria-label="${L_('Sesli sohbet')}"></button>`);ui()}
+ const con=VC.pc&&VC.pc.connectionState=='connected';const mon=!!VC.on&&!!VC.mic;b.classList.toggle('on',mon);b.classList.toggle('mu',!mon);b.classList.toggle('wt',!!VC.on&&!con);
+ b.classList.toggle('pt',!VC.on&&!!VC.pend);const ic=mon?'m1':'m0';if(b.dataset.ic!==ic){b.dataset.ic=ic;b.innerHTML=(mon?MIC:MICX)+'<i class="vcd"></i>'}spkUI()}
+// eşin kutusundaki hoparlör: sesli bağlantı kurulunca görünür
+function spkUI(){const s=$('#s2');if(!s)return;let h=s.querySelector('.vsp');const show=!!VC.on&&!!VC.pc&&VC.pc.connectionState=='connected'&&avail();
+ if(!show){if(h)h.remove();return}
+ if(!h){s.insertAdjacentHTML('beforeend',`<button class="vsp" onclick="event.stopPropagation();vcSpk()" aria-label="${L_('Eşinin sesi')}"></button>`);h=s.querySelector('.vsp')}
+ const st=!VC.spk?'mute':VC.talk?'talk':'idle';if(h.dataset.st!==st){h.dataset.st=st;h.className='vsp '+st}const ic=VC.spk?'s1':'s0';if(h.dataset.ic!==ic){h.dataset.ic=ic;h.innerHTML=VC.spk?SPK:SPKX}}
+function ensureBtn(){const q=$('#qcb');if(!q)return;const b=$('#vcb');if(b){if(b.previousElementSibling!==q)q.after(b);return}q.insertAdjacentHTML('afterend',`<button class="gbtn b sq" id="vcb" onclick="vcTap()" aria-label="${L_('Sesli sohbet')}"></button>`);ui()}
 function waitIce(pc,ms){return new Promise(r=>{if(pc.iceGatheringState=='complete')return r();const t=setTimeout(r,ms);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState=='complete'){clearTimeout(t);r()}})})}
 function closePc(){try{if(VC.pc){VC.pc.onconnectionstatechange=null;VC.pc.close()}}catch(e){}VC.pc=null;spk(0,0);spk(2,0)}
 function newPc(){closePc();const pc=new RTCPeerConnection({iceServers:ice()});VC.pc=pc;
@@ -15645,7 +15660,7 @@ let MT=null;const MS={};
 function meter(stream,l){try{const C=(typeof AC!='undefined'&&AC)?AC:(window.__vcAC||(window.__vcAC=new (window.AudioContext||window.webkitAudioContext)()));if(C.state=='suspended')C.resume();const src=C.createMediaStreamSource(stream),an=C.createAnalyser();an.fftSize=512;src.connect(an);MS[l]={an,d:new Uint8Array(an.fftSize)};
  if(!MT)MT=setInterval(()=>{for(const k in MS){const m=MS[k];m.an.getByteTimeDomainData(m.d);let s=0;for(let i=0;i<m.d.length;i+=4){const v=m.d[i]-128;s+=v*v}const rms=Math.sqrt(s/(m.d.length/4));
   spk(+k,rms>(+k?6:7)&&(+k?VC.spk:VC.mic)&&VC.pc&&VC.pc.connectionState=='connected')}},120)}catch(e){}}
-function spk(l,on){try{const a=avR(l)&&(l?$('#s'+l+' .avb'):$('#mep .avb'));if(a)a.classList.toggle('vspk',!!on)}catch(e){}}
+function spk(l,on){if(l==2){const t=!!on;if(VC.talk!==t){VC.talk=t;spkUI()}return}try{const a=avR(l)&&(l?$('#s'+l+' .avb'):$('#mep .avb'));if(a)a.classList.toggle('vspk',!!on)}catch(e){}}
 async function start(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast(L_('Bu cihaz sesli sohbeti desteklemiyor'),1);return}
  VC.au=VC.au||new Audio();VC.au.autoplay=true;VC.au.playsInline=true;try{VC.au.play().catch(()=>{})}catch(e){}
  try{VC.ls=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false})}
@@ -15653,7 +15668,7 @@ async function start(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUs
  VC.on=1;VC.mic=1;VC.sid=VC.sid||(OG.rid+'_'+Date.now().toString(36));meter(VC.ls,0);ui();
  if(!P.vcInfo){P.vcInfo=1;save();toast('🎙 '+L_('Sesli sohbet yalnızca eşinle. Ses kaydedilmez.'))}
  if(caller())offer();else if(VC.pend&&Date.now()-VC.pend.at<45000){const p=VC.pend;VC.pend=null;answer(p)}else send('hi')}
-function stop(quiet){if(VC.on&&!quiet)send('bye');VC.on=0;VC.pend=null;VC.ann=0;closePc();try{VC.ls&&VC.ls.getTracks().forEach(t=>t.stop())}catch(e){}VC.ls=null;delete MS[0];delete MS[2];spk(0,0);spk(2,0);ui()}
+function stop(quiet){if(VC.on&&!quiet)send('bye');VC.on=0;VC.talk=0;VC.pend=null;VC.ann=0;closePc();try{VC.ls&&VC.ls.getTracks().forEach(t=>t.stop())}catch(e){}VC.ls=null;delete MS[0];delete MS[2];spk(0,0);spk(2,0);ui()}
 window.vcTap=function(){snd('click');if(!VC.on)return start();VC.mic=!VC.mic;try{VC.ls&&VC.ls.getAudioTracks().forEach(t=>t.enabled=VC.mic)}catch(e){}toast(VC.mic?'🎙 '+L_('Mikrofon açık'):'🔇 '+L_('Mikrofon kapalı'));ui()};
 window.vcSpk=function(){VC.spk=!VC.spk;if(VC.au)VC.au.muted=!VC.spk;toast(VC.spk?'🔊 '+L_('Eşinin sesi açık'):'🔇 '+L_('Eşinin sesi kapalı'));$('#gfm')&&$('#gfm').remove();ui()};
 // sinyalleşme: masanın efekt kanalından
@@ -15665,6 +15680,8 @@ onFx=(o=>function(x){if(x&&x.k=='rtc'){try{if((x.to|0)!==OG.me||(x.from|0)!==par
  return o.apply(this,arguments)})(onFx);
 // eşinin menüsünde: sesini kapat / aç
 giftMenu=(o=>function(l){const r=o.apply(this,arguments);try{if(l==2&&VC.on){const e=$('#gfm .gfh');if(e)e.insertAdjacentHTML('afterend',`<div style="display:flex;justify-content:center;padding:.6vh 0"><button class="btn sm ${VC.spk?'r':'g'}" onclick="vcSpk()">${VC.spk?'🔇 '+L_('Sesini kapat'):'🔊 '+L_('Sesini aç')}</button></div>`)}}catch(e){}return r})(giftMenu);
+// koltuklar yeniden çizilince hoparlör hemen geri gelsin
+renderSeats=(o=>function(){const r=o.apply(this,arguments);try{spkUI()}catch(e){}return r})(renderSeats);
 // masadan çıkınca / maç bitince kapat
 setInterval(()=>{try{ensureBtn();if(VC.on&&!avail())stop(!isOnl());ui()}catch(e){}},1000);
 document.addEventListener('visibilitychange',()=>{try{if(document.hidden&&VC.on&&VC.mic&&VC.ls){VC.ls.getAudioTracks().forEach(t=>t.enabled=false)}else if(!document.hidden&&VC.on&&VC.ls){VC.ls.getAudioTracks().forEach(t=>t.enabled=VC.mic)}}catch(e){}});
@@ -15677,7 +15694,7 @@ Object.assign(DICT,{'Sesli sohbet':['Voice chat','Chat de voz','Sohbeta dengî']
  'Mikrofon açık':['Microphone on','Micrófono activado','Mîkrofon vekirî'],'Mikrofon kapalı':['Microphone off','Micrófono desactivado','Mîkrofon girtî'],
  'Eşinin sesi açık':['Partner’s voice on','Voz del compañero activada','Dengê hevalê te vekirî'],'Eşinin sesi kapalı':['Partner’s voice off','Voz del compañero desactivada','Dengê hevalê te girtî'],
  'Eşin sesli sohbette. Katılmak için mikrofona dokun.':['Your partner is on voice chat. Tap the mic to join.','Tu compañero está en el chat de voz. Toca el micrófono para unirte.','Hevalê te di sohbeta dengî de ye. Ji bo tevlêbûnê li mîkrofonê bitikîne.'],
- 'Eşin sesli sohbetten ayrıldı':['Your partner left voice chat','Tu compañero salió del chat de voz','Hevalê te ji sohbeta dengî derket'],'Sesini kapat':['Mute','Silenciar','Bêdeng bike'],'Sesini aç':['Unmute','Activar sonido','Deng veke']});
+ 'Eşin sesli sohbetten ayrıldı':['Your partner left voice chat','Tu compañero salió del chat de voz','Hevalê te ji sohbeta dengî derket'],'Sesini kapat':['Mute','Silenciar','Bêdeng bike'],'Eşinin sesi':['Partner’s voice','Voz del compañero','Dengê hevalê te'],'Sesini aç':['Unmute','Activar sonido','Deng veke']});
 })();
 </script>
 <style id="kis5css">

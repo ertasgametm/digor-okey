@@ -7454,7 +7454,7 @@ wheelReady=()=>wheelUsed()<wheelMax();
 function wSeg(p){p=((p%360)+360)%360;if(p>=WBND[11])return 0;for(let k=0;k<12;k++)if(p<WBND[k])return k;return 0}
 wheelSVG=function(){const lab=WHEEL.map((w,i)=>{const big=w[0]=='x'?'+'+w[1]:fmtC(w[1]),fs=big.length>=6?29:big.length>=5?32:36;
   return`<g transform="rotate(${WANG[i]} 256 256)"><text x="256" y="22" transform="rotate(90 256 22)" text-anchor="start" dominant-baseline="central"><tspan class="wv" font-size="${fs}">${big}</tspan><tspan class="wu" dx="7">${w[0]=='x'?'XP':L_('COIN')}</tspan></text></g>`}).join('');
- return`<div class="whw2"><div class="whd" id="whR"><img src="img/wheel/disc.webp" alt=""><svg viewBox="0 0 512 512">${lab}</svg></div><img class="whf" src="img/wheel/frame.webp" alt=""></div>`};
+ return`<div class="whw2"><div class="whd" id="whR"><img src="img/wheel/disc.webp" alt=""><svg viewBox="0 0 512 512">${lab}</svg></div><img class="whf" src="${document.body.classList.contains('kis')?'img/kis/wheel/':'img/wheel/'}frame.webp" alt=""></div>`};
 wheelM=function(){const rd=wheelReady(),lf=wheelLeft(),vt=vipT();WSP=0;WROT=0;
  modal(`<div class="whm"><h3 class="dxt">${L_('ŞANS ÇARKI')}</h3>${wheelSVG()}
   <p class="dxp" id="whP">${rd?(wheelMax()>1?L_('Bugün # çevirme hakkın var!').replace('#',lf):L_('Günde 1 ücretsiz çevirme hakkın var!')):L_('Bugünkü çevirme hakkını kullandın. Yarın tekrar gel!')}</p>
@@ -8422,7 +8422,7 @@ function preRun(){if(PREB>=3||!PREQ.length)return;const [u,im]=PREQ.shift();PREB
  im.onload=()=>{(im.decode?im.decode():Promise.resolve()).then(done,done)};im.onerror=done;im.src=u;preRun()}
 const PRESET={
  th:()=>[].concat(THL.rk.map(i=>`img/th/rk_${i}.webp`),THL.fr.map(i=>`img/th/fr_${i}.webp`),THL.pb.map(i=>`img/th/pb_${i}.webp`)),
- salon:()=>['img/salon/card_at2.webp','img/salon/card_shop2.webp',(((d=>{const m=d.getMonth();return(m==11||m<2||(m==2&&d.getDate()<=21))})(new Date())&&P.set.kis!==0)?'img/kis/track3_kis.webp':'img/salon/track3.webp'),'img/salon/idle.webp','img/salon/horses14.webp','img/salon/finish.webp',
+ salon:()=>[(((d=>{const m=d.getMonth();return(m==11||m<2||(m==2&&d.getDate()<=21))})(new Date())&&P.set.kis!==0)?'img/kis/salon/card_at2.webp':'img/salon/card_at2.webp'),'img/salon/card_shop2.webp',(((d=>{const m=d.getMonth();return(m==11||m<2||(m==2&&d.getDate()<=21))})(new Date())&&P.set.kis!==0)?'img/kis/track3_kis.webp':'img/salon/track3.webp'),'img/salon/idle.webp','img/salon/horses14.webp','img/salon/finish.webp',
   'img/th/rk_hipodrom.webp','img/th/rk_altinnal.webp','img/th/rk_cawres.webp','img/th/fr_nal.webp','img/th/fr_kupa.webp','img/th/fr_cawres.webp','img/th/pb_hipodrom.webp','img/th/pb_finis.webp','img/cloth/mcim_s.webp']};
 function preWarm(k){try{PRESET[k]().forEach(preImg)}catch(e){}}
 // salona girince yarış ve mağaza görselleri hazırlanır; menüye ilk gelişten sonra boşta tüm küçük önizlemeler
@@ -10201,7 +10201,7 @@ Object.assign(DICT,{'Her gün 4 VIP görevi':['4 VIP tasks every day','4 misione
 (function(){const i=OPM.findIndex(o=>o.k=='esli');if(i>=0)OPM.splice(i,1);OPM.forEach(o=>{if(o.set)delete o.set.esli})})();
 const OPAR=393/729;
 opLastK=function(){const m=P.mode||{};return m.canak?'canak':m.kat?'katlamali':'katlamasiz'};
-const opCard=(i,tag)=>{const o=OPM[i];return`<${tag} class="opk2 ${o.k}" ${tag=='button'?`onclick="opPick(${i})" aria-label="${L_(o.t)}"`:''}><img src="img/oyna/m_${o.k}.webp" alt="" draggable="false"><b class="opn"><span>${L_(o.t)}</span></b></${tag}>`};
+const opCard=(i,tag)=>{const o=OPM[i];return`<${tag} class="opk2 ${o.k}" ${tag=='button'?`onclick="opPick(${i})" aria-label="${L_(o.t)}"`:''}><img src="${document.body.classList.contains('kis')?'img/kis/oyna/':'img/oyna/'}m_${o.k}.webp" alt="" draggable="false"><b class="opn"><span>${L_(o.t)}</span></b></${tag}>`};
 renderSetup=function(){OPV=-1;const sc=$('#setup');sc.classList.remove('cfg');$('#opT').textContent=L_('Oyna');
  $('#opG').innerHTML=OPM.map((o,i)=>opCard(i,'button')).join('');$('#opC').innerHTML='';
  const k=(P.st&&(P.st.games|0)>0)?opLastK():'';if(k){const b=$('#opG .opk2.'+k);if(b){b.classList.add('last');b.insertAdjacentHTML('beforeend',`<em class="oplast">${L_('SON SEÇİMİN')}</em>`)}}
@@ -14175,7 +14175,7 @@ body.lo .gl-hz>i,body.lo .gl-fan>i>b{animation:none}
 (function(){
 const SU=['kupa','karo','sinek','maca'],RK=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const URLS={
- hr:['img/salon/horses14.webp',(((d=>{const m=d.getMonth();return(m==11||m<2||(m==2&&d.getDate()<=21))})(new Date())&&P.set.kis!==0)?'img/kis/track3_kis.webp':'img/salon/track3.webp'),'img/salon/hp_all.webp','img/salon/idle.webp','img/salon/finish.webp','img/salon/card_at2.webp'],
+ hr:['img/salon/horses14.webp',(((d=>{const m=d.getMonth();return(m==11||m<2||(m==2&&d.getDate()<=21))})(new Date())&&P.set.kis!==0)?'img/kis/track3_kis.webp':'img/salon/track3.webp'),'img/salon/hp_all.webp','img/salon/idle.webp','img/salon/finish.webp',(((d=>{const m=d.getMonth();return(m==11||m<2||(m==2&&d.getDate()<=21))})(new Date())&&P.set.kis!==0)?'img/kis/salon/card_at2.webp':'img/salon/card_at2.webp')],
  ps:(()=>{const a=['img/pisti/arka.webp','img/pisti/masa.webp','img/salon/card_pisti.webp'];SU.forEach(s=>RK.forEach(r=>a.push(`img/pisti/${s}_${r}.webp`)));return a})(),
  pn:['img/penalti/saha.webp','img/penalti/seyirci.webp','img/penalti/oyuncu_tur.webp','img/penalti/top.webp','img/penalti/kosu.webp','img/penalti/kaleci_y.webp']};
 const TIPS={hr:['Atlar piste çıkıyor…','Jokeyler hazırlanıyor…','Tribünler doluyor…'],ps:['Kartlar karılıyor…','Masa hazırlanıyor…','Deste dağıtılıyor…'],pn:['Stat ışıkları yanıyor…','Oyuncular ısınıyor…','Kaleci yerini alıyor…']};
@@ -15750,6 +15750,10 @@ body.kis .rkp{background:radial-gradient(at 50% 40%,rgba(60,140,190,.55),rgba(10
 body.kis :is(.msc.tsv,.cpk){background:radial-gradient(70% 65% at 50% 42%,#2a6fa8 0,#123f74 55%,#071d40 100%)!important}
 body.kis .vdisc{background:var(--kpan)!important}
 body.kis .btn.w{background:linear-gradient(#24497e,#10284c)!important}
+</style>
+<style id="kis427">
+body.kis #setup .op-bg{background-image:url(img/kis/oyna/bg_teras.webp)!important}
+body.kis .sl-c.at .sl-art,body.kis .gld.hr .gl-bg{background-image:url(img/kis/salon/card_at2.webp)}
 </style>
 <style id="fix426">
 /* 4.26 düzeltmeleri (mevsimden bağımsız) */

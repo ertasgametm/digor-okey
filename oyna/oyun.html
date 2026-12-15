@@ -6278,7 +6278,7 @@ const kDaysLeft=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMon
 const kPrice=(id,def)=>(typeof priceOf=='function'?priceOf(id,def):def);
 const kFr=()=>(typeof onOK=='function'&&onOK()&&typeof onFriends=='function')?onFriends():[];
 const kMail=()=>(typeof LEGAL!='undefined'?LEGAL.mail:'ertasgametm@gmail.com');
-const APPVER='4.24',kVer=()=>APPVER;
+const APPVER='4.26',kVer=()=>APPVER;
 // ---- bilgi tabanı: id, q (öneri düğmesi metni), k (anahtar kelimeler), a (cevap), m (ayrıntı), f (sonraki öneriler), ask ----
 // anahtar kelime: 4+ harfli kelimeler kök olarak eşleşir (okeyi, coinlerim...). '=' tam kelime, '*' kök, '~' zayıf, '!' güçlü
 const KB=[];
@@ -12162,16 +12162,16 @@ function startTurn(){const me=G.turn==0;G.aim=null;G.dive=null;G.kick=null;G.rip
  if(!me){G.aiT=R(1.1,1.5)}}
 // atış planı: hedef (gx,gy), hız; kalecinin seçtiği nokta; sonuç
 function plan(gx,gy,pow,kg){const out=Math.abs(gx)>1.05||gy>1.03,post=!out&&(Math.abs(gx)>.97||gy>.955);
- let save=false;if(!out&&!post&&kg){let r=.4-(pow>.6?(pow-.6)*.35:0)+(pow<.4?(.4-pow)*.8:0);if(Math.abs(gx)>.78&&gy>.68)r-=.12;else if(Math.abs(gx)>.85)r-=.06;
+ let save=false;if(!out&&!post&&kg){let r=(kg.me?.46:.36)-(pow>.6?(pow-.6)*.35:0)+(pow<.4?(.4-pow)*.8:0);if(Math.abs(gx)>.78&&gy>.68)r-=.12;else if(Math.abs(gx)>.85)r-=.06;
   if(kg.c){save=Math.abs(gx)<.2&&gy<.82}// ortada duran kaleci: top gövdeye gelirse tutar
   else{// kaleci gövdeden uzandığı noktaya kadar bir hattı kapatır
    const ax=kg.gx*(Math.abs(kg.gx)>.45?.55:.25),ay=.2,bx=kg.gx,by=kg.gy,py=gy*.65,ay2=ay*.65,by2=by*.65,vx=bx-ax,vy=by2-ay2,L=vx*vx+vy*vy||1e-6,u=cl(((gx-ax)*vx+(py-ay2)*vy)/L,0,1);
    const dl=Math.hypot(gx-(ax+vx*u),py-(ay2+vy*u)),de=Math.hypot(gx-bx,(gy-by)*.65);save=de<r||dl<r*.72}}
  const dur=.78-pow*.36;return{gx,gy,pow,dur,res:out?'aut':post?'direk':save?'kurt':'gol',kg}}
 function shoot(){// oyuncunun şutu
- const a=G.aim,p=G.pow;const sig=.045+Math.max(0,Math.abs(p-.72)-.12)*.9;let gx=a.gx+gauss()*sig,gy=a.gy+gauss()*sig*.8+(p>.88?(p-.88)*4:0);
+ const a=G.aim,p=G.pow;const sig=.034+Math.max(0,Math.abs(p-.72)-.17)*.7;let gx=a.gx+gauss()*sig,gy=a.gy+gauss()*sig*.8+(p>.92?(p-.92)*3:0);
  // rakip kaleci tahmini
- const L=G.opp.lv,guess=Math.min(.58,.26+.035*L);let kg;
+ const L=G.opp.lv,guess=Math.min(.48,.2+.03*L);let kg;
  if(Math.random()<guess)kg={gx:gx+gauss()*.16,gy:cl(gy+gauss()*.15,0,1)};else{const r=Math.random();kg=r<.12?{gx:0,gy:R(.1,.7)}:{gx:(r<.56?-1:1)*R(.45,.9),gy:R(.05,.85)}}
  G.kick=plan(gx,gy,p,kg);G.ph='run';G.t=0;hud()}
 function aiShoot(){const L=G.opp.lv,sig=Math.max(.045,.085-.004*L);let gx,gy;
@@ -12181,7 +12181,7 @@ function aiShoot(){const L=G.opp.lv,sig=Math.max(.045,.085-.004*L);let gx,gy;
 /* ---------- topun uçuşu ---------- */
 function launch(){const k=G.kick,b=G.ball;b.st='fly';b.t0=G.t;b.sx=0;b.sz=SPOT;b.sy=BR;
  // kaleci kararı: oyuncu kaleciyse seçtiği nokta, değilse plan
- if(k.ai){const d=G.dive;k.kg=d?{gx:d.gx,gy:d.gy}:{gx:0,gy:.3,c:1};const pl=plan(k.gx,k.gy,k.pow,k.kg);k.res=pl.res}
+ if(k.ai){const d=G.dive;k.kg=d?{gx:d.gx,gy:d.gy,me:1}:{gx:0,gy:.3,c:1};const pl=plan(k.gx,k.gy,k.pow,k.kg);k.res=pl.res}
  b.tx=k.gx*GW;b.ty=gY(k.gy);b.cur=R(-.25,.25)*(1-k.pow*.5);b.dur=k.dur;b.vy0=(b.ty-b.sy+4.9*b.dur*b.dur)/b.dur;b.sp=.001;b.sd=b.cur<0?-1:1;b.rps=5+8*k.pow;
  sx('kick');crowdSwell(1.45,.9);keeperGo()}
 function ballAt(b,t){const u=Math.min(1,t),s=u*(1+.18*(1-u)),tt=u*b.dur;// s: başta hızlı, sona doğru hava direnciyle yavaşlar
@@ -12347,7 +12347,7 @@ function drawKeepZones(){if(G.ph!='keep'&&!(G.ph=='run'&&G.turn==1&&!G.dive))ret
 function frame(now){raf=0;if(!G||!cv||!document.getElementById('pen')||!document.getElementById('pen').classList.contains('on'))return;raf=requestAnimationFrame(frame);
  const dt=Math.min(.05,last?(now-last)/1000:.016);last=now;G.t+=dt;layout();
  // güç çubuğu
- if(G.ph=='pow'){G.pow+=G.pdir*dt*(1.05+.04*G.opp.lv);if(G.pow>1){G.pow=1;G.pdir=-1}if(G.pow<0){G.pow=0;G.pdir=1}const e=document.getElementById('pnPowI');if(e){e.style.transform=`translateY(${(-G.pow*POWH).toFixed(1)}px)`;e.dataset.v=(G.pow*100).toFixed(1)}}
+ if(G.ph=='pow'){G.pow+=G.pdir*dt*(.9+.03*G.opp.lv);if(G.pow>1){G.pow=1;G.pdir=-1}if(G.pow<0){G.pow=0;G.pdir=1}const e=document.getElementById('pnPowI');if(e){e.style.transform=`translateY(${(-G.pow*POWH).toFixed(1)}px)`;e.dataset.v=(G.pow*100).toFixed(1)}}
  if(G.ph=='keep'&&G.t>G.aiT){aiShoot()}
  if(G.ph=='run'&&G.t>=1.0&&G.ball.st=='spot')launch();
  stepBall(dt);stepKeeper();
@@ -14568,7 +14568,9 @@ body:has(#modal.on) .ovl.on .wau2,body:has(#modal.on) .ovl.on .wau2>span{animati
    her zaman: deniz parıltısı, çay buharı, fenerler ---------- */
 (function(){
 const R=(a,b)=>a+Math.random()*(b-a),TAU=Math.PI*2;
-let c=null,M=null,EV=false,P=[],lastEv=null;
+let c=null,M=null,EV=false,P=[],lastEv=null,KS=false,lastKs=null;const KBG=()=>KS?(EV?'img/kis/bg_kis_ak.webp':'img/kis/bg_kis.webp'):(EV?'img/bg_sunset.webp':'img/bg.webp');
+const S_SNOW=spr([[0,'rgba(255,255,255,1)'],[.45,'rgba(250,252,255,.8)'],[1,'rgba(240,246,255,0)']],32);
+const S_SMK=spr([[0,'rgba(236,238,246,.55)'],[.55,'rgba(222,226,238,.2)'],[1,'rgba(220,224,236,0)']],64);
 function spr(stops,n,sx){const k=document.createElement('canvas');k.width=n*(sx||1);k.height=n;const x=k.getContext('2d');x.translate(k.width/2,n/2);x.scale(sx||1,1);const g=x.createRadialGradient(0,0,0,0,0,n/2);stops.forEach(s=>g.addColorStop(s[0],s[1]));x.fillStyle=g;x.beginPath();x.arc(0,0,n/2,0,TAU);x.fill();return k}
 const S_GL=spr([[0,'rgba(255,255,255,1)'],[.35,'rgba(255,255,255,.55)'],[1,'rgba(255,255,255,0)']],32,4);
 const S_DOT=spr([[0,'rgba(255,255,255,1)'],[.25,'rgba(255,255,255,.6)'],[1,'rgba(255,255,255,0)']],64);
@@ -14583,7 +14585,7 @@ const MK={};function mask(src){if(MK[src])return MK[src];const o={d:null,w:0,h:0
  im.onload=()=>{try{const w=320,h=Math.round(w*im.naturalHeight/im.naturalWidth),k=document.createElement('canvas');k.width=w;k.height=h;const x=k.getContext('2d');x.drawImage(im,0,0,w,h);o.d=x.getImageData(0,0,w,h).data;o.w=w;o.h=h}catch(e){o.err=1}};im.onerror=()=>{o.err=1};im.src=src;return o}
 function px(o,u,v){if(!o.d)return null;const i=(Math.min(o.h-1,Math.max(0,Math.round(v*o.h)))*o.w+Math.min(o.w-1,Math.max(0,Math.round(u*o.w))))*4;return[o.d[i],o.d[i+1],o.d[i+2]]}
 const AVOID=[[.085,.125,.36,.49],[.205,.285,.27,.49],[.42,.48,.36,.53],[.69,.76,.26,.53],[.68,.99,.47,.57],[.88,.96,.33,.49]];
-function water(u,v){const p=px(mask(EV?'img/bg_sunset.webp':'img/bg.webp'),u,v);if(!p)return v>.37&&v<.545&&!AVOID.some(b=>u>b[0]&&u<b[1]&&v>b[2]&&v<b[3]);
+function water(u,v){const p=px(mask(KBG()),u,v);if(KS){if(!p)return v>.38&&v<.55&&u>.08&&u<.62;const[r,g,b]=p;return v>.36&&v<.57&&b>r+18&&b>90&&r<205}if(!p)return v>.37&&v<.545&&!AVOID.some(b=>u>b[0]&&u<b[1]&&v>b[2]&&v<b[3]);
  const[r,g,b]=p;if(b>r+22&&b>95)return true;if(EV&&r>200&&g>150&&b>150)return true;return false}
 mask('img/bg.webp');mask('img/bg_sunset.webp');
 
@@ -14594,7 +14596,7 @@ function drawGlint(q,f){const al=Math.pow(Math.sin(Math.PI*f),1.6),x=M.x(q.u)+f*
  if(q.st)star(x,y,w*.9,al*.85,EV?'#ffe2b0':'#ffffff')}
 function steam(dt){if(Math.random()<dt*5)P.push({k:'st',u:R(.052,.064),v:.552,a:0,l:R(2.6,3.6),ph:R(0,TAU),sw:R(.6,1.2)})}
 function drawSteam(q,f){const x=M.x(q.u)+Math.sin(q.a*1.6+q.ph)*M.s*.005*f*q.sw+Math.sin(q.a*.7+q.ph)*M.s*.003*f,y=M.y(q.v)-f*M.s*.06,r=M.s*(.003+.011*f),a=.2*Math.sin(Math.PI*Math.min(1,f*1.15))*(1-f*.35);blob(S_STEAM,x,y,r,a)}
-function lanterns(t){for(const[u,v,ph]of[[.054,.15,0],[.946,.125,2]]){const fl=.86+.08*Math.sin(t*7.3+ph)*Math.sin(t*3.1+ph)+.05*Math.sin(t*17+ph*3);
+function lanterns(t){for(const[u,v,ph]of(KS?[[.054,.165,0],[.943,.153,2]]:[[.054,.15,0],[.946,.125,2]])){const fl=.86+.08*Math.sin(t*7.3+ph)*Math.sin(t*3.1+ph)+.05*Math.sin(t*17+ph*3);
  const base=(EV?.62:.26)*1.3*fl,x=M.x(u),y=M.y(v);blob(S_WARM,x,y,M.s*.075,base*.75,'lighter');blob(S_WARM,x,y,M.s*.022,Math.min(1,base*1.4),'lighter')}}
 
 // --- gündüz: yaprak gölgeleri ve düşen yapraklar ---
@@ -14619,13 +14621,13 @@ function drawPetal(q,f,t,dt){const gust=1+.8*Math.max(0,Math.sin(t*.4+1));q.u+=q
 function motes(dt){if(Math.random()<dt*1.2)P.push({k:'mo',u:R(.1,.98),v:R(.05,.75),a:0,l:R(5,9),vx:R(-.006,.004),vy:R(-.008,.002),ph:R(0,TAU),r:R(.0012,.003)})}
 
 // --- akşam: yıldızlar, kasaba pencereleri, deniz feneri ---
-let WIN=null;function windows(){if(WIN)return WIN;const o=mask('img/bg_sunset.webp');const out=[];let tries=0;
- if(o.d){while(out.length<46&&tries<4000){tries++;const u=R(.5,.97),v=R(.2,.42),p=px(o,u,v);const[r,g,b]=p;const sky=b>r+10&&b>120;if(!sky&&!(v>.36&&u<.62)&&r>110)out.push({u,v,ph:R(0,TAU),f:R(.2,1),on:Math.random()<.8})}WIN=out;return out}
+let WIN=null;function windows(){if(WIN)return WIN;const o=mask(KS?'img/kis/bg_kis_ak.webp':'img/bg_sunset.webp');const out=[];let tries=0;
+ if(o.d){while(out.length<46&&tries<4000){tries++;const u=R(.5,.97),v=R(.2,.42),p=px(o,u,v);const[r,g,b]=p;const sky=b>r+10&&b>120;if(KS?(r>195&&g>135&&r>b+60):(!sky&&!(v>.36&&u<.62)&&r>110))out.push({u,v,ph:R(0,TAU),f:R(.2,1),on:Math.random()<.8})}WIN=out;return out}
  if(o.err||tries>0){for(let i=0;i<30;i++)out.push({u:R(.6,.93),v:R(.27,.35),ph:R(0,TAU),f:R(.2,1),on:Math.random()<.8});WIN=out;return out}return out}
 let STARS=null;function stars(t){if(!STARS){STARS=[];for(let i=0;i<60;i++)STARS.push({u:R(.05,.97),v:R(0,.16),ph:R(0,TAU),f:R(.6,2.2),r:R(.0012,.003)})}
  for(const s of STARS){const a=.85*(.5+.5*Math.sin(t*s.f+s.ph))*(1-s.v/.18);if(a>.02)blob(S_DOT,M.x(s.u),M.y(s.v),s.r*M.s*2.2,a,'lighter')}}
 function townLights(t){for(const w of windows()){if(!w.on)continue;const a=.85*(.75+.25*Math.sin(t*w.f+w.ph));blob(S_WARM,M.x(w.u),M.y(w.v),M.s*.0065,a,'lighter');blob(S_DOT,M.x(w.u),M.y(w.v),M.s*.0018,a,'lighter')}}
-function lighthouse(t){for(const h of[{u:.7305,v:.302,sp:.75,sc:1},{u:.925,v:.305,sp:.95,sc:.7,ph:2}]){const x=M.x(h.u),y=M.y(h.v),ang=t*h.sp+(h.ph||0),face=Math.cos(ang),side=Math.sin(ang);
+function lighthouse(t){for(const h of(KS?[{u:.7298,v:.326,sp:.75,sc:1},{u:.924,v:.297,sp:.95,sc:.7,ph:2}]:[{u:.7305,v:.302,sp:.75,sc:1},{u:.925,v:.305,sp:.95,sc:.7,ph:2}])){const x=M.x(h.u),y=M.y(h.v),ang=t*h.sp+(h.ph||0),face=Math.cos(ang),side=Math.sin(ang);
  const len=M.s*.38*h.sc*Math.abs(side)+M.s*.02,dir=side>0?1:-1,wd=M.s*.03*h.sc*(.6+.4*Math.abs(face)),al=.6*(.4+.6*Math.abs(side));
  c.globalCompositeOperation='lighter';const g=c.createLinearGradient(x,y,x+dir*len,y);g.addColorStop(0,`rgba(255,240,190,${al})`);g.addColorStop(1,'rgba(255,230,170,0)');c.fillStyle=g;
  c.beginPath();c.moveTo(x,y-M.s*.002);c.lineTo(x+dir*len,y-wd);c.lineTo(x+dir*len,y+wd*.8);c.lineTo(x,y+M.s*.002);c.closePath();c.fill();
@@ -14639,19 +14641,34 @@ let FF=null;function fireflies(t,dt){if(!FF){FF=[];const Z=[[0,.12,.42,.78],[.88
   const bl=Math.max(0,Math.sin(t*f.f*1.8+f.ph)),a=.95*Math.pow(bl,2.2);if(a<.02)continue;const x=M.x(f.u),y=M.y(f.v),r=f.r*M.s;
   blob(S_FF,x,y,r*2.4,a*.55,'lighter');blob(S_DOT,x,y,r*.5,a,'lighter')}}
 
-window.ambScene=function(ctx,map,t,dt,ev,W,H,st){c=ctx;M=map;EV=!!ev;
+// --- kış: kat kat kar (uzak/orta/yakın), rüzgâr ve savruntu; bacalardan duman ---
+function kwind(t){const g=Math.max(0,Math.sin(t*.09))**8;return .012*Math.sin(t*.23)+.008*Math.sin(t*.71+1)+.05*g}
+const KL=[{rt:7,r:[.0011,.0019],vy:[.028,.042],al:.62,z:.35},{rt:4.2,r:[.0024,.0036],vy:[.055,.08],al:.85,z:.7},{rt:.9,r:[.0065,.0105],vy:[.11,.16],al:.42,z:1.4}];
+function snowMk(L,v){return{k:'sn',u:R(-.06,1.06),v,a:0,l:999,z:L.z,r:R(L.r[0],L.r[1]),vy:R(L.vy[0],L.vy[1]),al:L.al*R(.75,1),ph:R(0,TAU),sw:R(.6,1.6)}}
+function snow(t,dt,st){if(st&&!st.sd){st.sd=1;for(const L of KL)for(let i=0;i<L.rt*(1/L.vy[0])*.8;i++)P.push(snowMk(L,R(-.02,1)))}
+ for(const L of KL){let n=L.rt*dt;while(n>0){if(Math.random()<n)P.push(snowMk(L,R(-.04,-.01)));n--}}}
+function drawSnow(q,t,dt){const w=kwind(t);q.u+=(w*(.45+q.z)+Math.sin(q.a*q.sw+q.ph)*.0035*(1+q.z))*dt;q.v+=q.vy*dt*(1+.25*Math.sin(q.a*.9+q.ph));
+ if(q.v>1.03||q.u<-.1||q.u>1.1)return true;blob(S_SNOW,M.x(q.u),M.y(q.v),q.r*M.s,q.al*Math.min(1,q.a*1.5));return false}
+const CHIM={d:[[.549,.302],[.637,.281],[.767,.268],[.798,.177],[.846,.246]],e:[[.522,.307],[.635,.281],[.686,.276],[.765,.272],[.845,.259]]};
+function smoke(dt){for(const[u,v]of CHIM[EV?'e':'d'])if(Math.random()<dt*.9)P.push({k:'sm',u:u+R(-.002,.002),v,a:0,l:R(4.5,6.5),ph:R(0,TAU),sz:R(.8,1.25)})}
+function drawSmoke(q,f,t){const x=M.x(q.u)+(kwind(t)*14+.004)*f*M.s*.9+Math.sin(q.a*1.3+q.ph)*M.s*.0025*f,y=M.y(q.v)-f*M.s*.034,r=M.s*(.0025+.0085*f)*q.sz,a=(EV?.3:.24)*Math.sin(Math.PI*Math.min(1,f*1.1))*(1-f*.4);blob(S_SMK,x,y,r,a)}
+window.ambScene=function(ctx,map,t,dt,ev,W,H,st){c=ctx;M=map;EV=!!ev;KS=document.body.classList.contains('kis');
+ if(st&&st.ks!==KS){st.ks=KS;st.P=[];st.FF=null;st.sd=0;WIN=null}if(!st&&lastKs!==KS){lastKs=KS;P=[];WIN=null}
  // her arka planın kendi parçacıkları ve ateş böcekleri var; sayfa değişince ışıklar zıplamaz, kaldığı yerden sürer
  if(st){if(!st.P){st.P=[];st.FF=null;st.ev=EV}if(st.ev!==EV){st.ev=EV;st.P=[];st.FF=null;WIN=null}P=st.P;FF=st.FF}
  else if(lastEv!==EV){lastEv=EV;P=[];WIN=null}
- if(!EV)dapple(t);else{townLights(t);lighthouse(t)}
- glints(dt);steam(dt);if(!EV){leaves(dt);petals(dt);motes(dt)}
+ if(KS){if(EV){stars(t);townLights(t);lighthouse(t)}glints(dt*.45);steam(dt);smoke(dt);snow(t,dt,st)}
+ else{if(!EV)dapple(t);else{townLights(t);lighthouse(t)}
+ glints(dt);steam(dt);if(!EV){leaves(dt);petals(dt);motes(dt)}}
  for(let i=P.length-1;i>=0;i--){const q=P[i];q.a+=dt;const f=q.a/q.l;if(f>=1){P.splice(i,1);continue}
   if(q.k=='g')drawGlint(q,f);else if(q.k=='st')drawSteam(q,f);
   else if(q.k=='lf'){q.u+=(q.vx+Math.sin(q.a*1.2+q.ph)*.01)*dt;q.v+=q.vy*dt*(.6+.4*Math.abs(Math.sin(q.a*1.5)));q.rot+=q.vr*dt;if(q.v>.98){P.splice(i,1);continue}drawLeaf(q,f)}
   else if(q.k=='pt')drawPetal(q,f,t,dt);
+  else if(q.k=='sn'){if(drawSnow(q,t,dt)){P.splice(i,1);continue}}
+  else if(q.k=='sm')drawSmoke(q,f,t);
   else if(q.k=='mo'){q.u+=(q.vx+Math.sin(q.a*.8+q.ph)*.002)*dt;q.v+=q.vy*dt;blob(S_WARM,M.x(q.u),M.y(q.v),q.r*M.s*2.2,Math.sin(Math.PI*f)*.55*(.6+.4*Math.sin(q.a*3+q.ph)),'lighter')}}
- if(P.length>320)P.splice(0,P.length-320);
- lanterns(t);if(EV)fireflies(t,dt);if(st){st.P=P;st.FF=FF}};
+ {const lim=KS?560:320;if(P.length>lim)P.splice(0,P.length-lim)}
+ lanterns(t);if(EV&&!KS)fireflies(t,dt);if(st){st.P=P;st.FF=FF}};
 })();
 
 /* ---------- pencere zemini: eski ışık topları kalır; üstte yavaşça akan kuzey ışıkları ve birkaç yavaş parlayan yıldız ---------- */
@@ -15326,6 +15343,344 @@ flipLayout=(o=>function(){if(on3()){layout();return}return o.apply(this,argument
 applyCloth=(o=>function(){const r=o.apply(this,arguments);try{onTbl()?layout():pre()}catch(e){}return r})(applyCloth);
 applySet=(o=>function(){const r=o.apply(this,arguments);try{if(!onTbl())pre()}catch(e){}return r})(applySet);
 addEventListener('load',()=>setTimeout(pre,2500));
+})();
+</script>
+<style id="kiscss">
+/* =====================================================================
+   BÜYÜK KIŞ GÜNCELLEMESİ (v4.26) — 1 Aralık – 21 Mart (Nevruz) kış teması
+   ===================================================================== */
+body.kis .mbg,body.kis .sky{background-image:url(img/kis/bg_kis.webp?h=384f2e7)!important}
+body.kis.ev .mbg,body.kis.ev .sky{background-image:url(img/kis/bg_kis_ak.webp?h=36f8694)!important}
+.kcap{position:absolute;aspect-ratio:640/125;transform:translateY(-64%);background:center/100% 100% no-repeat;pointer-events:none;display:none}
+body.kis .kcap{display:block}
+/* masadaki ayarlar düğmesi: gerçekçi dişli simgesi */
+.gico{display:block;width:78%;height:78%;margin:auto;background:url(img/ui/gear3d.webp?h=1565be8) center/contain no-repeat;pointer-events:none}
+</style>
+<script>
+/* ===== KIŞ SEZONU ===== */
+(function(){
+// sezon: 1 Aralık 00:00 – 21 Mart 23:59 (cihaz saati)
+function kisSeason(d){d=d||new Date();const m=d.getMonth(),g=d.getDate();return m==11||m==0||m==1||(m==2&&g<=21)}
+function kisOn(){return kisSeason()&&P.set.kis!==0}
+window.kisSeason=kisSeason;window.kisOn=kisOn;
+function kisApply(){try{document.body.classList.toggle('kis',kisOn())}catch(e){}}
+window.kisApply=kisApply;
+applySet=(o=>function(){const r=o.apply(this,arguments);kisApply();return r})(applySet);
+// menü düğmelerinin üst kenarında kar (çıkıntılı resimlerin üstüne değil, yanlarındaki kenara)
+const CAPS={'b-oyna':[[28,44,7.5]],'b-esli':[[3,94,21.5]],'b-lig':[[3,94,9.5]],'b-shop':[[3,94,4.2]],'b-salon':[[4,92,6.2]],'b-kural':[[4,92,7.4]]};
+function kisCaps(){if(!document.body.classList.contains('kis'))return;let n=0;for(const k in CAPS)document.querySelectorAll('#mimg .mb2.'+k).forEach(b=>{if(b.querySelector(':scope>.kcap'))return;
+ b.insertAdjacentHTML('afterbegin',CAPS[k].map(([l,w,t])=>`<i class="kcap" style="left:${l}%;width:${w}%;top:${t}%;background-image:url(img/kis/kar_ust${1+(n++%3)}.webp)"></i>`).join(''))})}
+const ka0=kisApply;kisApply=function(){ka0();kisCaps()};window.kisApply=kisApply;
+kisApply();setInterval(kisApply,60000);
+show=(o=>function(id){const r=o.apply(this,arguments);try{if(id=='menu')kisCaps()}catch(e){}return r})(show);
+// masadaki ayarlar düğmesinde çizim dişli yerine gerçekçi dişli
+try{document.querySelectorAll('#hr button[onclick="openSett()"]').forEach(b=>{const v=b.querySelector('svg');if(v)v.outerHTML='<i class="gico"></i>'})}catch(e){}
+// Ayarlar → Görünüm: Kış teması (yalnız sezonda görünür)
+renderSettings=(o=>function(){const r=o.apply(this,arguments);try{if(STAB=='gor'&&kisSeason()){const on=P.set.kis!==0;
+ $('#stC').insertAdjacentHTML('beforeend',`<div class="srow"><span><b>❄ ${L_('Kış teması')}</b><small>${L_('Menü ve ekranlarda kar ve kış görünümü (21 Mart’a kadar)')}</small></span><button class="swt ${on?'on':''}" onclick="P.set.kis=${on?0:1};save();applySet();renderSettings()"><i></i></button></div>`)}}catch(e){}return r})(renderSettings);
+Object.assign(DICT,{'Kış teması':['Winter theme','Tema de invierno','Tema zivistanê'],
+ 'Menü ve ekranlarda kar ve kış görünümü (21 Mart’a kadar)':['Snow and winter look on menus and screens (until 21 March)','Nieve y aspecto invernal en menús y pantallas (hasta el 21 de marzo)','Berf û dîmena zivistanê li menû û ekranan (heta 21ê Adarê)']});
+})();
+</script>
+<style id="kis2css">
+/* ---------- Kış Takvimi (Ödüller penceresinde 4. sekme) ---------- */
+.ktm .dzd img{height:8.4vh}
+.ktm .dzd .kd-snow{position:absolute;left:12%;right:12%;top:calc(50% - 6.4vh);height:2.4vh;background:url(img/kis/kar_ust2.webp?h=46cc9d3) center/100% 100% no-repeat;pointer-events:none}
+.ktm .dzd.miss{opacity:.5}.ktm .dzd.miss img{filter:grayscale(.85) brightness(.8)}
+.ktm .dzd.sp{background:radial-gradient(ellipse at 50% 42%,rgba(120,200,255,.42),transparent 70%),rgba(0,0,0,.26)}
+.ktm .dzd.e7{background:radial-gradient(ellipse at 50% 42%,rgba(150,210,255,.45),transparent 70%),rgba(0,0,0,.26)}
+.ktm .ktbig{position:relative;height:min(100%,33vh);aspect-ratio:1/1.05;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ktm .ktbig img{position:relative;z-index:2;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 1.4vh 1.6vh rgba(0,0,0,.45));transition:transform .2s}
+.ktm .ktbig.rdy img{animation:ktWob 1.6s ease-in-out infinite}
+.ktm .ktbig .kd-snow{position:absolute;z-index:3;left:16%;right:16%;top:6%;height:13%;background:url(img/kis/kar_ust1.webp?h=b05e5ec) center/100% 100% no-repeat}
+.ktm .ktbig .ktray{position:absolute;inset:-30%;border-radius:50%;background:repeating-conic-gradient(rgba(190,230,255,.3) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 62%);mask:radial-gradient(circle,#000 10%,transparent 62%);animation:ktRay 14s linear infinite;opacity:.8}
+.ktm .ktbig.op img{animation:ktPop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ktWob{0%,100%{transform:rotate(0)}8%{transform:rotate(-4deg)}16%{transform:rotate(4deg)}24%{transform:rotate(0)}}
+@keyframes ktRay{to{transform:rotate(360deg)}}
+@keyframes ktPop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.ktflake{position:fixed;z-index:120;pointer-events:none;color:#fff;text-shadow:0 0 6px rgba(160,210,255,.9);will-change:transform,opacity}
+/* ---------- 2027 geri sayım (menüde, coin'in altında) ---------- */
+#mimg .kcd{display:none;align-items:center;justify-content:center;gap:calc(8*var(--u));height:calc(46*var(--u));border-radius:calc(24*var(--u));
+ background:linear-gradient(#2f6aa6,#173c68);box-shadow:inset 0 0 0 calc(2*var(--u)) rgba(190,225,255,.55),0 calc(4*var(--u)) calc(10*var(--u)) rgba(0,20,60,.35);color:#fff;
+ font-family:G,P,sans-serif;font-weight:800;font-size:calc(21*var(--u));white-space:nowrap;cursor:pointer}
+body.kis #mimg .kcd.on{display:flex}
+#mimg .kcd b{font-variant-numeric:tabular-nums;color:#ffe9a8}
+#mimg .kcd.ny{background:linear-gradient(#c2462e,#7d1a12);box-shadow:inset 0 0 0 calc(2*var(--u)) rgba(255,215,140,.7),0 calc(4*var(--u)) calc(10*var(--u)) rgba(60,0,0,.35)}
+#kny{position:fixed;inset:0;z-index:400;pointer-events:none;display:none}
+#kny.on{display:block}
+#kny canvas{position:absolute;inset:0;width:100%;height:100%}
+#kny .kn-t{position:absolute;left:50%;top:42%;translate:-50% -50%;font-family:G,P,sans-serif;font-weight:900;color:#fff;text-align:center;white-space:nowrap;
+ font-size:min(22vh,140px);text-shadow:0 0 3vh rgba(255,200,90,.9),0 1vh 0 #7a2a00}
+#kny .kn-t small{display:block;font-size:.32em;letter-spacing:.05em;color:#ffe3a0}
+</style>
+<script>
+/* ===== KIŞ: Kış Takvimi, Kış görevleri, 2027 geri sayımı ===== */
+(function(){
+const DAY=864e5;
+// sezon başlangıcı (1 Aralık) — Ocak–Mart'ta önceki yılın Aralık'ı
+function seasonStart(d){d=d||new Date();const y=d.getMonth()==11?d.getFullYear():d.getFullYear()-1;return new Date(y,11,1)}
+function seasonKey(){return 'k'+seasonStart().getFullYear()}
+function dayIdx(d){d=d||new Date();const s=seasonStart(d);return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-s)/DAY)}
+function seasonLen(){const s=seasonStart();return Math.round((new Date(s.getFullYear()+1,2,21)-s)/DAY)+1}
+function dateOf(i){const s=seasonStart();return new Date(s.getFullYear(),s.getMonth(),s.getDate()+i)}
+const MON=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const MONx={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],es:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],ku:['Kan','Sib','Ada','Nîs','Gul','Hez','Tîr','Teb','Îl','Cot','Mij','Ber']};
+const dLab=d=>d.getDate()+' '+((MONx[P.set.lang]||MON)[d.getMonth()]);
+// günün hediyesi
+function kRw(i){const d=dateOf(i),m=d.getMonth(),g=d.getDate(),w=Math.floor(i/7);
+ if(m==11&&g==31)return{c:20270,x:1000,v:{t:'a',d:1},sp:'🎆',n:'Yılbaşı Gecesi'};
+ if(m==0&&g==1)return{c:12027,x:800,sp:'🎉',n:'Yeni Yıl'};
+ if(m==2&&g==21)return{c:21000,x:2000,v:{t:'a',d:3},sp:'🔥',n:'Nevruz'};
+ if(i%7==6)return{c:6000+w*300,f:3000,x:400,sp:'❄',n:'Haftanın Büyük Hediyesi'};
+ return{c:1500+w*150+(i%7)*100,x:120}}
+const kP=()=>{const k=seasonKey();if(!P.kt||P.kt.s!==k)P.kt={s:k,g:{}};return P.kt};
+const ktReady=()=>{try{return kisSeason()&&!kP().g[dayIdx()]}catch(e){return false}};
+window.ktReady=ktReady;
+try{if(!SVK.includes('kt'))SVK.push('kt');if(!PROG.includes('kt'))PROG.push('kt')}catch(e){}
+let KTB=0;
+function kisCal(){const t=dayIdx(),L=seasonLen(),o=kP(),w0=Math.min(Math.floor(t/7)*7,L-7),rdy=ktReady(),rwT=kRw(t);
+ const cards=Array.from({length:7},(_,j)=>{const i=w0+j,r=kRw(i),got=!!o.g[i],st=got?'done':i<t?'miss':i==t?'now':'lock',lab={done:L_('Alındı'),miss:L_('Kaçtı'),now:L_('Bugün'),lock:L_('Kilitli')};
+  const big=j==6;const img=`img/chest/c${big?7:r.sp?5:2}${got?'o':''}.webp`;
+  return`<div class="dzd ${st=='now'?'now':st=='done'?'done':st=='miss'?'miss':'lock'} ${big?'e7':''} ${r.sp&&!big?'sp':''}"><b>${r.sp?r.sp+' ':''}${dLab(dateOf(i))}</b><img src="${img}" alt=""><span>${fmtC(r.c)}</span><em>${lab[st]}${got?' ✓':''}</em></div>`}).join('');
+ const big=t%7==6||rwT.sp,img=`img/chest/c${big?7:5}${rdy?'':'o'}.webp`;
+ modal(`<div class="dzm ktm">${dzX()}${rwTabs('ks')}<div class="dzb">
+  <div class="dzpn dzl"><div class="dzcal">${cards}</div></div>
+  <div class="dzpn dzr"><b class="dzn">${rwT.sp?rwT.sp+' '+L_(rwT.n):'❄ '+L_('Kış Takvimi')}</b><small class="dxvip up" style="cursor:default">${L_('Her gün yeni bir kış hediyesi · 21 Mart’a kadar')}</small>
+   <div class="dzst"><div class="ktbig ${rdy?'rdy':''}" id="ktBig" ${rdy?'onclick="ktOpen()"':''}><div class="ktray"></div><img src="${img}" alt="">${rdy?'<i class="kd-snow"></i>':''}</div></div>
+   <div class="dzwin" id="ktWin">${rwChips(rwT)}</div>
+   <p class="dxp">${rdy?L_('Hediyeye dokun ve aç!'):L_('Bugünün kış hediyesini aldın. Yarın yenisi seni bekliyor!')}</p></div></div></div>`,'chmod dzmod');}
+window.kisCal=kisCal;
+function ktOpen(){if(!ktReady()||Date.now()<KTB)return;KTB=Date.now()+900;const t=dayIdx(),o=kP(),rw=kRw(t);o.g[t]=1;
+ const b=$('#ktBig');if(b){b.classList.remove('rdy');b.classList.add('op');const im=b.querySelector('img');if(im)im.src=im.src.replace(/c(\d)\.webp/,'c$1o.webp');const sn=b.querySelector('.kd-snow');if(sn)sn.remove();
+  const r=b.getBoundingClientRect();for(let i=0;i<26;i++){const f=document.createElement('i');f.className='ktflake';f.textContent=['❄','❅','❆'][i%3];f.style.left=r.left+r.width/2+'px';f.style.top=r.top+r.height*.45+'px';f.style.fontSize=(10+Math.random()*16)+'px';document.body.appendChild(f);
+   const a=Math.random()*Math.PI*2,dd=60+Math.random()*120;f.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*dd}px),calc(-50% + ${Math.sin(a)*dd-30}px)) scale(1) rotate(${Math.random()*180}deg)`,opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'}).onfinish=()=>f.remove()}}
+ const z=Object.assign({},rw);delete z.sp;delete z.n;rwApply(z,'kt:'+o.s+':'+t);try{tqEv('kt')}catch(e){}
+ try{snd('win')}catch(e){}setTimeout(()=>{try{if($('#mc .ktm'))kisCal();refM()}catch(e){}},950)}
+window.ktOpen=ktOpen;
+// Ödüller penceresine sekme
+if(kisSeason())RW_T.push(['ks','snow','Kış Takvimi']);
+rwTabs=(o=>function(k){let h=o.apply(this,arguments);try{if(ktReady()&&k!='ks')h=h.replace(`onclick="rwGo('ks')">`,`onclick="rwGo('ks')"><i class="rwd"></i>`)}catch(e){}return h})(rwTabs);
+rwGo=(o=>function(k){if(k=='ks'){if(Date.now()<RWB)return;const m=$('#mc .rwtabs button.on');if(m&&m.getAttribute('onclick')=="rwGo('ks')")return;snd('click');return kisCal()}return o.apply(this,arguments)})(rwGo);
+rwOpen=(o=>function(){try{const r=rwRdy();if(!r.ch&&!r.wh&&!r.tk&&ktReady())return kisCal()}catch(e){}return o.apply(this,arguments)})(rwOpen);
+rwMenu=(o=>function(){const r=o.apply(this,arguments);try{if(ktReady()){const d=$('#gdot');if(d){const n=(+d.textContent||0)+1;d.textContent=n;d.style.display=''}}}catch(e){}return r})(rwMenu);
+try{rwMenu()}catch(e){}
+// I('snow') simgesi yoksa ekle
+try{if(!document.getElementById('i-snow')){const sp=document.querySelector('svg symbol')&&document.querySelector('svg symbol').parentNode;if(sp)sp.insertAdjacentHTML('beforeend','<symbol id="i-snow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 2l-2.2 2.2M12 2l2.2 2.2M12 22l-2.2-2.2M12 22l2.2-2.2M3.3 7l3 .3M3.3 7l1.3 2.8M20.7 17l-3-.3M20.7 17l-1.3-2.8M20.7 7l-3 .3M20.7 7l-1.3 2.8M3.3 17l3-.3M3.3 17l1.3-2.8"/></symbol>')}}catch(e){}
+
+// ---------- Kış görevleri (Görevler penceresinde "Kış" bölümü; sezon boyunca) ----------
+TQD.k=[['k_hand','Kışın 100 el oyna',100,'hand',{x:1500,c:15000}],['k_win','40 el kazan',40,'win',{x:1500,c:20000}],['k_open','30 kez el aç',30,'open',{x:1000,c:12000}],
+ ['k_popen','15 kez çiftten aç',15,'popen',{x:1000,c:12000}],['k_esli','15 eşli maç bitir',15,'esli',{x:1200,c:15000}],['k_kt','Kış Takviminden 30 hediye aç',30,'kt',{x:2000,c:30000,v:{t:'a',d:3}}]];
+TQN.k=6;if(kisSeason())TQT.push(['k','Kış','snow']);
+tqKey=(o=>function(p){return p=='k'?seasonKey():o.apply(this,arguments)})(tqKey);
+tqEnd=(o=>function(p){if(p=='k'){const s=seasonStart();return new Date(s.getFullYear()+1,2,22).getTime()}return o.apply(this,arguments)})(tqEnd);
+tqEv=(o=>function(ev,n){const r=o.apply(this,arguments);try{if(kisSeason()){const ob=tqP('k');let ch=0;ob.l.forEach(q=>{const d=tqDef('k',q.id);if(d&&!q.done&&d[3]==ev){q.got=Math.min(d[2],(q.got|0)+(n||1));ch=1}});if(ch){save();try{if($('#mimg'))rwMenu()}catch(e){}}}}catch(e){}return r})(tqEv);
+tqRdyT=(o=>function(){const r=o.apply(this,arguments);try{r.k=kisSeason()?tqRows('k').filter(x=>!x.done&&x.got>=x.need).length:0}catch(e){r.k=0}return r})(tqRdyT);
+tasks=(o=>function(sub){const r=o.apply(this,arguments);try{if(TQS=='k'){const c=$('#mc .tqcd');if(c){const b=c.querySelector('b');c.innerHTML='⏳ '+L_('Kış sezonu biter')+': ';if(b)c.appendChild(b)}}}catch(e){}return r})(tasks);
+tqReadyN=(o=>function(){const r=o.apply(this,arguments);try{return r+(tqRdyT().k|0)}catch(e){return r}})(tqReadyN);
+
+// ---------- 2027 geri sayımı ----------
+function nyTarget(){const d=new Date();return new Date(d.getMonth()==11?d.getFullYear()+1:d.getFullYear(),0,1)}
+function kcdInit(){const m=$('#mimg');if(!m||m.querySelector('.kcd'))return;m.insertAdjacentHTML('beforeend',`<div class="kcd" style="--x:806;--y:124;--w:280" onclick="kcdTap()"></div>`)}
+let NYDONE=0;
+function kcdTick(){try{kcdInit();const e=$('#mimg .kcd');if(!e)return;const d=new Date(),T=nyTarget(),y=T.getFullYear();
+ const ny=d.getMonth()==0&&d.getDate()==1,show=kisSeason()&&(d.getMonth()==11||ny);e.classList.toggle('on',show);if(!show)return;
+ if(ny){e.classList.add('ny');e.innerHTML=`🎉 ${L_('Mutlu Yıllar')} <b>${d.getFullYear()}</b>!`;return}
+ e.classList.remove('ny');const q=Math.max(0,(T-d)/1000|0),f=x=>String(x).padStart(2,'0'),dd=q/86400|0;
+ e.innerHTML=`🎆 <span>${y}${P.set.lang&&P.set.lang!='tr'?'':'’e'}</span><b>${dd?dd+(P.set.lang=='tr'||!P.set.lang?'g ':'d '):''}${f(q/3600%24|0)}:${f(q/60%60|0)}:${f(q%60)}</b>`;
+ if(q<=10&&q>0)nyBig(q);if(q==0&&!NYDONE){NYDONE=1;nyFire(y)}}catch(e){}}
+setInterval(kcdTick,1000);
+window.kcdTap=function(){snd('click');toast('🎆 '+L_('Yılbaşı gecesi menüde geri sayım ve havai fişek var! 31 Aralık’ta Kış Takvimi’nde büyük hediye.'))};
+show=(o=>function(id){const r=o.apply(this,arguments);try{if(id=='menu')kcdTick()}catch(e){}return r})(show);
+function nyHost(){let e=$('#kny');if(!e){e=document.createElement('div');e.id='kny';e.innerHTML='<canvas></canvas><div class="kn-t"></div>';document.body.appendChild(e)}return e}
+function nyBig(n){if(!$('#menu.on'))return;const e=nyHost();e.classList.add('on');const t=e.querySelector('.kn-t');t.innerHTML=n;t.animate([{transform:'scale(1.6)',opacity:0},{transform:'scale(1)',opacity:1},{transform:'scale(.9)',opacity:.0}],{duration:980,easing:'cubic-bezier(.2,1.4,.4,1)'});try{snd('tick')}catch(x){}}
+window.nyFire=function nyFire(y){const e=nyHost();e.classList.add('on');const t=e.querySelector('.kn-t');t.innerHTML=`${y}<small>${L_('Mutlu Yıllar!')}</small>`;t.style.opacity=1;
+ try{snd('win');confetti()}catch(x){}const cv=e.querySelector('canvas'),c=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight,P2=[];let last=performance.now(),t0=last,nextB=0;
+ const burst=()=>{const x=W*(.15+Math.random()*.7),yy=H*(.12+Math.random()*.4),hue=Math.random()*360,n=60+Math.random()*40;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=1.5+Math.random()*3.5;P2.push({x,y:yy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,h:hue+Math.random()*30})}};
+ const fr=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,.25)';c.fillRect(0,0,W,H);c.globalCompositeOperation='lighter';
+  if(now>nextB&&now-t0<6000){burst();nextB=now+350+Math.random()*450}
+  for(let i=P2.length-1;i>=0;i--){const p=P2[i];p.x+=p.vx*dt*60;p.y+=p.vy*dt*60;p.vy+=.05*dt*60;p.vx*=.985;p.l-=dt*.7;if(p.l<=0){P2.splice(i,1);continue}c.fillStyle=`hsla(${p.h},100%,65%,${p.l})`;c.beginPath();c.arc(p.x,p.y,2.2,0,7);c.fill()}
+  if(now-t0<8000)requestAnimationFrame(fr);else{e.classList.remove('on');c.clearRect(0,0,W,H)}};requestAnimationFrame(fr);
+ setTimeout(()=>{t.animate([{opacity:1},{opacity:0}],{duration:800,fill:'forwards'})},6500)};
+
+Object.assign(DICT,{'Kış Takvimi':['Winter Calendar','Calendario de invierno','Salnameya zivistanê'],'Kaçtı':['Missed','Perdido','Winda bû'],'Bugün':['Today','Hoy','Îro'],
+ 'Her gün yeni bir kış hediyesi · 21 Mart’a kadar':['A new winter gift every day · until 21 March','Un regalo de invierno cada día · hasta el 21 de marzo','Her roj diyariyeke zivistanê · heta 21ê Adarê'],
+ 'Hediyeye dokun ve aç!':['Tap the gift to open!','¡Toca el regalo para abrirlo!','Li diyariyê bitikîne û veke!'],
+ 'Bugünün kış hediyesini aldın. Yarın yenisi seni bekliyor!':['You got today’s winter gift. A new one awaits tomorrow!','Ya tienes el regalo de hoy. ¡Mañana hay otro!','Diyariya îro te girt. Sibê yeke nû li benda te ye!'],
+ 'Yılbaşı Gecesi':['New Year’s Eve','Nochevieja','Şeva Sersalê'],'Yeni Yıl':['New Year','Año Nuevo','Sala Nû'],'Nevruz':['Newroz','Nowruz','Newroz'],'Haftanın Büyük Hediyesi':['Big Gift of the Week','Gran regalo de la semana','Diyariya mezin a heftê'],
+ 'Kış':['Winter','Invierno','Zivistan'],'Kış sezonu biter':['Winter season ends in','La temporada termina en','Demsala zivistanê diqede'],'Kışın 100 el oyna':['Play 100 hands this winter','Juega 100 manos este invierno','Vê zivistanê 100 dest bilîze'],'40 el kazan':['Win 40 hands','Gana 40 manos','40 dest qezenc bike'],
+ '30 kez el aç':['Open 30 hands','Abre 30 manos','30 caran dest veke'],'15 kez çiftten aç':['Open with pairs 15 times','Abre con parejas 15 veces','15 caran bi cotan veke'],'15 eşli maç bitir':['Finish 15 pairs matches','Termina 15 partidas en parejas','15 maçên cot biqedîne'],
+ 'Kış Takviminden 30 hediye aç':['Open 30 Winter Calendar gifts','Abre 30 regalos del calendario','30 diyariyên salnameyê veke'],'Mutlu Yıllar':['Happy New Year','Feliz Año Nuevo','Sersal pîroz be'],'Mutlu Yıllar!':['Happy New Year!','¡Feliz Año Nuevo!','Sersal pîroz be!'],
+ 'Yılbaşı gecesi menüde geri sayım ve havai fişek var! 31 Aralık’ta Kış Takvimi’nde büyük hediye.':['Countdown and fireworks on the menu at New Year’s Eve! Big gift in the Winter Calendar on 31 December.','¡Cuenta atrás y fuegos artificiales en Nochevieja! Gran regalo el 31 de diciembre.','Şeva sersalê li menûyê jimartin û fîşek! 31ê Kanûnê diyariya mezin.']});
+})();
+</script>
+<style id="kis3css">
+/* ---------- ortak kar yağışı katmanı (lig, at yarışı, penaltı) ---------- */
+.ksn{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden;display:none}
+body.kis .ksn{display:block}
+body.lo .ksn,body.noanim .ksn{display:none!important}
+.ksn::before,.ksn::after{content:'';position:absolute;inset:0;background-repeat:repeat;
+ background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 1.5px,transparent 2.3px),radial-gradient(circle,rgba(255,255,255,.75) 0 1px,transparent 1.7px),radial-gradient(circle,rgba(255,255,255,.6) 0 2.6px,transparent 3.4px);
+ background-size:180px 180px,120px 140px,260px 240px;background-position:0 0,40px 60px,90px 30px;animation:ksnA 14s linear infinite}
+.ksn::after{background-size:230px 200px,150px 170px,330px 280px;background-position:70px 20px,10px 90px,150px 120px;animation:ksnB 21s linear infinite;opacity:.6}
+@keyframes ksnA{to{background-position:60px 360px,80px 420px,130px 510px}}
+@keyframes ksnB{to{background-position:110px 400px,40px 510px,190px 680px}}
+/* lig: kış sezonu */
+
+#lig .lgks{display:none;position:absolute;z-index:7;left:3.2%;top:2.2%;padding:.5vh 1.6vh;border-radius:99px;font-family:G,P,sans-serif;font-weight:800;font-size:max(11px,2.6vh);color:#eaf6ff;
+ background:linear-gradient(#3b78b6,#1b4475);box-shadow:inset 0 0 0 1px rgba(200,232,255,.6),0 .4vh .8vh rgba(0,0,20,.35);white-space:nowrap;pointer-events:auto;cursor:pointer}
+body.kis #lig .lgks{display:block}
+body.kis #lig .win::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:6;border-radius:inherit;
+ background:radial-gradient(120% 60% at 0 0,rgba(220,240,255,.22),transparent 38%),radial-gradient(120% 60% at 100% 0,rgba(220,240,255,.22),transparent 38%),radial-gradient(90% 50% at 0 100%,rgba(220,240,255,.14),transparent 40%),radial-gradient(90% 50% at 100% 100%,rgba(220,240,255,.14),transparent 40%)}
+/* at yarışı: karlı pist */
+body.kis .hr-bg{background-image:url(img/kis/track3_kis.webp?h=0391fcf)!important}
+body.kis #hrs .hr-view{background:#d4e6f4}
+</style>
+<script>
+/* ===== KIŞ: Kaptan Digor'un kış notları, lig kış görünümü, kar katmanları ===== */
+(function(){
+// ---------- Kaptan Digor: yöresel kış şakaları ve bilgileri ----------
+const KKIS=[
+ ['Kars kışın Türkiye’nin en soğuk yerlerinden biridir; termometre −30 °C’yi görebilir. Ama kıraathanede soba yanıyorsa okey masası her zaman sıcaktır! 🔥','Kars is one of Türkiye’s coldest places in winter, down to −30 °C. But with the stove lit, the okey table is always warm! 🔥','Kars es de los lugares más fríos de Turquía en invierno: hasta −30 °C. ¡Pero con la estufa encendida, la mesa de okey siempre está caliente! 🔥','Kars zivistanê yek ji cihên herî sar ên Tirkiyeyê ye; heta −30 °C. Lê dema sobe dişewite, maseya okeyê her germ e! 🔥'],
+ ['Çıldır Gölü kışın donar; üstünde atlı kızaklar koşar, buzu delip balık tutarlar. Biz de desteyi delip okeyi avlıyoruz! 🎣','Lake Çıldır freezes in winter: horse sleighs run on it and people fish through the ice. We fish for the okey in the deck! 🎣','El lago Çıldır se congela: pasan trineos tirados por caballos y se pesca bajo el hielo. ¡Nosotros pescamos el okey del mazo! 🎣','Gola Çildirê zivistanê dicemide; kizêkên bi hespan li ser diçin û masî di bin cemedê de tên girtin. Em jî okeyê ji destê digirin! 🎣'],
+ ['Sarıkamış’ın meşhur “kristal kar”ı çam ormanları sayesinde kuru ve toz gibidir. Kayakçılar bayılır; biz de taşlarımız kadar beyaz olduğu için seviyoruz. ❄','Sarıkamış is famous for its dry, powdery “crystal snow”, thanks to its pine forests. Skiers love it — and it’s as white as our tiles. ❄','Sarıkamış es famoso por su nieve “de cristal”, seca y en polvo, gracias a sus pinares. ¡Tan blanca como nuestras fichas! ❄','Berfa “krîstal” a Sarikamişê ji ber daristanên çam hişk û wek toz e. Wek kevirên me spî ye! ❄'],
+ ['Kars kazı kışın kurutulur ve kış sofralarının baş tacıdır. Kaptan’ın önerisi: önce eli bitir, sonra kaz yemeğine otur! 🍽','Kars goose is dried in winter and is the star of winter tables. Captain’s advice: finish your hand first, then sit down to dinner! 🍽','El ganso de Kars se seca en invierno y es la estrella de la mesa. Consejo del capitán: primero cierra la mano, luego a cenar. 🍽','Qaza Karsê zivistanê tê hişk kirin û stêrka sifreyên zivistanê ye. Şîreta kaptan: pêşî destê xwe biqedîne, paşê here ser sifreyê! 🍽'],
+ ['Digor’da hava öyle soğuk ki okey taşları bile ıstakada titriyor. Taşına sıkı sarıl kaptan! 🥶','It’s so cold in Digor that even the okey tiles shiver on the rack. Hold your tiles tight, captain! 🥶','Hace tanto frío en Digor que hasta las fichas tiemblan en el atril. ¡Agárralas fuerte, capitán! 🥶','Li Digorê ewqas sar e ku kevirên okeyê jî li ser istakayê dilerizin. Kevirên xwe hişk bigire kaptan! 🥶'],
+ ['Kışın keçiler kalın tüy giyer; ben de atkımı taktım, beremi geçirdim. Kaptan her mevsime hazır! 🐐','Goats grow a thick coat in winter; I put on my scarf and beanie too. The captain is ready for every season! 🐐','Las cabras se abrigan en invierno; yo también me puse bufanda y gorro. ¡El capitán está listo para cualquier estación! 🐐','Bizin zivistanê pirça stûr li xwe dikin; min jî şal û kumê xwe girêda. Kaptan ji bo her demsalê amade ye! 🐐'],
+ ['Kış akşamlarının sırrı: sobanın üstünde demlenen çay, ince belli bardak ve dört kişilik bir okey masası. ☕','The secret of winter evenings: tea brewing on the stove, a tulip glass and a table of four. ☕','El secreto de las noches de invierno: té en la estufa, vaso de tulipán y una mesa de cuatro. ☕','Sira êvarên zivistanê: çaya li ser sobeyê, piyaleya zirav û maseyeke çar kesan. ☕'],
+ ['Soğukta çayı soğumadan içen kaptan, eli de soğumadan bitirir! Hızlı ol, sıcak kal. ☕','A captain who drinks his tea before it cools finishes the hand before it cools too! Be quick, stay warm. ☕','¡Quien se bebe el té antes de que se enfríe, cierra la mano antes también! ☕','Kaptanê ku çayê berî sar bibe vedixwe, destê xwe jî zû diqedîne! ☕'],
+ ['Doğu’da kış uzun sürer; bu yüzden kış sezonumuz 21 Mart Nevruz’a kadar devam ediyor. Baharı ateşin üstünden atlayarak karşılayacağız! 🔥','Winter lasts long in the east, so our winter season runs until Newroz on 21 March. We’ll greet spring by jumping over the fire! 🔥','En el este el invierno es largo: nuestra temporada dura hasta Nowruz, el 21 de marzo. ¡Recibiremos la primavera saltando la hoguera! 🔥','Li rojhilat zivistan dirêj e; loma demsala me heta Newroza 21ê Adarê didome. Em ê biharê bi bazdana ser agir pêşwazî bikin! 🔥'],
+ ['Kartopu oynarken bile strateji önemli: önce saklan, sonra at. Okeyde de öyle: işlek taşı sakla, doğru anda işle! ⛄','Even in a snowball fight, strategy matters: hide first, then throw. Same in okey — keep the playable tile and use it at the right moment! ⛄','Incluso en una guerra de bolas de nieve hay estrategia: escóndete y luego lanza. ¡Igual en el okey! ⛄','Di şerê gogên berfê de jî stratejî girîng e: pêşî xwe veşêre, paşê bavêje. Di okeyê de jî wisa ye! ⛄'],
+ ['Kars gravyeri yaylaların sütünden yapılır ve kışın kahvaltıların yıldızıdır. Okeye tok karnına oturan kazanır, derler! 🧀','Kars gruyère is made from highland milk and is the star of winter breakfasts. They say whoever plays on a full stomach wins! 🧀','El gruyer de Kars se hace con leche de montaña. ¡Dicen que gana quien juega con el estómago lleno! 🧀','Gravyera Karsê ji şîrê zozanan tê çêkirin. Dibêjin yê bi zikê têr dilîze qezenc dike! 🧀'],
+ ['Bu kış her gün Kış Takvimi’nde yeni bir hediye var; 31 Aralık’ta büyük sürpriz, 21 Mart’ta Nevruz hediyesi! 🎁','Every day this winter there’s a new gift in the Winter Calendar — a big surprise on 31 December and a Newroz gift on 21 March! 🎁','Cada día de este invierno hay un regalo en el Calendario de invierno: ¡gran sorpresa el 31 de diciembre y regalo de Nowruz el 21 de marzo! 🎁','Vê zivistanê her roj di Salnameya zivistanê de diyariyek heye; 31ê Kanûnê surprîzek mezin, 21ê Adarê diyariya Newrozê! 🎁']];
+window.KKIS=KKIS;
+// menüde günde bir kez kış notu
+kapTry=(o=>function(){try{if(kisSeason()&&P.set.kap!==0&&$('#menu').classList.contains('on')&&$$('.scr.on').length==1&&!mOpen()&&!$('.ovl.on')&&P.legal&&!kapIntroDue()){
+ const s=kapDay();if(s.hi&&!s.kis&&Date.now()-KAPL>=40000){s.kis=1;const n=(P.kapKi|0)%KKIS.length;P.kapKi=(P.kapKi|0)+1;save();
+  kapShow({t:'<em class="kpt">❄ '+KXL(['Digor’dan kış notu','A winter note from Digor','Nota de invierno desde Digor','Nîşeya zivistanê ji Digorê'])+'</em> '+KXL(KKIS[n]),b:[{l:L_('Kış Takvimi'),f:()=>kisCal()},{l:L_('Tamam'),c:'w'}],ms:12000});return}}}catch(e){}
+ return o.apply(this,arguments)})(kapTry);
+// sohbette: "kış fıkrası anlat", "kar", "kars", "soğuk"…
+try{K('kis_not',['Bir kış hikâyesi anlat ❄','Tell me a winter story ❄','Cuéntame algo del invierno ❄','Çîrokeke zivistanê bibêje ❄'],
+ ['kis','kar','soguk','ayaz','fikra','saka','kars','digor','sarikamis','cildir','soba','kizak','kartopu','nevruz','yilbasi','winter','snow','cold','joke','invierno','nieve','frio','chiste','zivistan','berf','sar','newroz'],
+ i=>'❄ '+KKIS[Math.random()*KKIS.length|0][i],{f:['kis_not','tip','help']})}catch(e){}
+// günlük Kaptan mesajına kış satırı
+kapDaily=(o=>function(){const S0=P.soc,n0=(S0&&S0.ch&&S0.ch[KAP]||[]).length;const r=o.apply(this,arguments);try{if(kisSeason()){const L=P.soc.ch[KAP]||[];if(L.length>n0){const m=L[L.length-1],k=KKIS[(new Date().getDate())%KKIS.length];if(Array.isArray(m.v))m.v=m.v.map((s,i)=>s+'\n❄ '+(k[i]||k[0]));save()}}}catch(e){}return r})(kapDaily);
+
+// ---------- kar katmanları ----------
+function snowIn(host){if(!host||host.querySelector(':scope>.ksn'))return;const d=document.createElement('div');d.className='ksn';host.appendChild(d)}
+function kisLayers(){try{if(!document.body.classList.contains('kis'))return;
+ const lw=$('#lig .win');if(lw){snowIn(lw);if(!lw.querySelector('.lgks'))lw.insertAdjacentHTML('beforeend',`<div class="lgks" onclick="toast('❄ '+L_('Kış sezonu: 1 Ocak’taki sezondan itibaren her lige kış çerçevesi de verilecek!'))">❄ ${L_('Kış Sezonu')}</div>`)}
+ const hv=$('#hrs .hr-view');if(hv)snowIn(hv);const pn=$('#pen');if(pn)snowIn(pn)}catch(e){}}
+setInterval(kisLayers,1500);
+Object.assign(DICT,{'Kış Sezonu':['Winter Season','Temporada de invierno','Demsala zivistanê'],
+ 'Kış sezonu: 1 Ocak’taki sezondan itibaren her lige kış çerçevesi de verilecek!':['Winter season: from the 1 January season, every league also gets a winter frame!','Temporada de invierno: desde la temporada del 1 de enero, cada liga también da un marco de invierno.','Demsala zivistanê: ji demsala 1ê Çileyê ve, her lîg çarçoveyeke zivistanê jî dide!']});
+})();
+</script>
+<style id="kis4css">
+#ksfall{position:fixed;inset:0;z-index:37;pointer-events:none;overflow:hidden}
+#ksfall i{position:absolute;top:-6%;border-radius:50%;background:radial-gradient(circle,#fff 0 40%,rgba(255,255,255,.85) 55%,rgba(255,255,255,0) 72%);will-change:transform,opacity}
+#ksfall b{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(210,235,255,.35));opacity:0}
+</style>
+<script>
+/* ===== KIŞ İKRAMLARI: salep, közde kestane, boza (herkese) · Kar Yağdır (Altın VIP) ===== */
+(function(){
+if(!kisSeason())return;
+const KI=[['salep','','Salep'],['kestane','','Közde kestane'],['boza','','Boza']];
+KI.forEach(k=>{if(!IKRAM.some(g=>g[0]==k[0]))IKRAM.splice(IKRAM.findIndex(g=>g[4])<0?IKRAM.length:IKRAM.findIndex(g=>g[4]),0,[k[0],k[1],k[2],'img/kis/ik_'+k[0]+'.webp'])});
+if(!IKRAM.some(g=>g[0]=='vkar'))IKRAM.splice(Math.max(0,IKRAM.findIndex(g=>g[4])),0,['vkar','','Kar Yağdır','img/kis/ik_vkar.webp','a']);
+// masaya kar yağdır: 6 sn boyunca bütün masaya kar
+function snowAll(){if(document.body.classList.contains('lo')||!P.set.anim)return;let e=$('#ksfall');if(e)e.remove();e=document.createElement('div');e.id='ksfall';e.innerHTML='<b></b>';document.body.appendChild(e);
+ const W=innerWidth,H=innerHeight;e.querySelector('b').animate([{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{opacity:0}],{duration:6400,fill:'forwards'});
+ for(let i=0;i<90;i++){const f=document.createElement('i'),z=Math.random(),s=3+z*9,dur=2600+(1-z)*2800,del=Math.random()*3600,x=Math.random()*W,dx=(Math.random()-.3)*W*.12;
+  f.style.cssText=`left:${x}px;width:${s}px;height:${s}px;opacity:${.55+z*.45};filter:blur(${z>.85?1.2:0}px)`;e.appendChild(f);
+  f.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,${H*1.12}px)`}],{duration:dur,delay:del,easing:'linear',fill:'both'})}
+ setTimeout(()=>e.remove(),7600)}
+window.snowAll=snowAll;
+giftFly=window.giftFly=(o=>function(f,t,k){const r=o.apply(this,arguments);try{if(k=='vkar')setTimeout(snowAll,900)}catch(e){}return r})(giftFly);
+Object.assign(DICT,{'Salep':['Salep','Salep','Salep'],'Közde kestane':['Roasted chestnuts','Castañas asadas','Keskanên biraştî'],'Boza':['Boza','Boza','Boza'],'Kar Yağdır':['Let It Snow','Que nieve','Berfê bibarîne']});
+})();
+</script>
+<style id="vccss">
+/* ===== SESLİ SOHBET (v4.26): online eşli masada yalnızca eşinle ===== */
+#vcb{display:none;position:relative}
+body.vca #vcb{display:flex}
+#vcb .vci{width:62%;height:62%;margin:auto;color:#fff}
+#vcb.on{background:linear-gradient(#3ccf6e,#16944a)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 0 0 3px rgba(60,207,110,.35)!important}
+#vcb.mu{background:linear-gradient(#e2574c,#a8261e)!important}
+#vcb.wt .vci{animation:vcPulse 1s ease-in-out infinite}
+#vcb .vcd{position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:#3ccf6e;box-shadow:0 0 0 2px #fff;display:none}
+#vcb.pt .vcd{display:block;animation:vcPulse 1.2s ease-in-out infinite}
+@keyframes vcPulse{50%{opacity:.45}}
+.avb.vspk{box-shadow:0 0 0 3px #3ccf6e,0 0 14px 4px rgba(60,207,110,.75)!important;transition:box-shadow .08s}
+.vcm-note{font-size:.8em;opacity:.8}
+</style>
+<script>
+/* ===== SESLİ SOHBET =====
+   Online EŞLİ masada (özel oda dahil) yalnızca eşinle konuşursun. Ses doğrudan iki telefon arasında gider (WebRTC);
+   sunucuda kaydedilmez. Bağlantı kurmak için masanın mevcut efekt kanalı (rooms/{oda}/fx) kullanılır, ek kural gerekmez.
+   Düğme: Kapalı → (dokun) Açık → (dokun) Mikrofon kapalı → (dokun) Açık … · Eşinin sesini kapatmak: eşinin avatarına dokun. */
+(function(){
+const VC={on:0,pc:null,ls:null,au:null,mic:1,spk:1,pend:null,sid:'',an:null,tm:0,try:0,ann:0};
+window.VCH={VC,avail:()=>avail()};
+const MIC='<svg class="vci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
+const MICX='<svg class="vci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7M3.5 3.5l17 17"/></svg>';
+const partner=()=>(OG.me+2)%4;
+const caller=()=>OG.me<partner();
+function avail(){try{return isOnl()&&OG.rid&&M.md&&M.md.esli&&S&&!S.wait&&!S.over&&OG.pl&&OG.pl[partner()]&&OG.pl[partner()].uid&&!OG.left[partner()]&&!(window.blkIs&&blkIs(OG.pl[partner()].uid))}catch(e){return false}}
+function ice(){const L=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}];try{const t=CFG&&CFG.d&&CFG.d.turn;if(t){const a=typeof t=='string'?JSON.parse(t):t;(Array.isArray(a)?a:[a]).forEach(x=>x&&x.urls&&L.push(x))}}catch(e){}return L}
+function send(t,o){try{fxSend(Object.assign({k:'rtc',t,to:partner(),sid:VC.sid},o||{}))}catch(e){}}
+function ui(){const b=$('#vcb');document.body.classList.toggle('vca',avail());if(!b)return;
+ const con=VC.pc&&VC.pc.connectionState=='connected';b.classList.toggle('on',!!VC.on&&VC.mic);b.classList.toggle('mu',!!VC.on&&!VC.mic);b.classList.toggle('wt',!!VC.on&&!con);
+ b.classList.toggle('pt',!VC.on&&!!VC.pend);b.innerHTML=(VC.on&&!VC.mic?MICX:MIC)+'<i class="vcd"></i>'}
+function ensureBtn(){const h=$('#hr');if(!h||$('#vcb'))return;h.insertAdjacentHTML('afterbegin',`<button class="gbtn b sq" id="vcb" onclick="vcTap()" aria-label="${L_('Sesli sohbet')}"></button>`);ui()}
+function waitIce(pc,ms){return new Promise(r=>{if(pc.iceGatheringState=='complete')return r();const t=setTimeout(r,ms);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState=='complete'){clearTimeout(t);r()}})})}
+function closePc(){try{if(VC.pc){VC.pc.onconnectionstatechange=null;VC.pc.close()}}catch(e){}VC.pc=null;spk(0,0);spk(2,0)}
+function newPc(){closePc();const pc=new RTCPeerConnection({iceServers:ice()});VC.pc=pc;
+ if(VC.ls)VC.ls.getTracks().forEach(t=>pc.addTrack(t,VC.ls));
+ pc.ontrack=e=>{try{const s=e.streams&&e.streams[0]||new MediaStream([e.track]);VC.au.srcObject=s;VC.au.muted=!VC.spk;const p=VC.au.play();p&&p.catch&&p.catch(()=>{});meter(s,2)}catch(x){}};
+ pc.onconnectionstatechange=()=>{const s=pc.connectionState;ui();
+  if(s=='connected'){VC.try=0;if(!VC.ann){VC.ann=1;toast('🎙 '+L_('Eşinle sesli sohbet bağlandı'))}}
+  if(s=='failed'){if(caller()&&VC.try<2){VC.try++;setTimeout(()=>{if(VC.on&&avail())offer()},1500)}else toast(L_('Sesli bağlantı kurulamadı. İnternetini kontrol et.'),1)}};
+ return pc}
+async function offer(){if(!VC.on)return;try{const pc=newPc();const o=await pc.createOffer({offerToReceiveAudio:true});await pc.setLocalDescription(o);await waitIce(pc,2500);if(VC.pc!==pc)return;send('offer',{sdp:pc.localDescription.sdp})}catch(e){}}
+async function answer(x){try{const pc=newPc();await pc.setRemoteDescription({type:'offer',sdp:x.sdp});const a=await pc.createAnswer();await pc.setLocalDescription(a);await waitIce(pc,2500);if(VC.pc!==pc)return;send('answer',{sdp:pc.localDescription.sdp})}catch(e){}}
+// konuşma göstergesi (avatar parlaması)
+let MT=null;const MS={};
+function meter(stream,l){try{const C=(typeof AC!='undefined'&&AC)?AC:(window.__vcAC||(window.__vcAC=new (window.AudioContext||window.webkitAudioContext)()));if(C.state=='suspended')C.resume();const src=C.createMediaStreamSource(stream),an=C.createAnalyser();an.fftSize=512;src.connect(an);MS[l]={an,d:new Uint8Array(an.fftSize)};
+ if(!MT)MT=setInterval(()=>{for(const k in MS){const m=MS[k];m.an.getByteTimeDomainData(m.d);let s=0;for(let i=0;i<m.d.length;i+=4){const v=m.d[i]-128;s+=v*v}const rms=Math.sqrt(s/(m.d.length/4));
+  spk(+k,rms>(+k?6:7)&&(+k?VC.spk:VC.mic)&&VC.pc&&VC.pc.connectionState=='connected')}},120)}catch(e){}}
+function spk(l,on){try{const a=avR(l)&&(l?$('#s'+l+' .avb'):$('#mep .avb'));if(a)a.classList.toggle('vspk',!!on)}catch(e){}}
+async function start(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast(L_('Bu cihaz sesli sohbeti desteklemiyor'),1);return}
+ VC.au=VC.au||new Audio();VC.au.autoplay=true;VC.au.playsInline=true;try{VC.au.play().catch(()=>{})}catch(e){}
+ try{VC.ls=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false})}
+ catch(e){toast(L_('Mikrofon izni verilmedi. Ayarlardan oyuna mikrofon izni verebilirsin.'),1);return}
+ VC.on=1;VC.mic=1;VC.sid=VC.sid||(OG.rid+'_'+Date.now().toString(36));meter(VC.ls,0);ui();
+ if(!P.vcInfo){P.vcInfo=1;save();toast('🎙 '+L_('Sesli sohbet yalnızca eşinle. Ses kaydedilmez.'))}
+ if(caller())offer();else if(VC.pend&&Date.now()-VC.pend.at<45000){const p=VC.pend;VC.pend=null;answer(p)}else send('hi')}
+function stop(quiet){if(VC.on&&!quiet)send('bye');VC.on=0;VC.pend=null;VC.ann=0;closePc();try{VC.ls&&VC.ls.getTracks().forEach(t=>t.stop())}catch(e){}VC.ls=null;delete MS[0];delete MS[2];spk(0,0);spk(2,0);ui()}
+window.vcTap=function(){snd('click');if(!VC.on)return start();VC.mic=!VC.mic;try{VC.ls&&VC.ls.getAudioTracks().forEach(t=>t.enabled=VC.mic)}catch(e){}toast(VC.mic?'🎙 '+L_('Mikrofon açık'):'🔇 '+L_('Mikrofon kapalı'));ui()};
+window.vcSpk=function(){VC.spk=!VC.spk;if(VC.au)VC.au.muted=!VC.spk;toast(VC.spk?'🔊 '+L_('Eşinin sesi açık'):'🔇 '+L_('Eşinin sesi kapalı'));$('#gfm')&&$('#gfm').remove();ui()};
+// sinyalleşme: masanın efekt kanalından
+onFx=(o=>function(x){if(x&&x.k=='rtc'){try{if((x.to|0)!==OG.me||(x.from|0)!==partner())return;
+  if(x.t=='offer'){if(VC.on)answer(x);else{VC.pend=Object.assign({at:Date.now()},x);ui();if(!VC.tm||Date.now()-VC.tm>60000){VC.tm=Date.now();toast('🎙 '+L_('Eşin sesli sohbette. Katılmak için mikrofona dokun.'))}}}
+  else if(x.t=='answer'){if(VC.pc&&VC.pc.signalingState=='have-local-offer')VC.pc.setRemoteDescription({type:'answer',sdp:x.sdp}).catch(()=>{})}
+  else if(x.t=='hi'){if(VC.on&&caller())offer();else if(!VC.on){VC.pend=VC.pend||{at:Date.now(),hi:1};ui()}}
+  else if(x.t=='bye'){VC.pend=null;closePc();ui();if(VC.on)toast(L_('Eşin sesli sohbetten ayrıldı'))}}catch(e){}return}
+ return o.apply(this,arguments)})(onFx);
+// eşinin menüsünde: sesini kapat / aç
+giftMenu=(o=>function(l){const r=o.apply(this,arguments);try{if(l==2&&VC.on){const e=$('#gfm .gfh');if(e)e.insertAdjacentHTML('afterend',`<div style="display:flex;justify-content:center;padding:.6vh 0"><button class="btn sm ${VC.spk?'r':'g'}" onclick="vcSpk()">${VC.spk?'🔇 '+L_('Sesini kapat'):'🔊 '+L_('Sesini aç')}</button></div>`)}}catch(e){}return r})(giftMenu);
+// masadan çıkınca / maç bitince kapat
+setInterval(()=>{try{ensureBtn();if(VC.on&&!avail())stop(!isOnl());ui()}catch(e){}},1000);
+document.addEventListener('visibilitychange',()=>{try{if(document.hidden&&VC.on&&VC.mic&&VC.ls){VC.ls.getAudioTracks().forEach(t=>t.enabled=false)}else if(!document.hidden&&VC.on&&VC.ls){VC.ls.getAudioTracks().forEach(t=>t.enabled=VC.mic)}}catch(e){}});
+leaveOnline=(o=>function(){try{if(VC.on)stop()}catch(e){}return o.apply(this,arguments)})(leaveOnline);
+Object.assign(DICT,{'Sesli sohbet':['Voice chat','Chat de voz','Sohbeta dengî'],'Eşinle sesli sohbet bağlandı':['Voice chat with your partner connected','Chat de voz con tu compañero conectado','Sohbeta dengî bi hevalê te ve girêdayî ye'],
+ 'Sesli bağlantı kurulamadı. İnternetini kontrol et.':['Voice connection failed. Check your internet.','No se pudo conectar el audio. Revisa tu conexión.','Girêdana dengî çênebû. Înterneta xwe kontrol bike.'],
+ 'Bu cihaz sesli sohbeti desteklemiyor':['This device doesn’t support voice chat','Este dispositivo no admite chat de voz','Ev amûr sohbeta dengî piştgirî nake'],
+ 'Mikrofon izni verilmedi. Ayarlardan oyuna mikrofon izni verebilirsin.':['Microphone permission denied. You can allow it in your phone settings.','Permiso de micrófono denegado. Puedes activarlo en los ajustes.','Destûra mîkrofonê nehat dayîn. Dikarî ji mîhengan bidî.'],
+ 'Sesli sohbet yalnızca eşinle. Ses kaydedilmez.':['Voice chat is only with your partner. Nothing is recorded.','El chat de voz es solo con tu compañero. No se graba nada.','Sohbeta dengî tenê bi hevalê te re ye. Tiştek nayê tomarkirin.'],
+ 'Mikrofon açık':['Microphone on','Micrófono activado','Mîkrofon vekirî'],'Mikrofon kapalı':['Microphone off','Micrófono desactivado','Mîkrofon girtî'],
+ 'Eşinin sesi açık':['Partner’s voice on','Voz del compañero activada','Dengê hevalê te vekirî'],'Eşinin sesi kapalı':['Partner’s voice off','Voz del compañero desactivada','Dengê hevalê te girtî'],
+ 'Eşin sesli sohbette. Katılmak için mikrofona dokun.':['Your partner is on voice chat. Tap the mic to join.','Tu compañero está en el chat de voz. Toca el micrófono para unirte.','Hevalê te di sohbeta dengî de ye. Ji bo tevlêbûnê li mîkrofonê bitikîne.'],
+ 'Eşin sesli sohbetten ayrıldı':['Your partner left voice chat','Tu compañero salió del chat de voz','Hevalê te ji sohbeta dengî derket'],'Sesini kapat':['Mute','Silenciar','Bêdeng bike'],'Sesini aç':['Unmute','Activar sonido','Deng veke']});
 })();
 </script>
 </body></html>

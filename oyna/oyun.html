@@ -4698,9 +4698,9 @@ function toMenu(){if(skipped)return;skipped=true;show('menu')}
  $('#ltip').textContent=L_(TIPS[Math.random()*TIPS.length|0]);
  const LOGO=3600,DUR=9500,LOGO_AT=6.9,K=[[0,0],[.15,.12],[.35,.3],[.45,.42],[.6,.47],[.78,.8],[.9,.88],[1,1]];
  const pr=x=>{for(let i=1;i<K.length;i++)if(x<=K[i][0]){const a=K[i-1],b=K[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return 1};
- const lo=P.set.gfx=='l',vidOn=!!(P.set.ivid??1);const VB={},VA=[];(vidOn?['giris']:[]).concat(lo?[]:['yukleme']).forEach(k=>{try{const ac=new AbortController();VA.push([k,ac]);fetch('video/'+k+'.mp4',{signal:ac.signal}).then(r=>r.ok?r.blob():null).then(b=>{if(b&&b.size>1000)VB[k]=URL.createObjectURL(b)}).catch(()=>{})}catch(e){}});const vsrc=k=>{if(VB[k])return VB[k];VA.forEach(a=>{if(a[0]==k)try{a[1].abort()}catch(e){}});return 'video/'+k+'.mp4'};let ph=0,vt=0,lvStarted=0;
+ const lo=P.set.gfx=='l',vidOn=!!(P.set.ivid??1),KW=(d=>{const m=d.getMonth();return(m==11||m<2||(m==2&&d.getDate()<=21))&&P.set.kis!==0})(new Date()),VF=k=>'video/'+(KW&&k=='giris'?'giris_kis':k)+'.mp4';const VB={},VA=[];(vidOn?['giris']:[]).concat(lo||KW?[]:['yukleme']).forEach(k=>{try{const ac=new AbortController();VA.push([k,ac]);fetch(VF(k),{signal:ac.signal}).then(r=>r.ok?r.blob():null).then(b=>{if(b&&b.size>1000)VB[k]=URL.createObjectURL(b)}).catch(()=>{})}catch(e){}});const vsrc=k=>{if(VB[k])return VB[k];VA.forEach(a=>{if(a[0]==k)try{a[1].abort()}catch(e){}});return VF(k)};let ph=0,vt=0,lvStarted=0;
  const logoIn=()=>{if(IN.classList.contains('s2'))return;const v=IN.classList.contains('vid');IN.classList.add('s2');setTimeout(()=>IN.classList.add('lgdone'),(v?2500:600)+900)};                       // DİGOR OKEY 101 logosu girer
- function loopStart(){if(lvStarted||lo)return;lvStarted=1;LV.src=vsrc('yukleme');
+ function loopStart(){if(lvStarted||lo||KW)return;lvStarted=1;LV.src=vsrc('yukleme');
   LV.addEventListener('playing',()=>IN.classList.add('lv'),{once:true});LV.play().catch(()=>{})}
  // yükleme çubuğu (9,5 sn) → menü
  function loadPhase(){if(ph>=2)return;ph=2;clearTimeout(vt);logoIn();loopStart();IN.classList.add('ld');
@@ -4709,7 +4709,7 @@ function toMenu(){if(skipped)return;skipped=true;show('menu')}
  function vidPhase(){if(!vidOn){logoIn();return loadPhase()}ph=1;IV.src=vsrc('giris');IV.muted=!P.set.snd;IV.volume=.8;
   IV.addEventListener('playing',()=>{IN.classList.add('vid');clearTimeout(vt);vt=setTimeout(()=>{logoIn();loadPhase()},(((isFinite(IV.duration)&&IV.duration)||10)+4)*1000)},{once:true});
   IV.ontimeupdate=()=>{const t=IV.currentTime,d=IV.duration||10;if(t>=LOGO_AT)logoIn();if(t>=d-1.6)loopStart();if(t>=d-.25)loadPhase()};
-  IV.onended=loadPhase;IV.onerror=()=>{if(ph==1&&!IV.dataset.rt){IV.dataset.rt=1;const b=IV.src.startsWith('blob:');IV.src=b?'video/giris.mp4':(VB.giris||'video/giris.mp4');IV.play().catch(()=>{IV.muted=true;window.ivTapSnd&&ivTapSnd(IV);IV.play().catch(()=>{logoIn();loadPhase()})});return}logoIn();loadPhase()};vt=setTimeout(()=>{logoIn();loadPhase()},16000);
+  IV.onended=loadPhase;IV.onerror=()=>{if(ph==1&&!IV.dataset.rt){IV.dataset.rt=1;const b=IV.src.startsWith('blob:');IV.src=b?VF('giris'):(VB.giris||VF('giris'));IV.play().catch(()=>{IV.muted=true;window.ivTapSnd&&ivTapSnd(IV);IV.play().catch(()=>{logoIn();loadPhase()})});return}logoIn();loadPhase()};vt=setTimeout(()=>{logoIn();loadPhase()},16000);
   IV.play().catch(()=>{IV.muted=true;window.ivTapSnd&&ivTapSnd(IV);IV.play().catch(()=>{logoIn();loadPhase()})})}
  setTimeout(vidPhase,LOGO);
  IN.onclick=()=>{if(ph==2&&T0&&performance.now()-T0>700)toMenu()}})();
@@ -15529,8 +15529,6 @@ body.lo .ksn,body.noanim .ksn{display:none!important}
 #lig .lgks{display:none;position:absolute;z-index:7;left:3.2%;top:2.2%;padding:.5vh 1.6vh;border-radius:99px;font-family:G,P,sans-serif;font-weight:800;font-size:max(11px,2.6vh);color:#eaf6ff;
  background:linear-gradient(#3b78b6,#1b4475);box-shadow:inset 0 0 0 1px rgba(200,232,255,.6),0 .4vh .8vh rgba(0,0,20,.35);white-space:nowrap;pointer-events:auto;cursor:pointer}
 body.kis #lig .lgks{display:block}
-body.kis #lig .win::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:6;border-radius:inherit;
- background:radial-gradient(120% 60% at 0 0,rgba(220,240,255,.22),transparent 38%),radial-gradient(120% 60% at 100% 0,rgba(220,240,255,.22),transparent 38%),radial-gradient(90% 50% at 0 100%,rgba(220,240,255,.14),transparent 40%),radial-gradient(90% 50% at 100% 100%,rgba(220,240,255,.14),transparent 40%)}
 /* at yarışı: karlı pist */
 body.kis .hr-bg{background-image:url(img/kis/track3_kis.webp?h=0391fcf)!important}
 body.kis #hrs .hr-view{background:#d4e6f4}
@@ -15584,7 +15582,7 @@ Object.assign(DICT,{'Kış Sezonu':['Winter Season','Temporada de invierno','Dem
 /* ===== KIŞ İKRAMLARI: salep, közde kestane, boza (herkese) · Kar Yağdır (Altın VIP) ===== */
 (function(){
 // ikram ikonları gelince 1 yapılır
-const KIK=0;
+const KIK=1;
 if(!kisSeason()||!KIK)return;
 const KI=[['salep','','Salep'],['kestane','','Közde kestane'],['boza','','Boza']];
 KI.forEach(k=>{if(!IKRAM.some(g=>g[0]==k[0]))IKRAM.splice(IKRAM.findIndex(g=>g[4])<0?IKRAM.length:IKRAM.findIndex(g=>g[4]),0,[k[0],k[1],k[2],'img/kis/ik_'+k[0]+'.webp'])});

@@ -15270,9 +15270,16 @@ const A34=34*Math.PI/180;
 function projOf(r){if(!r||!on3())return null;for(const e of document.querySelectorAll('#tbl .pl .t,#tbl .pl,#deck .t,#grid .t')){const q=e.getBoundingClientRect();
  if(Math.abs(q.left-r.left)<1.5&&Math.abs(q.top-r.top)<1.5&&Math.abs(q.width-r.width)<1.5&&Math.abs(q.height-r.height)<1.5)return e}
  const cx=r.left+r.width/2,cy=r.top+r.height/2;for(const e of document.querySelectorAll('#tbl .pl')){const q=e.getBoundingClientRect();if(cx>q.left&&cx<q.right&&cy>q.top&&cy<q.bottom)return e}return null}
-function planeOf(e){const C=e.closest('#grid,#tbl .pl');if(!C||!C.style.transform)return null;let x=0,y=0,n=e;
- while(n&&n!==C){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}if(n!==C)return null;
- const tw=$('#tw').getBoundingClientRect();return{X:tw.left+(parseFloat(C.style.left)||0)+x,Y:tw.top+(parseFloat(C.style.top)||0)+y,w:e.offsetWidth,h:e.offsetHeight}}
+function planeOf(e){const C=e.closest('#grid,#tbl .pl');if(!C||!C.style.transform)return null;let x=0,y=0,n=e,w=e.offsetWidth,h=e.offsetHeight;
+ // 21 Aralık: ızgara büyütmesi/aşağı kaydırması, deste sütunu büyütmesi, deste ve ıskarta kaydırmaları da hesaba katılır (uçan taş tam oturacağı yere iner)
+ const tr=el=>{const v=(getComputedStyle(el).translate||'none');if(v=='none')return[0,0];const a=v.split(' ').map(parseFloat);return[a[0]||0,a[1]||0]};
+ while(n&&n!==C){const sc=parseFloat(n.style.scale)||1;if(sc!==1){const cx=n.offsetWidth/2,cy=n.offsetHeight/2;x=cx+(x-cx)*sc;y=cy+(y-cy)*sc;w*=sc;h*=sc}
+  if(n!==e){const t=tr(n);x+=t[0];y+=t[1]}x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}if(n!==C)return null;
+ const m=C.style.transform.match(/translate\(\s*([-\d.]+)px\s*,\s*([-\d.]+)px\s*\)\s*scale\(\s*([\d.]+)\s*\)\s*translate\(\s*([-\d.]+)px\s*,\s*([-\d.]+)px\s*\)\s*$/);
+ if(m){const o=(C.style.transformOrigin||'0px 0px').split(' ').map(parseFloat),k=+m[3];x=o[0]+(+m[1])+k*(x-o[0]+(+m[4]));y=o[1]+(+m[2])+k*(y-o[1]+(+m[5]));w*=k;h*=k}
+ const tw=$('#tw').getBoundingClientRect();let X=tw.left+(parseFloat(C.style.left)||0)+x,Y=tw.top+(parseFloat(C.style.top)||0)+y;
+ const ct=tr(C);if(ct[0]||ct[1]){try{const c=cam(),s=prj(c,X,Y,A34),q=unprj(c,s[0]+ct[0],s[1]+ct[1],A34);X=q[0];Y=q[1]}catch(_){}}
+ return{X,Y,w,h}}
 function cam(){const g=G3,tw=$('#tw').getBoundingClientRect();return{d:PER*g.s,ox:tw.left+g.OX*g.s,oy:tw.top+640*g.s,g,tw}}
 function prj(c,X,Y,a){const rx=X-c.ox,ry=Y-c.oy,z=ry*Math.sin(a),f=c.d/(c.d-z);return[c.ox+rx*f,c.oy+ry*Math.cos(a)*f,f]}
 function unprj(c,sx,sy,a){const qx=sx-c.ox,qy=sy-c.oy,ry=qy*c.d/(c.d*Math.cos(a)+qy*Math.sin(a));return[c.ox+qx*(c.d-ry*Math.sin(a))/c.d,c.oy+ry]}

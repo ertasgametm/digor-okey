@@ -17167,4 +17167,31 @@ body:is(#q#q#q#q,*) #tut .tuthi{transition:left .35s,top .35s,width .35s,height 
  addEventListener('resize',()=>{try{gk='';guide()}catch(e){}});
 })();
 </script>
+<script>
+/* ===== 21 Aralık · ÖDÜLLER sekmeleri geri: pencerelere başlık amblemi gelince (h3.dxt → h3.w-ttl) sekmeler yerleşemiyordu;
+   Ödüller hep yalnız Günlük Sandık'ı gösteriyordu. Kullanıcı: A seçeneği (amblemin altında sekmeler). */
+(function(){const fx=k=>{try{if(document.querySelector('#mc .rwtabs'))return;const h=document.querySelector('#mc h3.w-ttl,#mc .dzm>h3.dxt,#mc .wzm>h3.dxt');if(h&&typeof rwTabs=='function')h.outerHTML=rwTabs(k)}catch(e){}};
+ if(typeof gift=='function')gift=(o=>function(){const r=o.apply(this,arguments);fx('ch');return r})(gift);
+ if(typeof wheelM=='function')wheelM=(o=>function(){const r=o.apply(this,arguments);fx('wh');return r})(wheelM);
+})();
+</script>
+<script>
+/* ===== 21 Aralık · SADECE WEB (oyun.html?web=1) düzeltmeleri — Android uygulamasına girmez (webbuild.py ekler) =====
+   1) iPhone: çentik/üst boşluk dış çerçevede (oyna/index.html) zaten bırakılıyor; oyun içinde ikinci kez bırakılmasın
+      (yoksa ıstaka küçülüp oyuncu kartlarıyla birlikte aşağı kayıyordu).
+   2) Soldaki rakibin taş yeri (#p3): üstündeki görünmez dokunma alanı taşı örtüyordu → taş alınamıyordu. Webde kaldırıldı.
+   3) Izgara büyütmesi, 16:9 gibi dar ekranlarda karşı taraftaki taş atma yerlerinin üstüne binmesin: gerekirse biraz küçülür. */
+(function(){if(!/[?&]web=1/.test(location.search))return;
+ const st=document.createElement('style');st.id='webonly';
+ st.textContent='#sap{padding:0!important}#tw>#p3::after{content:none!important}';
+ document.head.appendChild(st);
+ const KMAX=window.GRIDK||1.12;
+ function gfit(){try{const g=document.getElementById('grid'),a=document.getElementById('p2'),b=document.getElementById('p1');if(!g||!a||!b||typeof gridFix!='function'||typeof onTbl!='function'||!onTbl())return;const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();if(!ra.height||!rb.height||!g.offsetHeight)return;
+  let k=KMAX;window.GRIDK=k;gridFix();
+  const lim=Math.max(ra.bottom,rb.bottom)+6;
+  while(k>1&&g.getBoundingClientRect().top<lim){k=Math.round((k-.01)*100)/100;window.GRIDK=k;gridFix()}}catch(e){}}
+ if(typeof layout=='function')layout=(o=>function(){const r=o.apply(this,arguments);setTimeout(gfit,0);return r})(layout);
+ addEventListener('resize',()=>setTimeout(gfit,400));
+})();
+</script>
 </body></html>

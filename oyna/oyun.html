@@ -17436,6 +17436,10 @@ body #tbl .seat.v .sn{position:relative;z-index:1}
 #acts .btn.r:is(#q#q#q#q,*){border-image-source:url(img/ui/gb_bordo.webp?h=f35bfb3)!important}
 #acts .btn.y:is(#q#q#q#q,*){border-image-source:url(img/ui/gb_altin.webp?h=d7eb70a)!important}
 </style>
+<style id="mptfix">
+/* 22 Aralık: VIP oyuncuda menü profilindeki unvan kalkanı boyutsuz kalıp ekranı kaplıyordu */
+#mprof .lv .mpt{width:calc(30*var(--u,1px));height:calc(30*var(--u,1px));max-width:6vh;max-height:6vh;object-fit:contain;flex:none;margin:calc(-3*var(--u,1px)) 0;filter:drop-shadow(0 .3vh .3vh rgba(0,0,0,.5))}
+</style>
 <script>
 /* ===== 21 Aralık · SADECE WEB (oyun.html?web=1) düzeltmeleri — Android uygulamasına girmez (webbuild.py ekler) =====
    1) iPhone: çentik/üst boşluk dış çerçevede (oyna/index.html) zaten bırakılıyor; oyun içinde ikinci kez bırakılmasın

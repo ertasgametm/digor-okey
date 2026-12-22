@@ -4534,7 +4534,7 @@ function renderFoot(){const{mine,disc}=footState(),f=FOOTC,op=S.op[0];
  h+='</div>';if(SIG.me!==h){SIG.me=h;$('#mep').innerHTML=h}
  // sağ alt: aksiyonlar
  let a;const un=`<button class="btn w ${disc&&UNDO.length?'':'off'}" data-a="undo">${I('undo')}GERİ AL</button>`;
- if(!op)a=`<button class="btn y ${disc&&f.can?'hot':'off'}" data-a="open"><b>123</b> SERİ AÇ</button><button class="btn b ${disc&&f.pc>=S.pbar?'hot':'off'}" data-a="pairs"><b>77</b> ÇİFT AÇ</button>`+un;
+ if(!op)a=`<button class="btn y ${disc&&f.can?'hot':'off'}" data-a="open"><svg class="bti" viewBox="0 0 60 40"><use href="#i-seri"/></svg>SERİ AÇ</button><button class="btn b ${disc&&f.pc>=S.pbar?'hot':'off'}" data-a="pairs"><svg class="bti" viewBox="0 0 60 40"><use href="#i-cift"/></svg>ÇİFT AÇ</button>`+un;
  else{const prT=op==1&&!bestOpen(rackT()).melds.length&&f.more>0?'ÇİFT İŞLE':op==2?'ÇİFT AÇ':'PER AÇ';
   a=`<button class="btn b ${disc&&f.more>0?'hot':'off'}" data-a="more">${prT}</button><button class="btn g ${disc&&f.acts?'hot':'off'}" data-a="isle">${I('hand')}TAŞ İŞLE${f.acts&&disc?` <i>${f.acts}</i>`:''}</button>`+un}
  if(disc&&S.t3&&S.rack.includes(S.t3))a=`<button class="btn r hot" data-a="ret">${I('undo')}YERİNE BIRAK</button>`+a;
@@ -4557,7 +4557,7 @@ setInterval(()=>{const t=performance.now(),dt=t-lastT;lastT=t;const c=$('#clk');
  const left=Math.max(0,S.tEnd-t),tot=(typeof isOnl=='function'&&isOnl()?ONL_TT:P.set.tt)*1000,sec=Math.ceil(left/1000);
  const av=S.turn?$('#s'+S.turn+' .avb'):$('#mep .avb'),r=av&&av.getBoundingClientRect(),key=S.turn+'|'+LAYV+'|'+(r?Math.round(r.left)+','+Math.round(r.top):'');
  if(CK.k!==key){
-  if(r&&r.width){CK.k=key;const cw=c.offsetWidth||30;if(S.turn==0){c.style.left=r.left-cw*.62+'px';c.style.top=r.top+r.height*.5+'px'}else if(S.turn==2){c.style.left=r.left-cw*.7+'px';c.style.top=r.top+r.height*.5+'px'}else{c.style.left=(S.turn==3?r.left-cw*.35:r.right+cw*.35)+'px';c.style.top=r.top+'px'}if(!c.classList.contains('on'))c.classList.add('on')}}
+  if(r&&r.width){CK.k=key;const cw=c.offsetWidth||30;const gp=cw*(window.CKG!=null?CKG:.96);if(S.turn==0||S.turn==2||S.turn==1){c.style.left=r.left-gp+'px'}else{c.style.left=r.right+gp+'px'}c.style.top=r.top+r.height*.5+'px';if(!c.classList.contains('on'))c.classList.add('on')}}
  if(CK.sec!==sec){CK.sec=sec;$('#clkn').textContent=sec}
  const w=left<10000;if(CK.w!==w){CK.w=w;c.classList.toggle('warn',w)}
  if(tot>0)ckRing(tot,left);
@@ -15283,7 +15283,7 @@ window.pfit=pfit;
 // 22 Aralık: yan oyuncu kartları (ve konuşma balonları) yan ıstakanın tam ortasına (boyuna)
 function seatFit(){if(!on3()||window.SEATFIT===0)return;try{[['l','s3','b3'],['r','s1','b1']].forEach(([c,si,bi])=>{const rk=T3&&(T3.querySelector('.r3p.'+c)||T3.querySelector('.r3.'+c)),se=$('#'+si);if(!rk||!se||!se.offsetHeight)return;
   const rr=rk.getBoundingClientRect(),sr=se.getBoundingClientRect();if(!rr.height)return;const par=se.offsetParent,k=par&&par.offsetHeight?par.getBoundingClientRect().height/par.offsetHeight:1;
-  const dy=((rr.top+rr.bottom)/2-(sr.top+sr.bottom)/2)/(k||1),dx=window.SEATX===0?0:((rr.left+rr.right)/2-(sr.left+sr.right)/2)/(k||1);if(Math.abs(dy)<.5&&Math.abs(dx)<.5)return;[se,$('#'+bi)].forEach(e=>{if(!e)return;e.style.top=(parseFloat(e.style.top)||0)+dy+'px';e.style.left=(parseFloat(e.style.left)||0)+dx+'px'})})}catch(e){}}
+  const dy=((rr.top+rr.bottom)/2-(sr.top+sr.bottom)/2)/(k||1),dx=window.SEATX===0?0:((rr.left+rr.right)/2-(sr.left+sr.right)/2)/(k||1);if(Math.abs(dy)<.5&&Math.abs(dx)<.5&&se.dataset.sf==='1')return;se.dataset.sf='1';const ox=(window.SOX!=null?SOX:12)*(c=='l'?-1:1),oy=-(window.SOY!=null?SOY:12);[se,$('#'+bi)].forEach(e=>{if(!e)return;e.style.top=(parseFloat(e.style.top)||0)+dy+oy+'px';e.style.left=(parseFloat(e.style.left)||0)+dx+ox+'px'})})}catch(e){}}
 window.seatFit=seatFit;
 function tiles(){RAF=0;if(!on3()||!G3)return;const tw=$('#tw');if(!tw)return;const p=tw.getBoundingClientRect(),g=G3;
  document.querySelectorAll('#grid .t,#tbl .pl .t').forEach(el=>{const r=el.getBoundingClientRect();if(!r.width)return;const cx=(r.left+r.width/2-p.left)/g.s,by=(r.bottom-p.top)/g.s;const dx=(g.OX-cx)/(VY-by);el.style.setProperty('--dx',dx.toFixed(3));if(window.TZORD!==0){el.style.zIndex=String(Math.max(0,Math.round(by+2000))*8000+Math.max(0,Math.round(dx<0?4000-cx:cx+2000)))}})}
@@ -16768,9 +16768,7 @@ body.rk3on #T3 .r3>i:not(.sh){visibility:hidden}
  window.rk3Place=rk3Place;
  // Ayarlar → Görünüm: rakip ıstakalarının rengi
  window.rk3Set=v=>{P.set.rk3c=v;save();try{renderSettings()}catch(e){}run()};
- if(typeof renderSettings=='function'){renderSettings=(o=>function(){const r=o.apply(this,arguments);try{if(STAB=='gor'){const c=$('#stC');if(c&&!c.querySelector('.rk3row')){const v=P.set.rk3c===1?1:0;
-   c.insertAdjacentHTML('beforeend',`<div class="srow rk3row"><span><b>${L_('Rakip ıstakaları')}</b><small>${L_('Masadaki oymalı ıstakaların rengi')}</small></span><div class="seg"><button class="${v?'on':''}" onclick="rk3Set(1)">${L_('Istakama uysun')}</button><button class="${v?'':'on'}" onclick="rk3Set(0)">${L_('Oymalı ceviz')}</button></div></div>`);
-   if(P.set.lang&&P.set.lang!='tr'&&typeof trNode=='function')trNode(c)}}}catch(e){}return r})(renderSettings)}
+ /* 22 Aralık: 'Rakip ıstakaları' ayarı kaldırıldı; hep oymalı ceviz */ try{if(P.set.rk3c===1){P.set.rk3c=0;save()}}catch(e){}
  Object.assign(DICT,{'Rakip ıstakaları':['Opponent racks','Atriles rivales','Îstekayên hevrikan'],'Masadaki oymalı ıstakaların rengi':['Color of the carved racks on the table','Color de los atriles tallados','Rengê îstekayên xemilandî'],'Istakama uysun':['Match my rack','Igual a mi atril','Li gorî îstekaya min'],'Oymalı ceviz':['Carved walnut','Nogal tallado','Gûzê xemilandî']});
  const run=()=>{if(busy)return;busy=1;requestAnimationFrame(()=>{busy=0;rk3Place()})};
  ['render','show','applySet'].forEach(n=>{if(typeof window[n]=='function'){const o=window[n];window[n]=function(){const r=o.apply(this,arguments);try{run()}catch(e){}return r};try{eval(n+'=window[n]')}catch(e){}}});
@@ -17336,6 +17334,108 @@ try{[['mokey','Okey Köşeleri',50000,'Köşelerinde okey taşı işlemeli yeşi
   'Köşelerinde altın G işlemeli lacivert çuha':['Navy baize with gold G embroidered in the corners','Tapete azul marino con G dorada en las esquinas','Çuxaya lacîwerd bi G ya zêrîn li goşeyan']})}catch(e){}
 </script>
 <script>try{if(typeof layout=='function')layout=(o=>function(){const r=o.apply(this,arguments);try{window.seatFit&&seatFit()}catch(e){}return r})(layout)}catch(e){}</script>
+
+<style id="clk22">
+/* ===== 22 Aralık · Sayaç: kronometre (Lacivert ücretsiz; Ceviz Altın VIP, Pirinç Elmas VIP) ===== */
+#clk:is(#q#q#q,*){width:max(6.4vh,24px)!important;height:max(6.4vh,24px)!important;background:none!important;box-shadow:none!important;border:0!important;overflow:visible}
+#clk::before{content:'';position:absolute;background:url(img/clk/lacivert.webp?h=facde24) center/100% 100% no-repeat;z-index:-1;pointer-events:none;filter:drop-shadow(0 .5vh .7vh rgba(0,0,0,.45))}
+body[data-clk=lacivert] #clk::before{background-image:url(img/clk/lacivert.webp?h=facde24);width:130.95%;height:150.28%;left:-15.42%;top:-36.29%}
+body[data-clk=ceviz] #clk::before{background-image:url(img/clk/ceviz.webp?h=f4e35ae);width:140.15%;height:168.28%;left:-20.02%;top:-49.85%}
+body[data-clk=pirinc] #clk::before{background-image:url(img/clk/pirinc.webp?h=280a34a);width:140.66%;height:161.31%;left:-20.28%;top:-43.25%}
+#clk .ck-rg{inset:7%!important;--d:calc(max(6.4vh,24px)*.86)!important}
+#clk .ck-rg::before{border-color:rgba(150,120,70,.18)!important;border-width:max(.62vh,2.4px)!important}
+#clk .ck-h>i{border-width:max(.62vh,2.4px)!important;border-color:#2e9e5b}
+#clk b{color:#1c2a4a!important;font-size:clamp(10px,2.7vh,14px)!important;text-shadow:none!important;-webkit-text-stroke:0!important}
+#clk.warn b{color:#b3261e!important}
+</style>
+<script>
+(function(){
+ const CLK=[['lacivert','Lacivert',''],['ceviz','Ceviz','a'],['pirinc','Pirinç Oyma','e']];
+ const ok=k=>{const c=CLK.find(x=>x[0]==k);return c&&(!c[2]||(typeof vipHas=='function'&&vipHas(c[2])))};
+ window.clkApply=()=>{const k=P.set&&P.set.clk&&ok(P.set.clk)?P.set.clk:'lacivert';document.body.dataset.clk=k};
+ window.clkSet=k=>{if(!ok(k)){toast(L_(CLK.find(x=>x[0]==k)[2]=='e'?'Bu sayaç Elmas VIP’e özel':'Bu sayaç VIP’e özel'));return}P.set.clk=k;save();clkApply();try{renderSettings()}catch(e){}};
+ clkApply();setInterval(clkApply,60000);
+ if(typeof renderSettings=='function'){renderSettings=(o=>function(){const r=o.apply(this,arguments);try{if(STAB=='gor'){const c=$('#stC');if(c&&!c.querySelector('.ckrow')){const cur=document.body.dataset.clk;
+  c.insertAdjacentHTML('beforeend',`<div class="srow ckrow"><span><b>${L_('Sayaç')}</b><small>${L_('Sıra sayacının görünümü')}</small></span><div class="seg">${CLK.map(x=>`<button class="${cur==x[0]?'on':''}" onclick="clkSet('${x[0]}')">${x[2]=='e'?'💎 ':x[2]=='a'?'👑 ':''}${L_(x[1])}</button>`).join('')}</div></div>`)}}}catch(e){}return r})(renderSettings)}
+ if(typeof vipPerks=='function')vipPerks=(o=>function(k){const r=o.apply(this,arguments);try{r.push(['⏱️',L_(k=='e'?'VIP sayaçlar: Ceviz ve Pirinç Oyma':'VIP sayaç: Ceviz')])}catch(e){}return r})(vipPerks);
+ if(typeof vipTab=='function')vipTab=(o=>function(){const r=o.apply(this,arguments);try{const c=$('#shC'),h=c&&c.querySelector('.vpik');if(h&&!c.querySelector('.vpclk'))h.insertAdjacentHTML('afterend',`<h4 class="shsub vpclk">⏱️ ${L_('VIP SAYAÇLAR')}</h4><p class="shlead">${L_('VIP olunca Ayarlar → Görünüm’den sıra sayacını değiştirebilirsin.')}</p><div class="vpik">${CLK.filter(x=>x[2]).map(x=>`<span class="${x[2]} ${vipHas(x[2])?'ok':''}"><img src="img/clk/${x[0]}.webp" alt=""><small>${L_(x[1])}</small><em>${x[2]=='e'?'💎 '+L_('Elmas'):'👑 '+L_('Altın')}</em></span>`).join('')}</div>`)}catch(e){}return r})(vipTab);
+ Object.assign(DICT,{'Sayaç':['Timer','Temporizador','Demjimêr'],'Sıra sayacının görünümü':['How the turn timer looks','Aspecto del temporizador','Xuyabûna demjimêra dorê'],'Lacivert':['Navy','Azul marino','Lacîwerd'],'Ceviz':['Walnut','Nogal','Gwîz'],'Pirinç Oyma':['Engraved Brass','Latón grabado','Birinca Neqişandî'],
+  'Bu sayaç VIP’e özel':['This timer is VIP only','Este temporizador es solo VIP','Ev demjimêr tenê ji bo VIP e'],'Bu sayaç Elmas VIP’e özel':['This timer is Diamond VIP only','Solo para VIP Diamante','Tenê ji bo VIP Elmas'],
+  'VIP sayaçlar: Ceviz ve Pirinç Oyma':['VIP timers: Walnut and Engraved Brass','Temporizadores VIP: Nogal y Latón','Demjimêrên VIP: Gwîz û Birinc'],'VIP sayaç: Ceviz':['VIP timer: Walnut','Temporizador VIP: Nogal','Demjimêra VIP: Gwîz'],
+  'VIP SAYAÇLAR':['VIP TIMERS','TEMPORIZADORES VIP','DEMJIMÊRÊN VIP'],'VIP olunca Ayarlar → Görünüm’den sıra sayacını değiştirebilirsin.':['As a VIP you can change the turn timer in Settings → Look.','Siendo VIP puedes cambiarlo en Ajustes → Aspecto.','Wek VIP tu dikarî ji Mîhengan biguherînî.']});
+})();
+</script>
+<style id="clk22b">
+/* ===== 22 Aralık · Sayaç: yelkovan 360° döner, kalan süre saydam dilim olarak daralır ===== */
+#clk .ck-rg{display:none!important}
+#clk .ck-pie{position:absolute;inset:5%;border-radius:50%;pointer-events:none;
+ background:conic-gradient(transparent 0 calc(var(--f,0)*360deg),var(--pc,rgba(46,170,80,.5)) calc(var(--f,0)*360deg) 360deg)}
+#clk .ck-hand{position:absolute;left:50%;top:50%;width:max(.34vh,1.4px);height:44%;margin-left:calc(max(.34vh,1.4px)/-2);border-radius:2px;background:#1c2a4a;
+ transform-origin:50% 0;transform:rotate(calc(180deg + var(--f,0)*360deg));pointer-events:none;box-shadow:0 0 1px rgba(0,0,0,.4)}
+#clk .ck-pin{position:absolute;left:50%;top:50%;width:13%;height:13%;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f6dc9a,#a8781e);box-shadow:0 0 0 1px rgba(60,40,10,.5);pointer-events:none}
+#clk b{position:absolute!important;left:0;right:0;top:56%;text-align:center;font-size:clamp(7px,1.7vh,10px)!important;line-height:1;opacity:.85}
+#clk.warn b{opacity:1}
+</style>
+<script>
+(function(){
+ const col=r=>r>.5?'rgba(46,170,80,.5)':r>.3?'rgba(240,200,40,.55)':r>.15?'rgba(245,140,30,.58)':'rgba(225,50,40,.6)';
+ function ens(){const c=$('#clk');if(c&&!c.querySelector('.ck-hand')){c.insertAdjacentHTML('afterbegin','<i class="ck-pie"></i><i class="ck-hand"></i><i class="ck-pin"></i>')}return c}
+ ens();
+ if(typeof ckRing=='function'){const o=ckRing;ckRing=function(tot,left){try{const c=ens();if(c&&tot>0){const f=Math.max(0,Math.min(1,1-left/tot));c.style.setProperty('--f',f.toFixed(4));c.style.setProperty('--pc',col(1-f))}}catch(e){}return o.apply(this,arguments)}}
+})();
+</script>
+
+<style id="ui22">
+/* ===== 22 Aralık · Oyuncu kartları, sohbet balonu ve aksiyon düğmeleri: lacivert-altın levha (Gemini) ===== */
+:is(body #tbl #mep,body #tbl #s2.seat,body #tbl .seat.v .sn):is(#q#q#q#q,*){background:none!important;box-shadow:none!important;border-radius:0!important;
+ border:0 solid transparent!important;border-width:1.3vh 1.8vh!important;border-image:url(img/ui/btn_lac.webp?h=6362e61) 45 62 fill/1.3vh 1.8vh stretch!important;filter:drop-shadow(0 .6vh .8vh rgba(0,0,0,.45))}
+body #tbl #mep:is(#q#q#q#q,*){padding:0 .2vh!important}
+body #tbl #s2.seat:is(#q#q#q#q,*){padding:0 .6vh 0 0!important;border-width:.9vh 1.8vh .9vh .9vh!important;border-image-width:.9vh 1.8vh .9vh .9vh!important}
+body #tbl .seat.v .sn:is(#q#q#q#q,*){padding:0 .3vh!important;border-width:.9vh 1.3vh!important;border-image-width:.9vh 1.3vh!important}
+#mep .ch:is(#q#q#q,*){background:rgba(0,0,0,.25)!important}
+.bub:is(#q#q#q,*){background:none!important;box-shadow:none!important;border-radius:0!important;color:#16233f!important;
+ border:0 solid transparent!important;border-width:1.1vh 1.6vh 2.1vh!important;padding:.1vh .4vh .2vh!important;
+ border-image:url(img/ui/balon.webp?h=aec3d3e) 42 58 75 fill/1.1vh 1.6vh 2.1vh stretch!important;filter:drop-shadow(0 .5vh .6vh rgba(0,0,0,.4));translate:-50% -215%!important}
+.bub::before,.bub::after{display:none!important}
+/* aksiyon düğmeleri */
+#acts .btn:is(#q#q#q,*){background:none!important;box-shadow:none!important;color:#f6e7c4!important;text-shadow:0 1px 1px rgba(0,0,0,.6)!important;-webkit-text-stroke:0!important;border-radius:0!important;
+ border:0 solid transparent!important;border-width:1vh 1.6vh!important;padding:0 .2vh!important;border-image:url(img/ui/btn_lac.webp?h=6362e61) 45 62 fill/1vh 1.6vh stretch!important;filter:drop-shadow(0 .4vh .5vh rgba(0,0,0,.45))!important;animation:none!important}
+#acts .btn.g:is(#q#q#q,*){border-image-source:url(img/ui/btn_yesil.webp?h=f8e7bad)!important}
+#acts .btn.r:is(#q#q#q,*){border-image-source:url(img/ui/btn_bordo.webp?h=69d65db)!important}
+#acts .btn.y:is(#q#q#q,*){border-image-source:url(img/ui/btn_altin.webp?h=bcf9de9)!important;color:#3a2606!important;text-shadow:0 1px 0 rgba(255,240,200,.6)!important}
+#acts .btn::before,#acts .btn::after{display:none!important}
+#acts .btn.hot:is(#q#q#q,*){filter:brightness(1.08) drop-shadow(0 0 .8vh rgba(255,205,110,.8))!important}
+#acts .btn.off:is(#q#q#q,*){opacity:.5!important;filter:grayscale(.55) brightness(.85)!important}
+#acts .btn .bti{width:2.3em!important;height:1.55em!important;margin-right:.35vh;filter:drop-shadow(0 .2vh .2vh rgba(0,0,0,.4));flex:none}
+</style>
+
+<style id="ui22b">
+/* kart levhası profil fotoğrafının arkasından başlar (sol uç görünmez) */
+:is(body #tbl #mep,body #tbl #s2.seat):is(#q#q#q#q,*){border:0!important;border-image:none!important;filter:none!important;isolation:isolate}
+body #tbl #mep:is(#q#q#q#q,*){position:relative}
+body #tbl #mep:is(#q#q#q#q,*){padding:.3vh 1.6vh .3vh .3vh!important}
+body #tbl #s2.seat:is(#q#q#q#q,*){padding:.4vh 1.8vh .4vh .4vh!important}
+:is(body #tbl #mep,body #tbl #s2.seat):is(#q#q#q#q,*)::before{content:''!important;display:block!important;position:absolute!important;top:0;bottom:0;right:0;left:var(--pl);z-index:-1!important;background:none!important;box-shadow:none!important;border-radius:0!important;opacity:1!important;
+ border:0 solid transparent!important;border-width:1.1vh 1.7vh!important;border-image:url(img/ui/btn_lac.webp?h=6362e61) 45 62 fill/1.1vh 1.7vh stretch!important;filter:drop-shadow(0 .6vh .8vh rgba(0,0,0,.45))}
+body #tbl #mep{--pl:calc(.3vh + max(3.4vh,12px))}
+body #tbl #s2.seat{--pl:calc(.4vh + var(--s2h,max(3vh,11px)))}
+/* yan kartlar: profil fotoğrafı levhanın önünde */
+body #tbl .seat.v .avb{position:relative;z-index:3}
+body #tbl .seat.v .sn{position:relative;z-index:1}
+/* sohbet düğmesi: lacivert-altın yuvarlak */
+#qcb:is(#q#q#q,*){border-radius:50%!important;border:0!important;background:radial-gradient(circle at 36% 28%,#46679a 0,#16305e 45%,#0a1a3a 100%)!important;
+ box-shadow:inset 0 0 0 .32vh #e2bd66,inset 0 0 0 .5vh #7d5a1c,inset 0 .9vh 1vh rgba(255,255,255,.12),0 .4vh .7vh rgba(0,0,0,.45)!important;color:#f0cf7a!important}
+#qcb .sv{fill:#f0cf7a!important;color:#f0cf7a!important;filter:drop-shadow(0 1px 0 rgba(0,0,0,.5))}
+#qcb::before,#qcb::after{display:none!important}
+</style>
+<script>try{(function(){const f=()=>{const a=document.querySelector('#s2 .avb');if(a&&a.offsetWidth)document.getElementById('s2').style.setProperty('--s2h',a.offsetWidth/2+'px')};if(typeof layout=='function')layout=(o=>function(){const r=o.apply(this,arguments);try{f()}catch(e){}return r})(layout);setInterval(f,3000)})()}catch(e){}</script>
+<style id="ui22c">
+/* 22 Aralık: aksiyon düğmeleri Gemini kapsül (lacivert; altın/yeşil/bordo aynı kapsülden boyandı) */
+#acts .btn:is(#q#q#q#q,*){border-width:0 2.2vh!important;border-image:url(img/ui/gb_lac.webp?h=c98d7e2) 0 82 fill/0 2.2vh stretch!important;padding:1.1vh 0!important}
+#acts .btn.g:is(#q#q#q#q,*){border-image-source:url(img/ui/gb_yesil.webp?h=5535b0d)!important}
+#acts .btn.r:is(#q#q#q#q,*){border-image-source:url(img/ui/gb_bordo.webp?h=f35bfb3)!important}
+#acts .btn.y:is(#q#q#q#q,*){border-image-source:url(img/ui/gb_altin.webp?h=d7eb70a)!important}
+</style>
 <script>
 /* ===== 21 Aralık · SADECE WEB (oyun.html?web=1) düzeltmeleri — Android uygulamasına girmez (webbuild.py ekler) =====
    1) iPhone: çentik/üst boşluk dış çerçevede (oyna/index.html) zaten bırakılıyor; oyun içinde ikinci kez bırakılmasın

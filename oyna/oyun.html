@@ -7731,7 +7731,7 @@ giftTxt=function(){if(giftReady())return L_('Hazır!');const n=new Date(),m=new 
 // ---------- masa renkleri artık mağazada (Mağaza → Masa); ayarlardan kaldırıldı ----------
 const TCOL=[['mavi','#2a8fd8','#165fae','#0b3a78','Klasik Mavi'],['yesil','#22a07e','#11694f','#063a2c','Çuha Yeşili'],['bordo','#b23a4d','#6d1626','#33070f','Bordo'],['mor','#7b52c4','#432579','#1c0d3a','Mor'],['gece','#3a4a64','#1c2534','#0a0e15','Gece Siyahı']];
 function tcCard(c){const use=!P.cloth&&P.set.table==c[0];
- return`<div class="rkc itc tcc ${use?'on':''}"><div class="msc" style="background:radial-gradient(ellipse 70% 65% at 50% 42%,${c[1]} 0,${c[2]} 55%,${c[3]} 100%)"><span class="mtl">${msTiles()}</span></div><div class="row"><span><b>${L_(c[4])}</b><br><small>${L_('Ücretsiz masa rengi')}</small></span></div>
+ return`<div class="rkc itc tcc ${use?'on':''}"><div class="msc" style="background:url(img/cloth/c_${c[0]}_s.webp) center/100% 100% no-repeat,radial-gradient(ellipse 70% 65% at 50% 42%,${c[1]} 0,${c[2]} 55%,${c[3]} 100%)"><span class="mtl">${msTiles()}</span></div><div class="row"><span><b>${L_(c[4])}</b><br><small>${L_('Ücretsiz masa rengi')}</small></span></div>
   <div class="row">${use?`<span class="own">${L_('✔ Kullanılıyor')}</span>`:`<span class="cn free">${L_('Ücretsiz')}</span><button class="btn sm g" onclick="tcUse('${c[0]}')">${L_('Kullan')}</button>`}</div></div>`}
 function tcUse(k){P.cloth='';P.set.table=k;save();applySet();try{applyCloth()}catch(e){}renderShop('ms');snd('click');toast(L_('Masa rengi değişti'))}
 renderShop=(o=>function(t){const r=o.apply(this,arguments);try{if(SHTAB=='ms'){const c=$('#shC'),lead=c.querySelector('.shlead');
@@ -8347,7 +8347,7 @@ function ogList(k){const L=lvInfo(P.xp).l,out=[];
  if(k=='fr'){FRAMES.filter(f=>frLvOk(f,L)).forEach(f=>out.push({id:f[0],nm:f[1],use:P.frame==f[0],src:['lv','Seviye '+f[2]],pv:`<div class="sfp">${avBox({av:P.av,photo:P.photo,frame:f[0]})}</div>`,go:`pset('frame','${f[0]}')`}));
   ['a','e'].forEach(v=>{try{if(vipHas(v))out.push({id:'vip'+v,nm:v=='e'?'Elmas VIP':'Altın VIP',use:P.frame=='vip'+v,src:['vp','VIP'],pv:`<div class="sfp">${avBox({av:P.av,photo:P.photo,frame:'vip'+v})}</div>`,go:`pset('frame','vip${v}')`})}catch(e){}});
   SHOPFR.filter(f=>(P.frames||[]).includes(f[0])).forEach(f=>out.push({id:f[0],nm:f[1],use:P.frame==f[0],src:ogSrc('fr',f[0]),pv:`<div class="sfp">${avBox({av:P.av,photo:P.photo,frame:f[0]})}</div>`,go:`pset('frame','${f[0]}')`}))}
- if(k=='ms'){TCOL.forEach(c=>out.push({id:c[0],nm:c[4],use:!P.cloth&&P.set.table==c[0],src:['fr','Ücretsiz'],pv:`<div class="msc" style="background:radial-gradient(ellipse 70% 65% at 50% 42%,${c[1]} 0,${c[2]} 55%,${c[3]} 100%)"><span class="mtl">${msTiles()}</span></div>`,go:`ogTable('${c[0]}')`}));
+ if(k=='ms'){TCOL.forEach(c=>out.push({id:c[0],nm:c[4],use:!P.cloth&&P.set.table==c[0],src:['fr','Ücretsiz'],pv:`<div class="msc" style="background:url(img/cloth/c_${c[0]}_s.webp) center/100% 100% no-repeat,radial-gradient(ellipse 70% 65% at 50% 42%,${c[1]} 0,${c[2]} 55%,${c[3]} 100%)"><span class="mtl">${msTiles()}</span></div>`,go:`ogTable('${c[0]}')`}));
   MSA.filter(x=>P.cloths.includes(x[0])).forEach(x=>out.push({id:x[0],nm:x[1],use:P.cloth==x[0],src:ogSrc('ms',x[0]),pv:itemPrev('ms',x[0]),go:`ogEq('ms','${x[0]}')`}))}
  if(k=='ts')TSTY.forEach(x=>out.push({id:x[0],nm:x[1],use:tsCur()==x[0],src:['fr','Ücretsiz'],pv:`<div class="msc tsv tsv-${x[0]}"><span class="mtl">${tsTiles()}</span></div>`,go:`ogTs('${x[0]}')`}));
  if(k=='pb'||k=='cb'||k=='cg'){const K=KIND[k];K.L.filter(x=>P[K.own].includes(x[0])).forEach(x=>out.push({id:x[0],nm:x[1],use:P[K.eq]==x[0],src:ogSrc(k,x[0]),pv:itemPrev(k,x[0]),go:`ogEq('${k}','${x[0]}')`,off:1}))}
@@ -15169,6 +15169,12 @@ const FELT={
  myesil:{img:1,lo:.12,ui:['linear-gradient(#0f3b2c,#06201a)','rgba(240,230,200,.8)','linear-gradient(#22a06a,#0f6a44)','rgba(0,25,10,.22)','rgba(255,250,230,.28)','rgba(255,250,230,.15)']},
  msiyah:{img:1,lo:0,ui:['linear-gradient(#232326,#0c0c0e)','1.5px solid #e2b85a','linear-gradient(#3c3c42,#1e1e22)','rgba(255,214,120,.04)','rgba(255,214,120,.35)','rgba(255,225,170,.16)'],bd1:1},
  mzumrut:{img:1,lo:.12,ui:['linear-gradient(#0c3324,#051a12)',GOLD,'linear-gradient(#1f8a5c,#0d5236)','rgba(0,25,12,.22)','rgba(255,214,140,.3)','rgba(255,235,190,.15)']},
+ mselcuk:{img:1,lo:.1,ui:['linear-gradient(#14234a,#070f24)',GOLD,'linear-gradient(#2a4a8a,#14285a)','rgba(0,10,40,.25)','rgba(120,220,210,.3)','rgba(200,230,255,.14)']},
+ mlale:{img:1,lo:.1,ui:['linear-gradient(#3b0d12,#1d0608)',GOLD,'linear-gradient(#9a2230,#5e0f18)','rgba(40,0,6,.22)','rgba(255,210,130,.3)','rgba(255,225,170,.16)']},
+ mdeco:{img:1,lo:0,ui:['linear-gradient(#232326,#0c0c0e)','1.5px solid #e2b85a','linear-gradient(#3c3c42,#1e1e22)','rgba(255,214,120,.04)','rgba(255,214,120,.35)','rgba(255,225,170,.16)'],bd1:1},
+ mrumi:{img:1,lo:.1,ui:['linear-gradient(#0c2c36,#04161c)',GOLD,'linear-gradient(#1f5c6a,#0e3640)','rgba(0,20,26,.25)','rgba(255,200,130,.3)','rgba(220,240,240,.14)']},
+ mgharf:{img:1,lo:0,ui:['linear-gradient(#14234a,#070f24)',GOLD,'linear-gradient(#2a4a8a,#14285a)','rgba(0,10,40,.25)','rgba(255,214,140,.3)','rgba(200,230,255,.14)']},
+ mokey:{img:1,lo:.1,ui:['linear-gradient(#0f3b2c,#06201a)','rgba(240,230,200,.8)','linear-gradient(#22a06a,#0f6a44)','rgba(0,25,10,.22)','rgba(255,250,230,.28)','rgba(255,250,230,.15)']},
  mcim:{img:1,lo:0,ui:['linear-gradient(#0f3b2c,#06201a)','rgba(240,230,200,.8)','linear-gradient(#22a06a,#0f6a44)','rgba(0,25,10,.22)','rgba(255,255,240,.3)','rgba(255,255,240,.16)']}
 };
 const SILVER={mermer:1,elmas:1,abanoz:1,sedef:1};
@@ -15254,7 +15260,7 @@ function show(g,fk,rk){const t=ensure();if(!t)return;G3=g;const F=FELT[fk],u=F.u
  const d3=t.querySelector('.d3');d3.style.width=g.Wdes+'px';d3.style.transform='scale('+g.s+')';
  t.querySelector('.sc').style.perspectiveOrigin=g.OX+'px 640px';const pl=t.querySelector('.pl3');pl.style.transformOrigin=g.OX+'px 640px';pl.style.transform='rotateX(34deg)';
  const r=(c,cx,cy,w,rot)=>{const e=t.querySelector('.r3.'+c);e.style.left=(cx-w/2)+'px';e.style.top=(cy-RD/2)+'px';e.style.transform='rotateZ('+rot+'deg)'};
- const RKO=window.RKO!=null?window.RKO:80,RKT=window.RKT!=null?window.RKT:90;r('l',g.uL-RKO,154,RL,-90);r('r',g.uR+RKO,154,RL,90);r('t',g.OX,-250-RKT,TL,0);
+ const RKO=window.RKO!=null?window.RKO:80,RKT=window.RKT!=null?window.RKT:90;const RKV=window.RKV!=null?window.RKV:50;r('l',g.uL-RKO,RKV,RL,-90);r('r',g.uR+RKO,RKV,RL,90);{const pl=t.querySelector('.r3.l').parentNode;[['l',g.uL-RKO],['r',g.uR+RKO]].forEach(([c,u])=>{let q=pl.querySelector('.r3p.'+c);if(!q){q=document.createElement('i');q.className='r3p '+c;q.style.cssText='position:absolute;width:2px;height:2px;pointer-events:none;visibility:hidden;transform:translateZ('+(window.RKPZ!=null?RKPZ:RH/2)+'px)';pl.appendChild(q)}q.style.left=(u-1)+'px';q.style.top=(RKV-1)+'px'})}r('t',g.OX,-250-RKT,TL,0);
  tb.style.setProperty('--c3card',u[0]);tb.style.setProperty('--c3bd',F.bd1?u[1]:'1.5px solid '+u[1]);tb.style.setProperty('--c3btn',u[2]||'none');
  tb.style.setProperty('--c3zone',u[3]);tb.style.setProperty('--c3zb','2px solid '+u[4]);tb.style.setProperty('--c3wm',u[5]);tw.style.setProperty('--u3',g.s.toFixed(4));
  bod().classList.add('v3d');bod().classList.toggle('c3b',!!u[2]);
@@ -15263,7 +15269,7 @@ function show(g,fk,rk){const t=ensure();if(!t)return;G3=g;const F=FELT[fk],u=F.u
  const pile=(id,um,dv,side,abs)=>{const e=$('#'+id);if(!e)return;const v=abs?dv:(parseFloat(e.style.top)||0)/s+dv,vc=v+(e.offsetHeight/s)/2;place(e,g,g.OX+(um-640)+(side<0?g.dL:g.dR)*g.f(vc),v)};
  // v4.25.1: üstteki ıskartalar masanın içine (kenardan uzak), rakip ıstakasının uç kısmının yanına
  const PDX=window.PDX!=null?window.PDX:25,PTV=window.PTV!=null?window.PTV:-35;pile('p2',T3P.tu,T3P.tv+PTV,-1,1);pile('p3',110+PDX,-66.7,-1);pile('p1',1280-T3P.tu-(e=>e?e.offsetWidth/s:49)($('#p1')),T3P.tv+PTV,1,1);pile('p0',1110+PDX,-66.7,1);
- try{pfit()}catch(e){}
+ try{pfit()}catch(e){}try{requestAnimationFrame(seatFit)}catch(e){}
  watch();tiles()}
 // 22 Aralık: 4 ıskarta ızgaranın 4 köşesinde, ızgaraya hepsi aynı uzaklıkta (masa düzleminde)
 function pfit(){const g=G3;if(!g||!on3()||window.PFIT===0)return;const s=g.s,gr=$('#grid');if(!gr||!gr.offsetWidth)return;
@@ -15274,6 +15280,11 @@ function pfit(){const g=G3;if(!g||!on3()||window.PFIT===0)return;const s=g.s,gr=
   if(bt)place(e,g,rt?x1+GB:x0-GB-w,y1+GV);else place(e,g,(rt?x1+GO*w:x0-GO*w)-w/2,y0-GT-h)};
  P('p3',0,1);P('p0',1,1);P('p2',0,0);P('p1',1,0)}
 window.pfit=pfit;
+// 22 Aralık: yan oyuncu kartları (ve konuşma balonları) yan ıstakanın tam ortasına (boyuna)
+function seatFit(){if(!on3()||window.SEATFIT===0)return;try{[['l','s3','b3'],['r','s1','b1']].forEach(([c,si,bi])=>{const rk=T3&&(T3.querySelector('.r3p.'+c)||T3.querySelector('.r3.'+c)),se=$('#'+si);if(!rk||!se||!se.offsetHeight)return;
+  const rr=rk.getBoundingClientRect(),sr=se.getBoundingClientRect();if(!rr.height)return;const par=se.offsetParent,k=par&&par.offsetHeight?par.getBoundingClientRect().height/par.offsetHeight:1;
+  const dy=((rr.top+rr.bottom)/2-(sr.top+sr.bottom)/2)/(k||1),dx=window.SEATX===0?0:((rr.left+rr.right)/2-(sr.left+sr.right)/2)/(k||1);if(Math.abs(dy)<.5&&Math.abs(dx)<.5)return;[se,$('#'+bi)].forEach(e=>{if(!e)return;e.style.top=(parseFloat(e.style.top)||0)+dy+'px';e.style.left=(parseFloat(e.style.left)||0)+dx+'px'})})}catch(e){}}
+window.seatFit=seatFit;
 function tiles(){RAF=0;if(!on3()||!G3)return;const tw=$('#tw');if(!tw)return;const p=tw.getBoundingClientRect(),g=G3;
  document.querySelectorAll('#grid .t,#tbl .pl .t').forEach(el=>{const r=el.getBoundingClientRect();if(!r.width)return;const cx=(r.left+r.width/2-p.left)/g.s,by=(r.bottom-p.top)/g.s;const dx=(g.OX-cx)/(VY-by);el.style.setProperty('--dx',dx.toFixed(3));if(window.TZORD!==0){el.style.zIndex=String(Math.max(0,Math.round(by+2000))*8000+Math.max(0,Math.round(dx<0?4000-cx:cx+2000)))}})}
 function watch(){if(MO)return;MO=new MutationObserver(()=>{if(!RAF)RAF=requestAnimationFrame(tiles)});
@@ -16779,7 +16790,7 @@ body.rk3on #T3 .r3>i:not(.sh){visibility:hidden}
      const dy=GRIDY*g.offsetHeight;const want=base+` translate(${(cx-o[0]).toFixed(2)}px,${(cy-o[1]+dy).toFixed(2)}px) scale(${k}) translate(${(o[0]-cx).toFixed(2)}px,${(o[1]-cy).toFixed(2)}px)`;
      if(tf!==want)g.style.transform=want;g.style.scale=''}
    else g.style.scale=k==1?'':String(k);
-   try{window.pfit&&pfit()}catch(e){}
+   try{window.pfit&&pfit()}catch(e){}try{window.seatFit&&seatFit()}catch(e){}
    const d=g.children[2];if(d){d.style.scale=DECKK==1?'':String(DECKK);d.style.transformOrigin='50% 50%';d.style.translate='';const dk=document.getElementById('deck');if(dk)dk.style.translate=(window.DECKX==null?.05:DECKX)*d.offsetWidth+'px 0'} /* sadece deste sağa; gösterge sütunun tam ortasında */ /* kullanıcı: çekme yeri çok az sağa */
   }finally{lock=0}}
  window.gridFix=fix;
@@ -17313,6 +17324,19 @@ try{[['myesil','Yeşil Çuha',40000,'Krem dikişli klasik yeşil çuha','asil'],
   'Damask işlemeli zümrüt yeşili kadife':['Emerald velvet with damask embroidery','Terciopelo esmeralda con bordado damasco','Qedîfeya zimrûdî bi xemla damask']})}catch(e){}
 </script>
 <script>
+/* 22 Aralık: köşe desenli masa örtüleri (mağaza) */
+try{[['mokey','Okey Köşeleri',50000,'Köşelerinde okey taşı işlemeli yeşil çuha','asil'],['mdeco','Art Deco',100000,'Altın yelpaze işlemeli siyah çuha','luks'],['mlale','Çay ve Lale',130000,'Çay bardağı ve lale işlemeli bordo çuha','luks'],
+ ['mrumi','Rumi Hatai',180000,'Rumi, karanfil ve nar işlemeli petrol mavisi','elit'],['mselcuk','Selçuklu Yıldızı',220000,'Selçuklu yıldızı ve geçmeli şerit işlemeli lacivert','elit'],['mgharf','G Monogram',250000,'Köşelerinde altın G işlemeli lacivert çuha','elit']].forEach(x=>{if(!MSA.find(y=>y[0]==x[0])){MSA.push(x);TIEROF['ms:'+x[0]]=x[4]}});
+ Object.assign(DICT,{'Okey Köşeleri':['Okey Corners','Esquinas de okey','Goşeyên Okeyê'],'Art Deco':['Art Deco','Art Déco','Art Deco'],'Çay ve Lale':['Tea & Tulip','Té y tulipán','Çay û Lale'],'Rumi Hatai':['Rumi Hatai','Rumi Hatai','Rûmî Xetayî'],'Selçuklu Yıldızı':['Seljuk Star','Estrella selyúcida','Stêrka Selçûqî'],'G Monogram':['G Monogram','Monograma G','Monograma G'],
+  'Köşelerinde okey taşı işlemeli yeşil çuha':['Green baize with okey tiles embroidered in the corners','Tapete verde con fichas bordadas en las esquinas','Çuxaya kesk bi kevirên okeyê li goşeyan'],
+  'Altın yelpaze işlemeli siyah çuha':['Black baize with gold fan embroidery','Tapete negro con abanicos dorados','Çuxaya reş bi xemla zêrîn'],
+  'Çay bardağı ve lale işlemeli bordo çuha':['Burgundy baize with tea glass and tulip embroidery','Tapete burdeos con vasos de té y tulipanes','Çuxaya mor bi îstekan û lale'],
+  'Rumi, karanfil ve nar işlemeli petrol mavisi':['Petrol blue with rumi, carnation and pomegranate embroidery','Azul petróleo con bordado rumi, clavel y granada','Şîna petrolî bi xemla rûmî, mêxek û hinar'],
+  'Selçuklu yıldızı ve geçmeli şerit işlemeli lacivert':['Navy with Seljuk star and interlaced border','Azul marino con estrella selyúcida y cenefa','Lacîwerd bi stêrka Selçûqî'],
+  'Köşelerinde altın G işlemeli lacivert çuha':['Navy baize with gold G embroidered in the corners','Tapete azul marino con G dorada en las esquinas','Çuxaya lacîwerd bi G ya zêrîn li goşeyan']})}catch(e){}
+</script>
+<script>try{if(typeof layout=='function')layout=(o=>function(){const r=o.apply(this,arguments);try{window.seatFit&&seatFit()}catch(e){}return r})(layout)}catch(e){}</script>
+<script>
 /* ===== 21 Aralık · SADECE WEB (oyun.html?web=1) düzeltmeleri — Android uygulamasına girmez (webbuild.py ekler) =====
    1) iPhone: çentik/üst boşluk dış çerçevede (oyna/index.html) zaten bırakılıyor; oyun içinde ikinci kez bırakılmasın
       (yoksa ıstaka küçülüp oyuncu kartlarıyla birlikte aşağı kayıyordu).
@@ -17327,8 +17351,7 @@ try{[['myesil','Yeşil Çuha',40000,'Krem dikişli klasik yeşil çuha','asil'],
   let k=KMAX;window.GRIDK=k;gridFix();
   const lim=Math.max(ra.bottom,rb.bottom)+6;
   while(k>1&&g.getBoundingClientRect().top<lim){k=Math.round((k-.01)*100)/100;window.GRIDK=k;gridFix()}}catch(e){}}
- if(typeof layout=='function')layout=(o=>function(){const r=o.apply(this,arguments);setTimeout(gfit,0);return r})(layout);
- addEventListener('resize',()=>setTimeout(gfit,400));
+ /* 22 Aralık: ızgara küçültme kapatıldı; web uygulamayla aynı görünür */
 })();
 </script>
 </body></html>
